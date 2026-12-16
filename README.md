@@ -302,13 +302,45 @@ This installs the bundled VS Code extension from `.leapter-tools/leapter-bluepri
 
 ![Blueprint inside VS Code](assets/project.gif)
 
-Push Blueprints to Leapter Lab:
+### Push Blueprints to Leapter Lab
+
+**The current demo runs locally.** Its project has no language version.
+The pinned CLI needs a project converted to Veritas 0.11 and stops with
+exit 1 before sending this one. Changing just the version is insufficient.
+The demo and its local validation work without private download access.
+
+After conversion, use these commands if you have the access described below.
 
 ```bash
-pnpm push
+pnpm install-cli   # once: downloads and checks leapter-lab
+.leapter-tools/bin/leapter-lab login --lab https://lab.leapter.com
+pnpm push --lab https://lab.leapter.com --space <workspace>
 ```
 
-Use this when you want the same Veritas logic in Leapter Lab's web editor. There you can inspect and edit the diagram, use AI-assisted editing, review visual diffs, collaborate in a shared project, and optionally enable hosted API/MCP execution.
+`leapter-lab` is a separate program for the Lab. `pnpm install-cli` downloads
+the version that `.leapter-tools/cli-release.json` names and checks its
+signature and checksum before it runs. Today this needs:
+
+- the GitHub CLI `gh`, signed in with read access to `leapter/genielabs`.
+  Leapter does not publish the program for everybody yet;
+- Leapter's public key in `~/leapter-cli.pub`. Take it from the page "Install
+  the CLI" of the Leapter CLI guide, not from the download.
+
+If the Lab already has the project, a fresh Git checkout lacks its sync
+record. A push can fail with HTTP 428. A pull can also stop with exit 2
+even if only `leapter.project` differs. Keep your working copy intact.
+From the repository root, clone the Lab copy to a new directory instead.
+Use `app.id` from the manifest and the same Lab and workspace.
+
+```sh
+.leapter-tools/bin/leapter-lab clone <project-id> --lab <url> --space <workspace> -o ../lab-copy
+# Compare the two copies and apply only the intended edits in ../lab-copy.
+.leapter-tools/bin/leapter-lab push ../lab-copy --lab <url> --space <workspace>
+```
+
+Keep the clone's `.leapter/.sync` and project identity. For Git-managed
+projects, make changes in the connected repository. Direct updates require
+the Lab workflow **Save directly** without a Git connection.
 
 ## Try The Full Authoring Workflow
 

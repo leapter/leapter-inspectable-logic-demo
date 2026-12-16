@@ -309,7 +309,7 @@ function ProjectRow({
     setStatus({ state: "idle", models: [] });
   }
 
-  const pushCmd = `cd logic && leapter push`;
+  const pushCmd = "pnpm push --lab <lab url> --space <workspace>";
 
   return (
     <div className="border-b border-zinc-800 last:border-0">

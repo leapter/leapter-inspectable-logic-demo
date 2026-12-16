@@ -225,7 +225,7 @@ Workflow:
   2. I create Leapter blueprints (business logic) and validate them
   3. I build a tailored Next.js UI with shadcn/ui components
   4. Test locally:  pnpm dev  (one process - converter watcher + Next.js)
-  5. Deploy:        cd web && vercel deploy  (optional: pnpm push for hosted runtime/API)
+  5. Deploy:        cd web && vercel deploy  (for optional Lab access see README, “Push Blueprints to Leapter Lab”)
 ```
 
 And mention the key skills available:
