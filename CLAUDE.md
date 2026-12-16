@@ -245,7 +245,7 @@ Read everything in `requirements/` and `STYLEGUIDE.md`. Identify:
 The Leapter project lives in `leapter/`:
 1. Create blueprint(s) using the `leapter-veritas` skill
 2. Mark the entry-point function as `public function`. The project's name, description
-   and language version are in `leapter/veritas.json`, its id in `leapter/leapter.project`
+   and language version are in `leapter/veritas.json`, its id and technical name (`identifier`) in `leapter/leapter.project`
 3. Validate: `cd leapter && ../.leapter-tools/cli/leapter validate`
 4. Test: `../.leapter-tools/cli/leapter runtime run --model <slug> --input '{...}'`
 
@@ -362,7 +362,7 @@ leapter-inspectable-logic-demo/
 ├── STYLEGUIDE.md                      ← Visual identity (colors, fonts, components)
 ├── requirements/                      ← Business rules & specs (input for Claude)
 ├── leapter/                           ← Leapter project (single project)
-│   ├── leapter.project                ← Project id
+│   ├── leapter.project                ← Project id and technical name (identifier)
 │   ├── veritas.json                   ← Language version, name, description
 │   ├── logic/<slug>/<slug>.logic.vts  ← Blueprint files
 │   └── data/                          ← Shared types (optional)

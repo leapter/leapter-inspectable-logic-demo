@@ -387,7 +387,7 @@ function readManifest(projectRoot) {
     // project.metadata rather than feed schema-violating data downstream.
     if (typeof app.id !== "string" || app.id.length === 0) return null;
     const data = {
-      leap_format: raw.leapVersion ?? raw.leapFormat ?? 1,
+      leap_format: typeof raw.leapFormat === "number" ? raw.leapFormat : 1,
       app_id: app.id,
       app_label: typeof app.label === "string" ? app.label : "",
       version: typeof raw.version === "string" ? raw.version : "",

@@ -1,6 +1,7 @@
 {
-  "leapVersion": 1,
+  "leapFormat": 2,
   "project": {
-    "id": "180269b6-971b-4c2b-b68f-3a387afb5ec3"
+    "id": "180269b6-971b-4c2b-b68f-3a387afb5ec3",
+    "identifier": "pizza-pricing-calculator-180269"
   }
 }

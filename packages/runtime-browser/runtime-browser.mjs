@@ -1,91 +1,7407 @@
-var Vp=Object.defineProperty;var Ue=(e,t)=>{for(var r in t)Vp(e,r,{get:t[r],enumerable:!0})};var q=[];for(let e=0;e<256;++e)q.push((e+256).toString(16).slice(1));function Ja(e,t=0){return(q[e[t+0]]+q[e[t+1]]+q[e[t+2]]+q[e[t+3]]+"-"+q[e[t+4]]+q[e[t+5]]+"-"+q[e[t+6]]+q[e[t+7]]+"-"+q[e[t+8]]+q[e[t+9]]+"-"+q[e[t+10]]+q[e[t+11]]+q[e[t+12]]+q[e[t+13]]+q[e[t+14]]+q[e[t+15]]).toLowerCase()}var wn,Fp=new Uint8Array(16);function Sn(){if(!wn){if(typeof crypto>"u"||!crypto.getRandomValues)throw new Error("crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported");wn=crypto.getRandomValues.bind(crypto)}return wn(Fp)}var Bp=typeof crypto<"u"&&crypto.randomUUID&&crypto.randomUUID.bind(crypto),In={randomUUID:Bp};function Jp(e,t,r){if(In.randomUUID&&!t&&!e)return In.randomUUID();e=e||{};let n=e.random??e.rng?.()??Sn();if(n.length<16)throw new Error("Random bytes length must be >= 16");if(n[6]=n[6]&15|64,n[8]=n[8]&63|128,t){if(r=r||0,r<0||r+16>t.length)throw new RangeError(`UUID byte range ${r}:${r+15} is out of buffer bounds`);for(let i=0;i<16;++i)t[r+i]=n[i];return t}return Ja(n)}var vt=Jp;var qp=Object.freeze({status:"aborted"});function p(e,t,r){function n(s,c){if(s._zod||Object.defineProperty(s,"_zod",{value:{def:c,constr:a,traits:new Set},enumerable:!1}),s._zod.traits.has(e))return;s._zod.traits.add(e),t(s,c);let l=a.prototype,d=Object.keys(l);for(let f=0;f<d.length;f++){let h=d[f];h in s||(s[h]=l[h].bind(s))}}let i=r?.Parent??Object;class o extends i{}Object.defineProperty(o,"name",{value:e});function a(s){var c;let l=r?.Parent?new o:this;n(l,s),(c=l._zod).deferred??(c.deferred=[]);for(let d of l._zod.deferred)d();return l}return Object.defineProperty(a,"init",{value:n}),Object.defineProperty(a,Symbol.hasInstance,{value:s=>r?.Parent&&s instanceof r.Parent?!0:s?._zod?.traits?.has(e)}),Object.defineProperty(a,"name",{value:e}),a}var qa=Symbol("zod_brand"),me=class extends Error{constructor(){super("Encountered Promise during synchronous parse. Use .parseAsync() instead.")}},Me=class extends Error{constructor(t){super(`Encountered unidirectional transform during encode: ${t}`),this.name="ZodEncodeError"}},nr={};function F(e){return e&&Object.assign(nr,e),nr}var g={};Ue(g,{BIGINT_FORMAT_RANGES:()=>An,Class:()=>kn,NUMBER_FORMAT_RANGES:()=>On,aborted:()=>Ee,allowsEval:()=>Dn,assert:()=>Hp,assertEqual:()=>Wp,assertIs:()=>Kp,assertNever:()=>Yp,assertNotEqual:()=>Gp,assignProp:()=>ze,base64ToUint8Array:()=>Ka,base64urlToUint8Array:()=>fm,cached:()=>Qe,captureStackTrace:()=>or,cleanEnum:()=>mm,cleanRegex:()=>_t,clone:()=>te,cloneDef:()=>Qp,createTransparentProxy:()=>om,defineLazy:()=>z,esc:()=>ir,escapeRegex:()=>ae,extend:()=>cm,finalizeIssue:()=>Q,floatSafeRemainder:()=>En,getElementAtPath:()=>em,getEnumValues:()=>xt,getLengthableOrigin:()=>wt,getParsedType:()=>im,getSizableOrigin:()=>Tt,hexToUint8Array:()=>hm,isObject:()=>Ze,isPlainObject:()=>ke,issue:()=>et,joinValues:()=>_,jsonStringifyReplacer:()=>Xe,merge:()=>um,mergeDefs:()=>ye,normalizeParams:()=>y,nullish:()=>Ie,numKeys:()=>nm,objectClone:()=>Xp,omit:()=>sm,optionalKeys:()=>Rn,parsedType:()=>T,partial:()=>dm,pick:()=>am,prefixIssues:()=>re,primitiveTypes:()=>Cn,promiseAllObject:()=>tm,propertyKeyTypes:()=>$t,randomString:()=>rm,required:()=>pm,safeExtend:()=>lm,shallowClone:()=>Ga,slugify:()=>Nn,stringifyPrimitive:()=>$,uint8ArrayToBase64:()=>Ya,uint8ArrayToBase64url:()=>gm,uint8ArrayToHex:()=>ym,unwrapMessage:()=>bt});function Wp(e){return e}function Gp(e){return e}function Kp(e){}function Yp(e){throw new Error("Unexpected value in exhaustive check")}function Hp(e){}function xt(e){let t=Object.values(e).filter(n=>typeof n=="number");return Object.entries(e).filter(([n,i])=>t.indexOf(+n)===-1).map(([n,i])=>i)}function _(e,t="|"){return e.map(r=>$(r)).join(t)}function Xe(e,t){return typeof t=="bigint"?t.toString():t}function Qe(e){return{get value(){{let r=e();return Object.defineProperty(this,"value",{value:r}),r}throw new Error("cached value already set")}}}function Ie(e){return e==null}function _t(e){let t=e.startsWith("^")?1:0,r=e.endsWith("$")?e.length-1:e.length;return e.slice(t,r)}function En(e,t){let r=(e.toString().split(".")[1]||"").length,n=t.toString(),i=(n.split(".")[1]||"").length;if(i===0&&/\d?e-\d?/.test(n)){let c=n.match(/\d?e-(\d?)/);c?.[1]&&(i=Number.parseInt(c[1]))}let o=r>i?r:i,a=Number.parseInt(e.toFixed(o).replace(".","")),s=Number.parseInt(t.toFixed(o).replace(".",""));return a%s/10**o}var Wa=Symbol("evaluating");function z(e,t,r){let n;Object.defineProperty(e,t,{get(){if(n!==Wa)return n===void 0&&(n=Wa,n=r()),n},set(i){Object.defineProperty(e,t,{value:i})},configurable:!0})}function Xp(e){return Object.create(Object.getPrototypeOf(e),Object.getOwnPropertyDescriptors(e))}function ze(e,t,r){Object.defineProperty(e,t,{value:r,writable:!0,enumerable:!0,configurable:!0})}function ye(...e){let t={};for(let r of e){let n=Object.getOwnPropertyDescriptors(r);Object.assign(t,n)}return Object.defineProperties({},t)}function Qp(e){return ye(e._zod.def)}function em(e,t){return t?t.reduce((r,n)=>r?.[n],e):e}function tm(e){let t=Object.keys(e),r=t.map(n=>e[n]);return Promise.all(r).then(n=>{let i={};for(let o=0;o<t.length;o++)i[t[o]]=n[o];return i})}function rm(e=10){let t="abcdefghijklmnopqrstuvwxyz",r="";for(let n=0;n<e;n++)r+=t[Math.floor(Math.random()*t.length)];return r}function ir(e){return JSON.stringify(e)}function Nn(e){return e.toLowerCase().trim().replace(/[^\w\s-]/g,"").replace(/[\s_-]+/g,"-").replace(/^-+|-+$/g,"")}var or="captureStackTrace"in Error?Error.captureStackTrace:(...e)=>{};function Ze(e){return typeof e=="object"&&e!==null&&!Array.isArray(e)}var Dn=Qe(()=>{if(typeof navigator<"u"&&navigator?.userAgent?.includes("Cloudflare"))return!1;try{let e=Function;return new e(""),!0}catch{return!1}});function ke(e){if(Ze(e)===!1)return!1;let t=e.constructor;if(t===void 0||typeof t!="function")return!0;let r=t.prototype;return!(Ze(r)===!1||Object.prototype.hasOwnProperty.call(r,"isPrototypeOf")===!1)}function Ga(e){return ke(e)?{...e}:Array.isArray(e)?[...e]:e}function nm(e){let t=0;for(let r in e)Object.prototype.hasOwnProperty.call(e,r)&&t++;return t}var im=e=>{let t=typeof e;switch(t){case"undefined":return"undefined";case"string":return"string";case"number":return Number.isNaN(e)?"nan":"number";case"boolean":return"boolean";case"function":return"function";case"bigint":return"bigint";case"symbol":return"symbol";case"object":return Array.isArray(e)?"array":e===null?"null":e.then&&typeof e.then=="function"&&e.catch&&typeof e.catch=="function"?"promise":typeof Map<"u"&&e instanceof Map?"map":typeof Set<"u"&&e instanceof Set?"set":typeof Date<"u"&&e instanceof Date?"date":typeof File<"u"&&e instanceof File?"file":"object";default:throw new Error(`Unknown data type: ${t}`)}},$t=new Set(["string","number","symbol"]),Cn=new Set(["string","number","bigint","boolean","symbol","undefined"]);function ae(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function te(e,t,r){let n=new e._zod.constr(t??e._zod.def);return(!t||r?.parent)&&(n._zod.parent=e),n}function y(e){let t=e;if(!t)return{};if(typeof t=="string")return{error:()=>t};if(t?.message!==void 0){if(t?.error!==void 0)throw new Error("Cannot specify both `message` and `error` params");t.error=t.message}return delete t.message,typeof t.error=="string"?{...t,error:()=>t.error}:t}function om(e){let t;return new Proxy({},{get(r,n,i){return t??(t=e()),Reflect.get(t,n,i)},set(r,n,i,o){return t??(t=e()),Reflect.set(t,n,i,o)},has(r,n){return t??(t=e()),Reflect.has(t,n)},deleteProperty(r,n){return t??(t=e()),Reflect.deleteProperty(t,n)},ownKeys(r){return t??(t=e()),Reflect.ownKeys(t)},getOwnPropertyDescriptor(r,n){return t??(t=e()),Reflect.getOwnPropertyDescriptor(t,n)},defineProperty(r,n,i){return t??(t=e()),Reflect.defineProperty(t,n,i)}})}function $(e){return typeof e=="bigint"?e.toString()+"n":typeof e=="string"?`"${e}"`:`${e}`}function Rn(e){return Object.keys(e).filter(t=>e[t]._zod.optin==="optional"&&e[t]._zod.optout==="optional")}var On={safeint:[Number.MIN_SAFE_INTEGER,Number.MAX_SAFE_INTEGER],int32:[-2147483648,2147483647],uint32:[0,4294967295],float32:[-34028234663852886e22,34028234663852886e22],float64:[-Number.MAX_VALUE,Number.MAX_VALUE]},An={int64:[BigInt("-9223372036854775808"),BigInt("9223372036854775807")],uint64:[BigInt(0),BigInt("18446744073709551615")]};function am(e,t){let r=e._zod.def,n=r.checks;if(n&&n.length>0)throw new Error(".pick() cannot be used on object schemas containing refinements");let o=ye(e._zod.def,{get shape(){let a={};for(let s in t){if(!(s in r.shape))throw new Error(`Unrecognized key: "${s}"`);t[s]&&(a[s]=r.shape[s])}return ze(this,"shape",a),a},checks:[]});return te(e,o)}function sm(e,t){let r=e._zod.def,n=r.checks;if(n&&n.length>0)throw new Error(".omit() cannot be used on object schemas containing refinements");let o=ye(e._zod.def,{get shape(){let a={...e._zod.def.shape};for(let s in t){if(!(s in r.shape))throw new Error(`Unrecognized key: "${s}"`);t[s]&&delete a[s]}return ze(this,"shape",a),a},checks:[]});return te(e,o)}function cm(e,t){if(!ke(t))throw new Error("Invalid input to extend: expected a plain object");let r=e._zod.def.checks;if(r&&r.length>0){let o=e._zod.def.shape;for(let a in t)if(Object.getOwnPropertyDescriptor(o,a)!==void 0)throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.")}let i=ye(e._zod.def,{get shape(){let o={...e._zod.def.shape,...t};return ze(this,"shape",o),o}});return te(e,i)}function lm(e,t){if(!ke(t))throw new Error("Invalid input to safeExtend: expected a plain object");let r=ye(e._zod.def,{get shape(){let n={...e._zod.def.shape,...t};return ze(this,"shape",n),n}});return te(e,r)}function um(e,t){let r=ye(e._zod.def,{get shape(){let n={...e._zod.def.shape,...t._zod.def.shape};return ze(this,"shape",n),n},get catchall(){return t._zod.def.catchall},checks:[]});return te(e,r)}function dm(e,t,r){let i=t._zod.def.checks;if(i&&i.length>0)throw new Error(".partial() cannot be used on object schemas containing refinements");let a=ye(t._zod.def,{get shape(){let s=t._zod.def.shape,c={...s};if(r)for(let l in r){if(!(l in s))throw new Error(`Unrecognized key: "${l}"`);r[l]&&(c[l]=e?new e({type:"optional",innerType:s[l]}):s[l])}else for(let l in s)c[l]=e?new e({type:"optional",innerType:s[l]}):s[l];return ze(this,"shape",c),c},checks:[]});return te(t,a)}function pm(e,t,r){let n=ye(t._zod.def,{get shape(){let i=t._zod.def.shape,o={...i};if(r)for(let a in r){if(!(a in o))throw new Error(`Unrecognized key: "${a}"`);r[a]&&(o[a]=new e({type:"nonoptional",innerType:i[a]}))}else for(let a in i)o[a]=new e({type:"nonoptional",innerType:i[a]});return ze(this,"shape",o),o}});return te(t,n)}function Ee(e,t=0){if(e.aborted===!0)return!0;for(let r=t;r<e.issues.length;r++)if(e.issues[r]?.continue!==!0)return!0;return!1}function re(e,t){return t.map(r=>{var n;return(n=r).path??(n.path=[]),r.path.unshift(e),r})}function bt(e){return typeof e=="string"?e:e?.message}function Q(e,t,r){let n={...e,path:e.path??[]};if(!e.message){let i=bt(e.inst?._zod.def?.error?.(e))??bt(t?.error?.(e))??bt(r.customError?.(e))??bt(r.localeError?.(e))??"Invalid input";n.message=i}return delete n.inst,delete n.continue,t?.reportInput||delete n.input,n}function Tt(e){return e instanceof Set?"set":e instanceof Map?"map":e instanceof File?"file":"unknown"}function wt(e){return Array.isArray(e)?"array":typeof e=="string"?"string":"unknown"}function T(e){let t=typeof e;switch(t){case"number":return Number.isNaN(e)?"nan":"number";case"object":{if(e===null)return"null";if(Array.isArray(e))return"array";let r=e;if(r&&Object.getPrototypeOf(r)!==Object.prototype&&"constructor"in r&&r.constructor)return r.constructor.name}}return t}function et(...e){let[t,r,n]=e;return typeof t=="string"?{message:t,code:"custom",input:r,inst:n}:{...t}}function mm(e){return Object.entries(e).filter(([t,r])=>Number.isNaN(Number.parseInt(t,10))).map(t=>t[1])}function Ka(e){let t=atob(e),r=new Uint8Array(t.length);for(let n=0;n<t.length;n++)r[n]=t.charCodeAt(n);return r}function Ya(e){let t="";for(let r=0;r<e.length;r++)t+=String.fromCharCode(e[r]);return btoa(t)}function fm(e){let t=e.replace(/-/g,"+").replace(/_/g,"/"),r="=".repeat((4-t.length%4)%4);return Ka(t+r)}function gm(e){return Ya(e).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"")}function hm(e){let t=e.replace(/^0x/,"");if(t.length%2!==0)throw new Error("Invalid hex string length");let r=new Uint8Array(t.length/2);for(let n=0;n<t.length;n+=2)r[n/2]=Number.parseInt(t.slice(n,n+2),16);return r}function ym(e){return Array.from(e).map(t=>t.toString(16).padStart(2,"0")).join("")}var kn=class{constructor(...t){}};var Ha=(e,t)=>{e.name="$ZodError",Object.defineProperty(e,"_zod",{value:e._zod,enumerable:!1}),Object.defineProperty(e,"issues",{value:t,enumerable:!1}),e.message=JSON.stringify(t,Xe,2),Object.defineProperty(e,"toString",{value:()=>e.message,enumerable:!1})},ar=p("$ZodError",Ha),St=p("$ZodError",Ha,{Parent:Error});function Ln(e,t=r=>r.message){let r={},n=[];for(let i of e.issues)i.path.length>0?(r[i.path[0]]=r[i.path[0]]||[],r[i.path[0]].push(t(i))):n.push(t(i));return{formErrors:n,fieldErrors:r}}function Pn(e,t=r=>r.message){let r={_errors:[]},n=i=>{for(let o of i.issues)if(o.code==="invalid_union"&&o.errors.length)o.errors.map(a=>n({issues:a}));else if(o.code==="invalid_key")n({issues:o.issues});else if(o.code==="invalid_element")n({issues:o.issues});else if(o.path.length===0)r._errors.push(t(o));else{let a=r,s=0;for(;s<o.path.length;){let c=o.path[s];s===o.path.length-1?(a[c]=a[c]||{_errors:[]},a[c]._errors.push(t(o))):a[c]=a[c]||{_errors:[]},a=a[c],s++}}};return n(e),r}var It=e=>(t,r,n,i)=>{let o=n?Object.assign(n,{async:!1}):{async:!1},a=t._zod.run({value:r,issues:[]},o);if(a instanceof Promise)throw new me;if(a.issues.length){let s=new(i?.Err??e)(a.issues.map(c=>Q(c,o,F())));throw or(s,i?.callee),s}return a.value},jn=It(St),zt=e=>async(t,r,n,i)=>{let o=n?Object.assign(n,{async:!0}):{async:!0},a=t._zod.run({value:r,issues:[]},o);if(a instanceof Promise&&(a=await a),a.issues.length){let s=new(i?.Err??e)(a.issues.map(c=>Q(c,o,F())));throw or(s,i?.callee),s}return a.value},Un=zt(St),kt=e=>(t,r,n)=>{let i=n?{...n,async:!1}:{async:!1},o=t._zod.run({value:r,issues:[]},i);if(o instanceof Promise)throw new me;return o.issues.length?{success:!1,error:new(e??ar)(o.issues.map(a=>Q(a,i,F())))}:{success:!0,data:o.value}},Xa=kt(St),Et=e=>async(t,r,n)=>{let i=n?Object.assign(n,{async:!0}):{async:!0},o=t._zod.run({value:r,issues:[]},i);return o instanceof Promise&&(o=await o),o.issues.length?{success:!1,error:new e(o.issues.map(a=>Q(a,i,F())))}:{success:!0,data:o.value}},Qa=Et(St),es=e=>(t,r,n)=>{let i=n?Object.assign(n,{direction:"backward"}):{direction:"backward"};return It(e)(t,r,i)};var ts=e=>(t,r,n)=>It(e)(t,r,n);var rs=e=>async(t,r,n)=>{let i=n?Object.assign(n,{direction:"backward"}):{direction:"backward"};return zt(e)(t,r,i)};var ns=e=>async(t,r,n)=>zt(e)(t,r,n);var is=e=>(t,r,n)=>{let i=n?Object.assign(n,{direction:"backward"}):{direction:"backward"};return kt(e)(t,r,i)};var os=e=>(t,r,n)=>kt(e)(t,r,n);var as=e=>async(t,r,n)=>{let i=n?Object.assign(n,{direction:"backward"}):{direction:"backward"};return Et(e)(t,r,i)};var ss=e=>async(t,r,n)=>Et(e)(t,r,n);var fe={};Ue(fe,{base64:()=>ti,base64url:()=>sr,bigint:()=>si,boolean:()=>li,browserEmail:()=>Im,cidrv4:()=>Qn,cidrv6:()=>ei,cuid:()=>Mn,cuid2:()=>Zn,date:()=>ni,datetime:()=>oi,domain:()=>Em,duration:()=>qn,e164:()=>ri,email:()=>Gn,emoji:()=>Kn,extendedDuration:()=>bm,guid:()=>Wn,hex:()=>Nm,hostname:()=>km,html5Email:()=>Tm,idnEmail:()=>Sm,integer:()=>ci,ipv4:()=>Yn,ipv6:()=>Hn,ksuid:()=>Bn,lowercase:()=>pi,mac:()=>Xn,md5_base64:()=>Cm,md5_base64url:()=>Rm,md5_hex:()=>Dm,nanoid:()=>Jn,null:()=>ui,number:()=>cr,rfc5322Email:()=>wm,sha1_base64:()=>Am,sha1_base64url:()=>Lm,sha1_hex:()=>Om,sha256_base64:()=>jm,sha256_base64url:()=>Um,sha256_hex:()=>Pm,sha384_base64:()=>Zm,sha384_base64url:()=>Vm,sha384_hex:()=>Mm,sha512_base64:()=>Bm,sha512_base64url:()=>Jm,sha512_hex:()=>Fm,string:()=>ai,time:()=>ii,ulid:()=>Vn,undefined:()=>di,unicodeEmail:()=>cs,uppercase:()=>mi,uuid:()=>Ve,uuid4:()=>xm,uuid6:()=>_m,uuid7:()=>$m,xid:()=>Fn});var Mn=/^[cC][^\s-]{8,}$/,Zn=/^[0-9a-z]+$/,Vn=/^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/,Fn=/^[0-9a-vA-V]{20}$/,Bn=/^[A-Za-z0-9]{27}$/,Jn=/^[a-zA-Z0-9_-]{21}$/,qn=/^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/,bm=/^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/,Wn=/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/,Ve=e=>e?new RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${e}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`):/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,xm=Ve(4),_m=Ve(6),$m=Ve(7),Gn=/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,Tm=/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/,wm=/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,cs=/^[^\s@"]{1,64}@[^\s@]{1,255}$/u,Sm=cs,Im=/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/,zm="^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$";function Kn(){return new RegExp(zm,"u")}var Yn=/^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/,Hn=/^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/,Xn=e=>{let t=ae(e??":");return new RegExp(`^(?:[0-9A-F]{2}${t}){5}[0-9A-F]{2}$|^(?:[0-9a-f]{2}${t}){5}[0-9a-f]{2}$`)},Qn=/^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/,ei=/^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::|([0-9a-fA-F]{1,4})?::([0-9a-fA-F]{1,4}:?){0,6})\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,ti=/^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$/,sr=/^[A-Za-z0-9_-]*$/,km=/^(?=.{1,253}\.?$)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[-0-9a-zA-Z]{0,61}[0-9a-zA-Z])?)*\.?$/,Em=/^([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/,ri=/^\+[1-9]\d{6,14}$/,ls="(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))",ni=new RegExp(`^${ls}$`);function us(e){let t="(?:[01]\\d|2[0-3]):[0-5]\\d";return typeof e.precision=="number"?e.precision===-1?`${t}`:e.precision===0?`${t}:[0-5]\\d`:`${t}:[0-5]\\d\\.\\d{${e.precision}}`:`${t}(?::[0-5]\\d(?:\\.\\d+)?)?`}function ii(e){return new RegExp(`^${us(e)}$`)}function oi(e){let t=us({precision:e.precision}),r=["Z"];e.local&&r.push(""),e.offset&&r.push("([+-](?:[01]\\d|2[0-3]):[0-5]\\d)");let n=`${t}(?:${r.join("|")})`;return new RegExp(`^${ls}T(?:${n})$`)}var ai=e=>{let t=e?`[\\s\\S]{${e?.minimum??0},${e?.maximum??""}}`:"[\\s\\S]*";return new RegExp(`^${t}$`)},si=/^-?\d+n?$/,ci=/^-?\d+$/,cr=/^-?\d+(?:\.\d+)?$/,li=/^(?:true|false)$/i,ui=/^null$/i;var di=/^undefined$/i;var pi=/^[^A-Z]*$/,mi=/^[^a-z]*$/,Nm=/^[0-9a-fA-F]*$/;function Nt(e,t){return new RegExp(`^[A-Za-z0-9+/]{${e}}${t}$`)}function Dt(e){return new RegExp(`^[A-Za-z0-9_-]{${e}}$`)}var Dm=/^[0-9a-fA-F]{32}$/,Cm=Nt(22,"=="),Rm=Dt(22),Om=/^[0-9a-fA-F]{40}$/,Am=Nt(27,"="),Lm=Dt(27),Pm=/^[0-9a-fA-F]{64}$/,jm=Nt(43,"="),Um=Dt(43),Mm=/^[0-9a-fA-F]{96}$/,Zm=Nt(64,""),Vm=Dt(64),Fm=/^[0-9a-fA-F]{128}$/,Bm=Nt(86,"=="),Jm=Dt(86);var O=p("$ZodCheck",(e,t)=>{var r;e._zod??(e._zod={}),e._zod.def=t,(r=e._zod).onattach??(r.onattach=[])}),ps={number:"number",bigint:"bigint",object:"date"},fi=p("$ZodCheckLessThan",(e,t)=>{O.init(e,t);let r=ps[typeof t.value];e._zod.onattach.push(n=>{let i=n._zod.bag,o=(t.inclusive?i.maximum:i.exclusiveMaximum)??Number.POSITIVE_INFINITY;t.value<o&&(t.inclusive?i.maximum=t.value:i.exclusiveMaximum=t.value)}),e._zod.check=n=>{(t.inclusive?n.value<=t.value:n.value<t.value)||n.issues.push({origin:r,code:"too_big",maximum:typeof t.value=="object"?t.value.getTime():t.value,input:n.value,inclusive:t.inclusive,inst:e,continue:!t.abort})}}),gi=p("$ZodCheckGreaterThan",(e,t)=>{O.init(e,t);let r=ps[typeof t.value];e._zod.onattach.push(n=>{let i=n._zod.bag,o=(t.inclusive?i.minimum:i.exclusiveMinimum)??Number.NEGATIVE_INFINITY;t.value>o&&(t.inclusive?i.minimum=t.value:i.exclusiveMinimum=t.value)}),e._zod.check=n=>{(t.inclusive?n.value>=t.value:n.value>t.value)||n.issues.push({origin:r,code:"too_small",minimum:typeof t.value=="object"?t.value.getTime():t.value,input:n.value,inclusive:t.inclusive,inst:e,continue:!t.abort})}}),ms=p("$ZodCheckMultipleOf",(e,t)=>{O.init(e,t),e._zod.onattach.push(r=>{var n;(n=r._zod.bag).multipleOf??(n.multipleOf=t.value)}),e._zod.check=r=>{if(typeof r.value!=typeof t.value)throw new Error("Cannot mix number and bigint in multiple_of check.");(typeof r.value=="bigint"?r.value%t.value===BigInt(0):En(r.value,t.value)===0)||r.issues.push({origin:typeof r.value,code:"not_multiple_of",divisor:t.value,input:r.value,inst:e,continue:!t.abort})}}),fs=p("$ZodCheckNumberFormat",(e,t)=>{O.init(e,t),t.format=t.format||"float64";let r=t.format?.includes("int"),n=r?"int":"number",[i,o]=On[t.format];e._zod.onattach.push(a=>{let s=a._zod.bag;s.format=t.format,s.minimum=i,s.maximum=o,r&&(s.pattern=ci)}),e._zod.check=a=>{let s=a.value;if(r){if(!Number.isInteger(s)){a.issues.push({expected:n,format:t.format,code:"invalid_type",continue:!1,input:s,inst:e});return}if(!Number.isSafeInteger(s)){s>0?a.issues.push({input:s,code:"too_big",maximum:Number.MAX_SAFE_INTEGER,note:"Integers must be within the safe integer range.",inst:e,origin:n,inclusive:!0,continue:!t.abort}):a.issues.push({input:s,code:"too_small",minimum:Number.MIN_SAFE_INTEGER,note:"Integers must be within the safe integer range.",inst:e,origin:n,inclusive:!0,continue:!t.abort});return}}s<i&&a.issues.push({origin:"number",input:s,code:"too_small",minimum:i,inclusive:!0,inst:e,continue:!t.abort}),s>o&&a.issues.push({origin:"number",input:s,code:"too_big",maximum:o,inclusive:!0,inst:e,continue:!t.abort})}}),gs=p("$ZodCheckBigIntFormat",(e,t)=>{O.init(e,t);let[r,n]=An[t.format];e._zod.onattach.push(i=>{let o=i._zod.bag;o.format=t.format,o.minimum=r,o.maximum=n}),e._zod.check=i=>{let o=i.value;o<r&&i.issues.push({origin:"bigint",input:o,code:"too_small",minimum:r,inclusive:!0,inst:e,continue:!t.abort}),o>n&&i.issues.push({origin:"bigint",input:o,code:"too_big",maximum:n,inclusive:!0,inst:e,continue:!t.abort})}}),hs=p("$ZodCheckMaxSize",(e,t)=>{var r;O.init(e,t),(r=e._zod.def).when??(r.when=n=>{let i=n.value;return!Ie(i)&&i.size!==void 0}),e._zod.onattach.push(n=>{let i=n._zod.bag.maximum??Number.POSITIVE_INFINITY;t.maximum<i&&(n._zod.bag.maximum=t.maximum)}),e._zod.check=n=>{let i=n.value;i.size<=t.maximum||n.issues.push({origin:Tt(i),code:"too_big",maximum:t.maximum,inclusive:!0,input:i,inst:e,continue:!t.abort})}}),ys=p("$ZodCheckMinSize",(e,t)=>{var r;O.init(e,t),(r=e._zod.def).when??(r.when=n=>{let i=n.value;return!Ie(i)&&i.size!==void 0}),e._zod.onattach.push(n=>{let i=n._zod.bag.minimum??Number.NEGATIVE_INFINITY;t.minimum>i&&(n._zod.bag.minimum=t.minimum)}),e._zod.check=n=>{let i=n.value;i.size>=t.minimum||n.issues.push({origin:Tt(i),code:"too_small",minimum:t.minimum,inclusive:!0,input:i,inst:e,continue:!t.abort})}}),vs=p("$ZodCheckSizeEquals",(e,t)=>{var r;O.init(e,t),(r=e._zod.def).when??(r.when=n=>{let i=n.value;return!Ie(i)&&i.size!==void 0}),e._zod.onattach.push(n=>{let i=n._zod.bag;i.minimum=t.size,i.maximum=t.size,i.size=t.size}),e._zod.check=n=>{let i=n.value,o=i.size;if(o===t.size)return;let a=o>t.size;n.issues.push({origin:Tt(i),...a?{code:"too_big",maximum:t.size}:{code:"too_small",minimum:t.size},inclusive:!0,exact:!0,input:n.value,inst:e,continue:!t.abort})}}),bs=p("$ZodCheckMaxLength",(e,t)=>{var r;O.init(e,t),(r=e._zod.def).when??(r.when=n=>{let i=n.value;return!Ie(i)&&i.length!==void 0}),e._zod.onattach.push(n=>{let i=n._zod.bag.maximum??Number.POSITIVE_INFINITY;t.maximum<i&&(n._zod.bag.maximum=t.maximum)}),e._zod.check=n=>{let i=n.value;if(i.length<=t.maximum)return;let a=wt(i);n.issues.push({origin:a,code:"too_big",maximum:t.maximum,inclusive:!0,input:i,inst:e,continue:!t.abort})}}),xs=p("$ZodCheckMinLength",(e,t)=>{var r;O.init(e,t),(r=e._zod.def).when??(r.when=n=>{let i=n.value;return!Ie(i)&&i.length!==void 0}),e._zod.onattach.push(n=>{let i=n._zod.bag.minimum??Number.NEGATIVE_INFINITY;t.minimum>i&&(n._zod.bag.minimum=t.minimum)}),e._zod.check=n=>{let i=n.value;if(i.length>=t.minimum)return;let a=wt(i);n.issues.push({origin:a,code:"too_small",minimum:t.minimum,inclusive:!0,input:i,inst:e,continue:!t.abort})}}),_s=p("$ZodCheckLengthEquals",(e,t)=>{var r;O.init(e,t),(r=e._zod.def).when??(r.when=n=>{let i=n.value;return!Ie(i)&&i.length!==void 0}),e._zod.onattach.push(n=>{let i=n._zod.bag;i.minimum=t.length,i.maximum=t.length,i.length=t.length}),e._zod.check=n=>{let i=n.value,o=i.length;if(o===t.length)return;let a=wt(i),s=o>t.length;n.issues.push({origin:a,...s?{code:"too_big",maximum:t.length}:{code:"too_small",minimum:t.length},inclusive:!0,exact:!0,input:n.value,inst:e,continue:!t.abort})}}),Ct=p("$ZodCheckStringFormat",(e,t)=>{var r,n;O.init(e,t),e._zod.onattach.push(i=>{let o=i._zod.bag;o.format=t.format,t.pattern&&(o.patterns??(o.patterns=new Set),o.patterns.add(t.pattern))}),t.pattern?(r=e._zod).check??(r.check=i=>{t.pattern.lastIndex=0,!t.pattern.test(i.value)&&i.issues.push({origin:"string",code:"invalid_format",format:t.format,input:i.value,...t.pattern?{pattern:t.pattern.toString()}:{},inst:e,continue:!t.abort})}):(n=e._zod).check??(n.check=()=>{})}),$s=p("$ZodCheckRegex",(e,t)=>{Ct.init(e,t),e._zod.check=r=>{t.pattern.lastIndex=0,!t.pattern.test(r.value)&&r.issues.push({origin:"string",code:"invalid_format",format:"regex",input:r.value,pattern:t.pattern.toString(),inst:e,continue:!t.abort})}}),Ts=p("$ZodCheckLowerCase",(e,t)=>{t.pattern??(t.pattern=pi),Ct.init(e,t)}),ws=p("$ZodCheckUpperCase",(e,t)=>{t.pattern??(t.pattern=mi),Ct.init(e,t)}),Ss=p("$ZodCheckIncludes",(e,t)=>{O.init(e,t);let r=ae(t.includes),n=new RegExp(typeof t.position=="number"?`^.{${t.position}}${r}`:r);t.pattern=n,e._zod.onattach.push(i=>{let o=i._zod.bag;o.patterns??(o.patterns=new Set),o.patterns.add(n)}),e._zod.check=i=>{i.value.includes(t.includes,t.position)||i.issues.push({origin:"string",code:"invalid_format",format:"includes",includes:t.includes,input:i.value,inst:e,continue:!t.abort})}}),Is=p("$ZodCheckStartsWith",(e,t)=>{O.init(e,t);let r=new RegExp(`^${ae(t.prefix)}.*`);t.pattern??(t.pattern=r),e._zod.onattach.push(n=>{let i=n._zod.bag;i.patterns??(i.patterns=new Set),i.patterns.add(r)}),e._zod.check=n=>{n.value.startsWith(t.prefix)||n.issues.push({origin:"string",code:"invalid_format",format:"starts_with",prefix:t.prefix,input:n.value,inst:e,continue:!t.abort})}}),zs=p("$ZodCheckEndsWith",(e,t)=>{O.init(e,t);let r=new RegExp(`.*${ae(t.suffix)}$`);t.pattern??(t.pattern=r),e._zod.onattach.push(n=>{let i=n._zod.bag;i.patterns??(i.patterns=new Set),i.patterns.add(r)}),e._zod.check=n=>{n.value.endsWith(t.suffix)||n.issues.push({origin:"string",code:"invalid_format",format:"ends_with",suffix:t.suffix,input:n.value,inst:e,continue:!t.abort})}});function ds(e,t,r){e.issues.length&&t.issues.push(...re(r,e.issues))}var ks=p("$ZodCheckProperty",(e,t)=>{O.init(e,t),e._zod.check=r=>{let n=t.schema._zod.run({value:r.value[t.property],issues:[]},{});if(n instanceof Promise)return n.then(i=>ds(i,r,t.property));ds(n,r,t.property)}}),Es=p("$ZodCheckMimeType",(e,t)=>{O.init(e,t);let r=new Set(t.mime);e._zod.onattach.push(n=>{n._zod.bag.mime=t.mime}),e._zod.check=n=>{r.has(n.value.type)||n.issues.push({code:"invalid_value",values:t.mime,input:n.value.type,inst:e,continue:!t.abort})}}),Ns=p("$ZodCheckOverwrite",(e,t)=>{O.init(e,t),e._zod.check=r=>{r.value=t.tx(r.value)}});var lr=class{constructor(t=[]){this.content=[],this.indent=0,this&&(this.args=t)}indented(t){this.indent+=1,t(this),this.indent-=1}write(t){if(typeof t=="function"){t(this,{execution:"sync"}),t(this,{execution:"async"});return}let n=t.split(`
-`).filter(a=>a),i=Math.min(...n.map(a=>a.length-a.trimStart().length)),o=n.map(a=>a.slice(i)).map(a=>" ".repeat(this.indent*2)+a);for(let a of o)this.content.push(a)}compile(){let t=Function,r=this?.args,i=[...(this?.content??[""]).map(o=>`  ${o}`)];return new t(...r,i.join(`
-`))}};var Cs={major:4,minor:3,patch:6};var w=p("$ZodType",(e,t)=>{var r;e??(e={}),e._zod.def=t,e._zod.bag=e._zod.bag||{},e._zod.version=Cs;let n=[...e._zod.def.checks??[]];e._zod.traits.has("$ZodCheck")&&n.unshift(e);for(let i of n)for(let o of i._zod.onattach)o(e);if(n.length===0)(r=e._zod).deferred??(r.deferred=[]),e._zod.deferred?.push(()=>{e._zod.run=e._zod.parse});else{let i=(a,s,c)=>{let l=Ee(a),d;for(let f of s){if(f._zod.def.when){if(!f._zod.def.when(a))continue}else if(l)continue;let h=a.issues.length,m=f._zod.check(a);if(m instanceof Promise&&c?.async===!1)throw new me;if(d||m instanceof Promise)d=(d??Promise.resolve()).then(async()=>{await m,a.issues.length!==h&&(l||(l=Ee(a,h)))});else{if(a.issues.length===h)continue;l||(l=Ee(a,h))}}return d?d.then(()=>a):a},o=(a,s,c)=>{if(Ee(a))return a.aborted=!0,a;let l=i(s,n,c);if(l instanceof Promise){if(c.async===!1)throw new me;return l.then(d=>e._zod.parse(d,c))}return e._zod.parse(l,c)};e._zod.run=(a,s)=>{if(s.skipChecks)return e._zod.parse(a,s);if(s.direction==="backward"){let l=e._zod.parse({value:a.value,issues:[]},{...s,skipChecks:!0});return l instanceof Promise?l.then(d=>o(d,a,s)):o(l,a,s)}let c=e._zod.parse(a,s);if(c instanceof Promise){if(s.async===!1)throw new me;return c.then(l=>i(l,n,s))}return i(c,n,s)}}z(e,"~standard",()=>({validate:i=>{try{let o=Xa(e,i);return o.success?{value:o.data}:{issues:o.error?.issues}}catch{return Qa(e,i).then(a=>a.success?{value:a.data}:{issues:a.error?.issues})}},vendor:"zod",version:1}))}),tt=p("$ZodString",(e,t)=>{w.init(e,t),e._zod.pattern=[...e?._zod.bag?.patterns??[]].pop()??ai(e._zod.bag),e._zod.parse=(r,n)=>{if(t.coerce)try{r.value=String(r.value)}catch{}return typeof r.value=="string"||r.issues.push({expected:"string",code:"invalid_type",input:r.value,inst:e}),r}}),C=p("$ZodStringFormat",(e,t)=>{Ct.init(e,t),tt.init(e,t)}),Bs=p("$ZodGUID",(e,t)=>{t.pattern??(t.pattern=Wn),C.init(e,t)}),Js=p("$ZodUUID",(e,t)=>{if(t.version){let n={v1:1,v2:2,v3:3,v4:4,v5:5,v6:6,v7:7,v8:8}[t.version];if(n===void 0)throw new Error(`Invalid UUID version: "${t.version}"`);t.pattern??(t.pattern=Ve(n))}else t.pattern??(t.pattern=Ve());C.init(e,t)}),qs=p("$ZodEmail",(e,t)=>{t.pattern??(t.pattern=Gn),C.init(e,t)}),Ws=p("$ZodURL",(e,t)=>{C.init(e,t),e._zod.check=r=>{try{let n=r.value.trim(),i=new URL(n);t.hostname&&(t.hostname.lastIndex=0,t.hostname.test(i.hostname)||r.issues.push({code:"invalid_format",format:"url",note:"Invalid hostname",pattern:t.hostname.source,input:r.value,inst:e,continue:!t.abort})),t.protocol&&(t.protocol.lastIndex=0,t.protocol.test(i.protocol.endsWith(":")?i.protocol.slice(0,-1):i.protocol)||r.issues.push({code:"invalid_format",format:"url",note:"Invalid protocol",pattern:t.protocol.source,input:r.value,inst:e,continue:!t.abort})),t.normalize?r.value=i.href:r.value=n;return}catch{r.issues.push({code:"invalid_format",format:"url",input:r.value,inst:e,continue:!t.abort})}}}),Gs=p("$ZodEmoji",(e,t)=>{t.pattern??(t.pattern=Kn()),C.init(e,t)}),Ks=p("$ZodNanoID",(e,t)=>{t.pattern??(t.pattern=Jn),C.init(e,t)}),Ys=p("$ZodCUID",(e,t)=>{t.pattern??(t.pattern=Mn),C.init(e,t)}),Hs=p("$ZodCUID2",(e,t)=>{t.pattern??(t.pattern=Zn),C.init(e,t)}),Xs=p("$ZodULID",(e,t)=>{t.pattern??(t.pattern=Vn),C.init(e,t)}),Qs=p("$ZodXID",(e,t)=>{t.pattern??(t.pattern=Fn),C.init(e,t)}),ec=p("$ZodKSUID",(e,t)=>{t.pattern??(t.pattern=Bn),C.init(e,t)}),tc=p("$ZodISODateTime",(e,t)=>{t.pattern??(t.pattern=oi(t)),C.init(e,t)}),rc=p("$ZodISODate",(e,t)=>{t.pattern??(t.pattern=ni),C.init(e,t)}),nc=p("$ZodISOTime",(e,t)=>{t.pattern??(t.pattern=ii(t)),C.init(e,t)}),ic=p("$ZodISODuration",(e,t)=>{t.pattern??(t.pattern=qn),C.init(e,t)}),oc=p("$ZodIPv4",(e,t)=>{t.pattern??(t.pattern=Yn),C.init(e,t),e._zod.bag.format="ipv4"}),ac=p("$ZodIPv6",(e,t)=>{t.pattern??(t.pattern=Hn),C.init(e,t),e._zod.bag.format="ipv6",e._zod.check=r=>{try{new URL(`http://[${r.value}]`)}catch{r.issues.push({code:"invalid_format",format:"ipv6",input:r.value,inst:e,continue:!t.abort})}}}),sc=p("$ZodMAC",(e,t)=>{t.pattern??(t.pattern=Xn(t.delimiter)),C.init(e,t),e._zod.bag.format="mac"}),cc=p("$ZodCIDRv4",(e,t)=>{t.pattern??(t.pattern=Qn),C.init(e,t)}),lc=p("$ZodCIDRv6",(e,t)=>{t.pattern??(t.pattern=ei),C.init(e,t),e._zod.check=r=>{let n=r.value.split("/");try{if(n.length!==2)throw new Error;let[i,o]=n;if(!o)throw new Error;let a=Number(o);if(`${a}`!==o)throw new Error;if(a<0||a>128)throw new Error;new URL(`http://[${i}]`)}catch{r.issues.push({code:"invalid_format",format:"cidrv6",input:r.value,inst:e,continue:!t.abort})}}});function uc(e){if(e==="")return!0;if(e.length%4!==0)return!1;try{return atob(e),!0}catch{return!1}}var dc=p("$ZodBase64",(e,t)=>{t.pattern??(t.pattern=ti),C.init(e,t),e._zod.bag.contentEncoding="base64",e._zod.check=r=>{uc(r.value)||r.issues.push({code:"invalid_format",format:"base64",input:r.value,inst:e,continue:!t.abort})}});function qm(e){if(!sr.test(e))return!1;let t=e.replace(/[-_]/g,n=>n==="-"?"+":"/"),r=t.padEnd(Math.ceil(t.length/4)*4,"=");return uc(r)}var pc=p("$ZodBase64URL",(e,t)=>{t.pattern??(t.pattern=sr),C.init(e,t),e._zod.bag.contentEncoding="base64url",e._zod.check=r=>{qm(r.value)||r.issues.push({code:"invalid_format",format:"base64url",input:r.value,inst:e,continue:!t.abort})}}),mc=p("$ZodE164",(e,t)=>{t.pattern??(t.pattern=ri),C.init(e,t)});function Wm(e,t=null){try{let r=e.split(".");if(r.length!==3)return!1;let[n]=r;if(!n)return!1;let i=JSON.parse(atob(n));return!("typ"in i&&i?.typ!=="JWT"||!i.alg||t&&(!("alg"in i)||i.alg!==t))}catch{return!1}}var fc=p("$ZodJWT",(e,t)=>{C.init(e,t),e._zod.check=r=>{Wm(r.value,t.alg)||r.issues.push({code:"invalid_format",format:"jwt",input:r.value,inst:e,continue:!t.abort})}}),gc=p("$ZodCustomStringFormat",(e,t)=>{C.init(e,t),e._zod.check=r=>{t.fn(r.value)||r.issues.push({code:"invalid_format",format:t.format,input:r.value,inst:e,continue:!t.abort})}}),yi=p("$ZodNumber",(e,t)=>{w.init(e,t),e._zod.pattern=e._zod.bag.pattern??cr,e._zod.parse=(r,n)=>{if(t.coerce)try{r.value=Number(r.value)}catch{}let i=r.value;if(typeof i=="number"&&!Number.isNaN(i)&&Number.isFinite(i))return r;let o=typeof i=="number"?Number.isNaN(i)?"NaN":Number.isFinite(i)?void 0:"Infinity":void 0;return r.issues.push({expected:"number",code:"invalid_type",input:i,inst:e,...o?{received:o}:{}}),r}}),hc=p("$ZodNumberFormat",(e,t)=>{fs.init(e,t),yi.init(e,t)}),gr=p("$ZodBoolean",(e,t)=>{w.init(e,t),e._zod.pattern=li,e._zod.parse=(r,n)=>{if(t.coerce)try{r.value=!!r.value}catch{}let i=r.value;return typeof i=="boolean"||r.issues.push({expected:"boolean",code:"invalid_type",input:i,inst:e}),r}}),vi=p("$ZodBigInt",(e,t)=>{w.init(e,t),e._zod.pattern=si,e._zod.parse=(r,n)=>{if(t.coerce)try{r.value=BigInt(r.value)}catch{}return typeof r.value=="bigint"||r.issues.push({expected:"bigint",code:"invalid_type",input:r.value,inst:e}),r}}),yc=p("$ZodBigIntFormat",(e,t)=>{gs.init(e,t),vi.init(e,t)}),vc=p("$ZodSymbol",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value;return typeof i=="symbol"||r.issues.push({expected:"symbol",code:"invalid_type",input:i,inst:e}),r}}),bc=p("$ZodUndefined",(e,t)=>{w.init(e,t),e._zod.pattern=di,e._zod.values=new Set([void 0]),e._zod.optin="optional",e._zod.optout="optional",e._zod.parse=(r,n)=>{let i=r.value;return typeof i>"u"||r.issues.push({expected:"undefined",code:"invalid_type",input:i,inst:e}),r}}),xc=p("$ZodNull",(e,t)=>{w.init(e,t),e._zod.pattern=ui,e._zod.values=new Set([null]),e._zod.parse=(r,n)=>{let i=r.value;return i===null||r.issues.push({expected:"null",code:"invalid_type",input:i,inst:e}),r}}),_c=p("$ZodAny",(e,t)=>{w.init(e,t),e._zod.parse=r=>r}),$c=p("$ZodUnknown",(e,t)=>{w.init(e,t),e._zod.parse=r=>r}),Tc=p("$ZodNever",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>(r.issues.push({expected:"never",code:"invalid_type",input:r.value,inst:e}),r)}),wc=p("$ZodVoid",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value;return typeof i>"u"||r.issues.push({expected:"void",code:"invalid_type",input:i,inst:e}),r}}),Sc=p("$ZodDate",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{if(t.coerce)try{r.value=new Date(r.value)}catch{}let i=r.value,o=i instanceof Date;return o&&!Number.isNaN(i.getTime())||r.issues.push({expected:"date",code:"invalid_type",input:i,...o?{received:"Invalid Date"}:{},inst:e}),r}});function Rs(e,t,r){e.issues.length&&t.issues.push(...re(r,e.issues)),t.value[r]=e.value}var Ic=p("$ZodArray",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value;if(!Array.isArray(i))return r.issues.push({expected:"array",code:"invalid_type",input:i,inst:e}),r;r.value=Array(i.length);let o=[];for(let a=0;a<i.length;a++){let s=i[a],c=t.element._zod.run({value:s,issues:[]},n);c instanceof Promise?o.push(c.then(l=>Rs(l,r,a))):Rs(c,r,a)}return o.length?Promise.all(o).then(()=>r):r}});function fr(e,t,r,n,i){if(e.issues.length){if(i&&!(r in n))return;t.issues.push(...re(r,e.issues))}e.value===void 0?r in n&&(t.value[r]=void 0):t.value[r]=e.value}function zc(e){let t=Object.keys(e.shape);for(let n of t)if(!e.shape?.[n]?._zod?.traits?.has("$ZodType"))throw new Error(`Invalid element at key "${n}": expected a Zod schema`);let r=Rn(e.shape);return{...e,keys:t,keySet:new Set(t),numKeys:t.length,optionalKeys:new Set(r)}}function kc(e,t,r,n,i,o){let a=[],s=i.keySet,c=i.catchall._zod,l=c.def.type,d=c.optout==="optional";for(let f in t){if(s.has(f))continue;if(l==="never"){a.push(f);continue}let h=c.run({value:t[f],issues:[]},n);h instanceof Promise?e.push(h.then(m=>fr(m,r,f,t,d))):fr(h,r,f,t,d)}return a.length&&r.issues.push({code:"unrecognized_keys",keys:a,input:t,inst:o}),e.length?Promise.all(e).then(()=>r):r}var Gm=p("$ZodObject",(e,t)=>{if(w.init(e,t),!Object.getOwnPropertyDescriptor(t,"shape")?.get){let s=t.shape;Object.defineProperty(t,"shape",{get:()=>{let c={...s};return Object.defineProperty(t,"shape",{value:c}),c}})}let n=Qe(()=>zc(t));z(e._zod,"propValues",()=>{let s=t.shape,c={};for(let l in s){let d=s[l]._zod;if(d.values){c[l]??(c[l]=new Set);for(let f of d.values)c[l].add(f)}}return c});let i=Ze,o=t.catchall,a;e._zod.parse=(s,c)=>{a??(a=n.value);let l=s.value;if(!i(l))return s.issues.push({expected:"object",code:"invalid_type",input:l,inst:e}),s;s.value={};let d=[],f=a.shape;for(let h of a.keys){let m=f[h],x=m._zod.optout==="optional",k=m._zod.run({value:l[h],issues:[]},c);k instanceof Promise?d.push(k.then(H=>fr(H,s,h,l,x))):fr(k,s,h,l,x)}return o?kc(d,l,s,c,n.value,e):d.length?Promise.all(d).then(()=>s):s}}),Ec=p("$ZodObjectJIT",(e,t)=>{Gm.init(e,t);let r=e._zod.parse,n=Qe(()=>zc(t)),i=h=>{let m=new lr(["shape","payload","ctx"]),x=n.value,k=pe=>{let X=ir(pe);return`shape[${X}]._zod.run({ value: input[${X}], issues: [] }, ctx)`};m.write("const input = payload.value;");let H=Object.create(null),yt=0;for(let pe of x.keys)H[pe]=`key_${yt++}`;m.write("const newResult = {};");for(let pe of x.keys){let X=H[pe],le=ir(pe),Zp=h[pe]?._zod?.optout==="optional";m.write(`const ${X} = ${k(pe)};`),Zp?m.write(`
-        if (${X}.issues.length) {
-          if (${le} in input) {
-            payload.issues = payload.issues.concat(${X}.issues.map(iss => ({
-              ...iss,
-              path: iss.path ? [${le}, ...iss.path] : [${le}]
-            })));
+var Qu = Object.defineProperty;
+var hn = (e, t) => {
+  for (var n in t)
+    Qu(e, n, { get: t[n], enumerable: !0 });
+};
+
+// ../../node_modules/.pnpm/uuid@11.1.1/node_modules/uuid/dist/esm-browser/stringify.js
+var B = [];
+for (let e = 0; e < 256; ++e)
+  B.push((e + 256).toString(16).slice(1));
+function vo(e, t = 0) {
+  return (B[e[t + 0]] + B[e[t + 1]] + B[e[t + 2]] + B[e[t + 3]] + "-" + B[e[t + 4]] + B[e[t + 5]] + "-" + B[e[t + 6]] + B[e[t + 7]] + "-" + B[e[t + 8]] + B[e[t + 9]] + "-" + B[e[t + 10]] + B[e[t + 11]] + B[e[t + 12]] + B[e[t + 13]] + B[e[t + 14]] + B[e[t + 15]]).toLowerCase();
+}
+
+// ../../node_modules/.pnpm/uuid@11.1.1/node_modules/uuid/dist/esm-browser/rng.js
+var bn, el = new Uint8Array(16);
+function xn() {
+  if (!bn) {
+    if (typeof crypto > "u" || !crypto.getRandomValues)
+      throw new Error("crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported");
+    bn = crypto.getRandomValues.bind(crypto);
+  }
+  return bn(el);
+}
+
+// ../../node_modules/.pnpm/uuid@11.1.1/node_modules/uuid/dist/esm-browser/native.js
+var tl = typeof crypto < "u" && crypto.randomUUID && crypto.randomUUID.bind(crypto), Tn = { randomUUID: tl };
+
+// ../../node_modules/.pnpm/uuid@11.1.1/node_modules/uuid/dist/esm-browser/v4.js
+function nl(e, t, n) {
+  if (Tn.randomUUID && !t && !e)
+    return Tn.randomUUID();
+  e = e || {};
+  let r = e.random ?? e.rng?.() ?? xn();
+  if (r.length < 16)
+    throw new Error("Random bytes length must be >= 16");
+  if (r[6] = r[6] & 15 | 64, r[8] = r[8] & 63 | 128, t) {
+    if (n = n || 0, n < 0 || n + 16 > t.length)
+      throw new RangeError(`UUID byte range ${n}:${n + 15} is out of buffer bounds`);
+    for (let o = 0; o < 16; ++o)
+      t[n + o] = r[o];
+    return t;
+  }
+  return vo(r);
+}
+var _n = nl;
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/util.js
+var w = {};
+hn(w, {
+  BIGINT_FORMAT_RANGES: () => ft,
+  CONSTANT_CATCH: () => No,
+  Class: () => vn,
+  NUMBER_FORMAT_RANGES: () => je,
+  aborted: () => te,
+  allowsEval: () => An,
+  assert: () => cl,
+  assertEqual: () => rl,
+  assertIs: () => sl,
+  assertNever: () => al,
+  assertNotEqual: () => ol,
+  assignProp: () => K,
+  attachSchema: () => Fe,
+  base64ToUint8Array: () => Ro,
+  base64urlToUint8Array: () => Il,
+  cached: () => ke,
+  captureStackTrace: () => pt,
+  cleanEnum: () => El,
+  cleanRegex: () => Ze,
+  clone: () => ee,
+  cloneDef: () => pl,
+  codePointLength: () => Be,
+  constantCatch: () => Po,
+  createTransparentProxy: () => hl,
+  defineLazy: () => In,
+  defineLazyInternal: () => S,
+  derived: () => Ol,
+  esc: () => kn,
+  escapeRegex: () => ue,
+  explicitlyAborted: () => $n,
+  extend: () => Tl,
+  finalizeIssue: () => ne,
+  floatSafeRemainder: () => En,
+  getElementAtPath: () => dl,
+  getEnumValues: () => Ee,
+  getLengthableOrigin: () => Ve,
+  getParsedType: () => yl,
+  getSizableOrigin: () => Oo,
+  hexToUint8Array: () => Cl,
+  hide: () => yt,
+  installLazyProp: () => Pl,
+  isObject: () => Te,
+  isPlainObject: () => he,
+  issue: () => Ae,
+  joinValues: () => lt,
+  jsonStringifyReplacer: () => Ie,
+  members: () => Pn,
+  merge: () => wl,
+  mergeDefs: () => ce,
+  normalizeParams: () => _,
+  nullish: () => Sn,
+  numKeys: () => gl,
+  objectClone: () => ul,
+  omit: () => xl,
+  optionalKeys: () => Rn,
+  own: () => ye,
+  parsedType: () => Nn,
+  partial: () => zl,
+  pick: () => bl,
+  prefixIssues: () => le,
+  primitiveTypes: () => Co,
+  promiseAllObject: () => fl,
+  propertyKeyTypes: () => On,
+  randomString: () => ml,
+  rawShape: () => Ce,
+  required: () => vl,
+  safeExtend: () => _l,
+  shallowClone: () => ko,
+  sizeCaps: () => gt,
+  slugify: () => Cn,
+  stringifyPrimitive: () => dt,
+  toZod: () => il,
+  uint8ArrayToBase64: () => $o,
+  uint8ArrayToBase64url: () => kl,
+  uint8ArrayToHex: () => Al,
+  unwrapMessage: () => Se
+});
+function rl(e) {
+  return e;
+}
+function ol(e) {
+  return e;
+}
+function il() {
+  return (e) => e;
+}
+function sl(e) {
+}
+function al(e) {
+  throw new Error("Unexpected value in exhaustive check");
+}
+function cl(e) {
+}
+function Ee(e) {
+  let t = Object.values(e).filter((r) => typeof r == "number");
+  return Object.entries(e).filter(([r, o]) => t.indexOf(+r) === -1).map(([r, o]) => o);
+}
+function lt(e, t = "|") {
+  return e.map((n) => dt(n)).join(t);
+}
+function Ie(e, t) {
+  return typeof t == "bigint" ? t.toString() : t;
+}
+var zn = class {
+  constructor(t) {
+    this._getter = t, this._value = void 0;
+  }
+  get value() {
+    let t = this._getter;
+    return t !== void 0 && (this._value = t(), this._getter = void 0), this._value;
+  }
+};
+function ke(e) {
+  return new zn(e);
+}
+function Sn(e) {
+  return e == null;
+}
+function Ze(e) {
+  let t = e.startsWith("^") ? 1 : 0, n = e.endsWith("$") ? e.length - 1 : e.length;
+  return e.slice(t, n);
+}
+function En(e, t) {
+  let n = e / t, r = Math.round(n), o = 4 * Number.EPSILON * Math.max(Math.abs(n), 1);
+  return Math.abs(n - r) < o ? 0 : n - r;
+}
+var So = /* @__PURE__ */ Symbol("evaluating");
+function In(e, t, n) {
+  let r;
+  Object.defineProperty(e, t, {
+    get() {
+      if (r !== So)
+        return r === void 0 && (r = So, r = n()), r;
+    },
+    set(o) {
+      Object.defineProperty(e, t, {
+        value: o
+        // configurable: true,
+      });
+    },
+    configurable: !0
+  });
+}
+function ul(e) {
+  return Object.create(Object.getPrototypeOf(e), Object.getOwnPropertyDescriptors(e));
+}
+function K(e, t, n) {
+  Object.defineProperty(e, t, {
+    value: n,
+    writable: !0,
+    enumerable: !0,
+    configurable: !0
+  });
+}
+function Ce(e) {
+  let t = Object.getOwnPropertyDescriptor(e, "shape");
+  return t?.get ? t.get.raw : t?.value;
+}
+function ae(e) {
+  return Ce(e._zod.def) ?? e._zod.def.shape;
+}
+function Eo(e, t, n) {
+  Object.defineProperty(e, t, {
+    get() {
+      let r = n();
+      return K(this, t, r), r;
+    },
+    enumerable: !0,
+    configurable: !0
+  });
+}
+function Io(e, t, n) {
+  t in e ? K(e, t, n) : e[t] = n;
+}
+function xe(e, t, n, r) {
+  let o = ae(t);
+  for (let i of n) {
+    let s = Object.getOwnPropertyDescriptor(o, i);
+    s.enumerable && (s.get ? Eo(e, i, () => {
+      let a = t._zod.def.shape[i];
+      return r ? r(a, i) : a;
+    }) : Io(e, i, r ? r(s.value, i) : s.value));
+  }
+}
+function ll(e, t) {
+  for (let n of Reflect.ownKeys(t)) {
+    let r = Object.getOwnPropertyDescriptor(t, n);
+    r.enumerable && (r.get ? Eo(e, n, () => t[n]) : Io(e, n, r.value));
+  }
+}
+function ce(...e) {
+  let t = {};
+  for (let n of e) {
+    let r = Object.getOwnPropertyDescriptors(n);
+    Object.assign(t, r);
+  }
+  return Object.defineProperties({}, t);
+}
+function pl(e) {
+  return ce(e._zod.def);
+}
+function dl(e, t) {
+  return t ? t.reduce((n, r) => n?.[r], e) : e;
+}
+function fl(e) {
+  let t = Object.keys(e), n = t.map((r) => e[r]);
+  return Promise.all(n).then((r) => {
+    let o = {};
+    for (let i = 0; i < t.length; i++)
+      o[t[i]] = r[i];
+    return o;
+  });
+}
+function ml(e = 10) {
+  let t = "abcdefghijklmnopqrstuvwxyz", n = "";
+  for (let r = 0; r < e; r++)
+    n += t[Math.floor(Math.random() * t.length)];
+  return n;
+}
+function kn(e) {
+  return JSON.stringify(e);
+}
+function Cn(e) {
+  return e.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "");
+}
+var pt = "captureStackTrace" in Error ? Error.captureStackTrace : (...e) => {
+};
+function Te(e) {
+  return typeof e == "object" && e !== null && !Array.isArray(e);
+}
+var An = /* @__PURE__ */ ke(() => {
+  if (W.jitless || typeof navigator < "u" && navigator?.userAgent?.includes("Cloudflare"))
+    return !1;
+  try {
+    let e = Function;
+    return new e(""), !0;
+  } catch {
+    return !1;
+  }
+});
+function he(e) {
+  if (Te(e) === !1)
+    return !1;
+  let t = e.constructor;
+  if (t === void 0 || typeof t != "function")
+    return !0;
+  let n = t.prototype;
+  return !(Te(n) === !1 || Object.prototype.hasOwnProperty.call(n, "isPrototypeOf") === !1);
+}
+function ko(e) {
+  return he(e) ? { ...e } : Array.isArray(e) ? [...e] : e instanceof Map ? new Map(e) : e instanceof Set ? new Set(e) : e;
+}
+function gl(e) {
+  let t = 0;
+  for (let n in e)
+    Object.prototype.hasOwnProperty.call(e, n) && t++;
+  return t;
+}
+var yl = (e) => {
+  let t = typeof e;
+  switch (t) {
+    case "undefined":
+      return "undefined";
+    case "string":
+      return "string";
+    case "number":
+      return Number.isNaN(e) ? "nan" : "number";
+    case "boolean":
+      return "boolean";
+    case "function":
+      return "function";
+    case "bigint":
+      return "bigint";
+    case "symbol":
+      return "symbol";
+    case "object":
+      return Array.isArray(e) ? "array" : e === null ? "null" : e.then && typeof e.then == "function" && e.catch && typeof e.catch == "function" ? "promise" : typeof Map < "u" && e instanceof Map ? "map" : typeof Set < "u" && e instanceof Set ? "set" : typeof Date < "u" && e instanceof Date ? "date" : typeof File < "u" && e instanceof File ? "file" : "object";
+    default:
+      throw new Error(`Unknown data type: ${t}`);
+  }
+}, On = /* @__PURE__ */ new Set(["string", "number", "symbol"]), Co = /* @__PURE__ */ new Set([
+  "string",
+  "number",
+  "bigint",
+  "boolean",
+  "symbol",
+  "undefined"
+]);
+function ue(e) {
+  return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function ee(e, t, n) {
+  let r = new e._zod.constr(t ?? e._zod.def);
+  return (!t || n?.parent) && (r._zod.parent = e), r;
+}
+function _(e) {
+  let t = e;
+  if (!t)
+    return {};
+  if (typeof t == "string")
+    return { error: () => t };
+  if (t?.message !== void 0) {
+    if (t?.error !== void 0)
+      throw new Error("Cannot specify both `message` and `error` params");
+    t.error = t.message;
+  }
+  return delete t.message, typeof t.error == "string" ? { ...t, error: () => t.error } : t;
+}
+function hl(e) {
+  let t;
+  return new Proxy({}, {
+    get(n, r, o) {
+      return t ?? (t = e()), Reflect.get(t, r, o);
+    },
+    set(n, r, o, i) {
+      return t ?? (t = e()), Reflect.set(t, r, o, i);
+    },
+    has(n, r) {
+      return t ?? (t = e()), Reflect.has(t, r);
+    },
+    deleteProperty(n, r) {
+      return t ?? (t = e()), Reflect.deleteProperty(t, r);
+    },
+    ownKeys(n) {
+      return t ?? (t = e()), Reflect.ownKeys(t);
+    },
+    getOwnPropertyDescriptor(n, r) {
+      return t ?? (t = e()), Reflect.getOwnPropertyDescriptor(t, r);
+    },
+    defineProperty(n, r, o) {
+      return t ?? (t = e()), Reflect.defineProperty(t, r, o);
+    }
+  });
+}
+function dt(e) {
+  return typeof e == "bigint" ? e.toString() + "n" : typeof e == "string" ? `"${e}"` : `${e}`;
+}
+function Rn(e) {
+  return Object.keys(e).filter((t) => e[t]._zod.optin !== void 0 && e[t]._zod.optout === "optional");
+}
+var je = {
+  safeint: [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER],
+  int32: [-2147483648, 2147483647],
+  uint32: [0, 4294967295],
+  float32: [-34028234663852886e22, 34028234663852886e22],
+  float64: [-Number.MAX_VALUE, Number.MAX_VALUE]
+}, ft = {
+  int64: [/* @__PURE__ */ BigInt("-9223372036854775808"), /* @__PURE__ */ BigInt("9223372036854775807")],
+  uint64: [/* @__PURE__ */ BigInt(0), /* @__PURE__ */ BigInt("18446744073709551615")]
+};
+function bl(e, t) {
+  let n = e._zod.def, r = n.checks;
+  if (r && r.length > 0)
+    throw new Error(".pick() cannot be used on object schemas containing refinements");
+  let i = {};
+  return xe(i, e, mt(e, t)), ee(e, ce(n, { shape: i, checks: [] }));
+}
+function mt(e, t) {
+  let n = ae(e), r = [];
+  for (let o of Reflect.ownKeys(t)) {
+    if (!Object.getOwnPropertyDescriptor(n, o)?.enumerable)
+      throw new Error(`Unrecognized key: "${String(o)}"`);
+    t[o] && r.push(o);
+  }
+  return r;
+}
+function xl(e, t) {
+  let n = e._zod.def, r = n.checks;
+  if (r && r.length > 0)
+    throw new Error(".omit() cannot be used on object schemas containing refinements");
+  let i = new Set(mt(e, t)), s = {};
+  return xe(s, e, Reflect.ownKeys(ae(e)).filter((a) => !i.has(a))), ee(e, ce(n, { shape: s, checks: [] }));
+}
+function Tl(e, t) {
+  if (!he(t))
+    throw new Error("Invalid input to extend: expected a plain object");
+  let n = e._zod.def.checks;
+  if (n && n.length > 0) {
+    let o = ae(e);
+    for (let i of Reflect.ownKeys(t))
+      if (Object.getOwnPropertyDescriptor(o, i) !== void 0)
+        throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
+  }
+  return ee(e, ce(e._zod.def, { shape: Ao(e, t) }));
+}
+function Ao(e, t) {
+  let n = {};
+  return xe(n, e, Reflect.ownKeys(ae(e))), ll(n, t), n;
+}
+function _l(e, t) {
+  if (!he(t))
+    throw new Error("Invalid input to safeExtend: expected a plain object");
+  return ee(e, ce(e._zod.def, { shape: Ao(e, t) }));
+}
+function wl(e, t) {
+  if (!t?._zod?.def)
+    throw new Error("Invalid input to merge: expected an object schema. To merge a plain shape, use `.extend()`.");
+  if (e._zod.def.checks?.length)
+    throw new Error(".merge() cannot be used on object schemas containing refinements. Use .safeExtend() instead.");
+  let n = {};
+  xe(n, e, Reflect.ownKeys(ae(e))), xe(n, t, Reflect.ownKeys(ae(t)));
+  let r = ce(e._zod.def, {
+    shape: n,
+    get catchall() {
+      return t._zod.def.catchall;
+    },
+    checks: t._zod.def.checks ?? []
+  });
+  return ee(e, r);
+}
+function zl(e, t, n, r = "partial") {
+  let i = t._zod.def.checks;
+  if (i && i.length > 0)
+    throw new Error(`.${r}() cannot be used on object schemas containing refinements`);
+  let a = n ? new Set(mt(t, n)) : void 0, c = {};
+  return xe(c, t, Reflect.ownKeys(ae(t)), e && ((l, u) => a && !a.has(u) ? l : new e({ type: "optional", innerType: l }))), ee(t, ce(t._zod.def, { shape: c, checks: [] }));
+}
+function vl(e, t, n) {
+  let r = n ? new Set(mt(t, n)) : void 0, o = {};
+  return xe(o, t, Reflect.ownKeys(ae(t)), (i, s) => (
+    // overwrite with non-optional
+    r && !r.has(s) ? i : new e({ type: "nonoptional", innerType: i })
+  )), ee(t, ce(t._zod.def, { shape: o }));
+}
+function te(e, t = 0) {
+  if (e.aborted === !0)
+    return !0;
+  for (let n = t; n < e.issues.length; n++)
+    if (e.issues[n]?.continue !== !0)
+      return !0;
+  return !1;
+}
+function $n(e, t = 0) {
+  if (e.aborted === !0)
+    return !0;
+  for (let n = t; n < e.issues.length; n++)
+    if (e.issues[n]?.continue === !1)
+      return !0;
+  return !1;
+}
+function le(e, t) {
+  return t.map((n) => {
+    var r;
+    return (r = n).path ?? (r.path = []), n.path.unshift(e), n;
+  });
+}
+function Se(e) {
+  return typeof e == "string" ? e : e?.message;
+}
+function gt(e) {
+  let t = [];
+  for (let n of e ?? []) {
+    let r = n._zod.def;
+    if (!/_(length|size)$|_equals$/.test(r.check))
+      break;
+    let o = r.maximum ?? r.length ?? r.size;
+    o >= 0 && t.push([o, n]);
+  }
+  return t;
+}
+function Fe(e, t, n) {
+  var r;
+  for (let o = t; o < e.length; o++)
+    (r = e[o]).schema ?? (r.schema = n);
+}
+function ne(e, t, n) {
+  var r;
+  let o = e.inst?._zod?.traits;
+  o?.has("$ZodType") && (o.has("$ZodCheck") ? (r = e).schema ?? (r.schema = e.inst) : e.schema = e.inst);
+  let i = e.schema !== e.inst ? e.schema?._zod.def?.error : void 0, s = e.message ? e.message : Se(e.inst?._zod.def?.error?.(e)) ?? Se(i?.(e)) ?? Se(t?.error?.(e)) ?? Se(n.customError?.(e)) ?? Se(n.localeError?.(e)) ?? "Invalid input", a = {};
+  for (let c of Object.keys(e))
+    c === "inst" || c === "schema" || c === "continue" || c === "input" || c === "__proto__" || (a[c] = e[c]);
+  return a.path ?? (a.path = []), a.message = s, t?.reportInput && (a.input = e.input), a;
+}
+function Oo(e) {
+  return e instanceof Set ? "set" : e instanceof Map ? "map" : e instanceof File ? "file" : "unknown";
+}
+var Sl = /[\uD800-\uDBFF]/;
+function Be(e) {
+  let t = e.length;
+  if (!Sl.test(e))
+    return t;
+  let n = t;
+  for (let r = 0; r < t - 1; r++)
+    (e.charCodeAt(r) & 64512) === 55296 && (e.charCodeAt(r + 1) & 64512) === 56320 && (n--, r++);
+  return n;
+}
+function Ve(e) {
+  return Array.isArray(e) ? "array" : typeof e == "string" ? "string" : "unknown";
+}
+function Nn(e) {
+  let t = typeof e;
+  switch (t) {
+    case "number":
+      return Number.isNaN(e) ? "nan" : "number";
+    case "object": {
+      if (e === null)
+        return "null";
+      if (Array.isArray(e))
+        return "array";
+      let n = e;
+      if (n && Object.getPrototypeOf(n) !== Object.prototype && "constructor" in n && n.constructor)
+        return n.constructor.name;
+    }
+  }
+  return t;
+}
+function Ae(...e) {
+  let [t, n, r] = e;
+  return typeof t == "string" ? {
+    message: t,
+    code: "custom",
+    input: n,
+    inst: r
+  } : { ...t };
+}
+function El(e) {
+  return Object.entries(e).filter(([t, n]) => Number.isNaN(Number.parseInt(t, 10))).map((t) => t[1]);
+}
+function Ro(e) {
+  let t = atob(e), n = new Uint8Array(t.length);
+  for (let r = 0; r < t.length; r++)
+    n[r] = t.charCodeAt(r);
+  return n;
+}
+function $o(e) {
+  let t = "";
+  for (let n = 0; n < e.length; n++)
+    t += String.fromCharCode(e[n]);
+  return btoa(t);
+}
+function Il(e) {
+  let t = e.replace(/-/g, "+").replace(/_/g, "/"), n = "=".repeat((4 - t.length % 4) % 4);
+  return Ro(t + n);
+}
+function kl(e) {
+  return $o(e).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+}
+function Cl(e) {
+  let t = e.replace(/^0x/, "");
+  if (t.length % 2 !== 0)
+    throw new Error("Invalid hex string length");
+  let n = new Uint8Array(t.length / 2);
+  for (let r = 0; r < t.length; r += 2)
+    n[r / 2] = Number.parseInt(t.slice(r, r + 2), 16);
+  return n;
+}
+function Al(e) {
+  return Array.from(e).map((t) => t.toString(16).padStart(2, "0")).join("");
+}
+var vn = class {
+  constructor(...t) {
+  }
+};
+function Pn(e, t) {
+  for (let n in t) {
+    let r = Object.getOwnPropertyDescriptor(t, n);
+    r.get ? Object.defineProperty(e, n, { ...r, enumerable: !1 }) : Rl(e, n, r.value);
+  }
+}
+function ye(e, t, n, r = !0) {
+  return Object.defineProperty(e, t, { configurable: !0, writable: !0, enumerable: r, value: n }), n;
+}
+function yt(e, t, n) {
+  return ye(e, t, n, !1);
+}
+// @__NO_SIDE_EFFECTS__
+function Ol(e, t) {
+  for (let n in e) {
+    let r = e[n];
+    Object.defineProperty(t, n, {
+      configurable: !0,
+      enumerable: !0,
+      get() {
+        return ye(this, n, r(this));
+      },
+      set(o) {
+        ye(this, n, o);
+      }
+    });
+  }
+  return t;
+}
+function Rl(e, t, n) {
+  Object.defineProperty(e, t, {
+    configurable: !0,
+    get() {
+      return this == null ? n : ye(this, t, n.bind(this));
+    },
+    set(r) {
+      ye(this, t, r);
+    }
+  });
+}
+function $l(e, t) {
+  let n = Object.getPrototypeOf(e);
+  return t in n ? void 0 : n;
+}
+var wn, ge = !1, Nl = {
+  configurable: !0,
+  get() {
+    ge = !0;
+  }
+};
+function S(e, t, n) {
+  let r = Object.getPrototypeOf(e._zod);
+  if (t in r && wn !== e._zod) {
+    wn = void 0;
+    return;
+  }
+  wn = e._zod, Object.defineProperty(r, t, {
+    configurable: !0,
+    get() {
+      Object.defineProperty(this, t, Nl);
+      let o = ge;
+      ge = !1;
+      try {
+        let i = n(this);
+        return ge ? delete this[t] : Object.defineProperty(this, t, { configurable: !0, writable: !0, value: i }), ge = ge || o, i;
+      } catch (i) {
+        throw delete this[t], ge = ge || o, i;
+      }
+    },
+    set(o) {
+      Object.defineProperty(this, t, { configurable: !0, writable: !0, value: o });
+    }
+  });
+}
+function Pl(e, t, n, r) {
+  let o = $l(e, t);
+  o && Object.defineProperty(o, t, {
+    configurable: !0,
+    get() {
+      let i = { configurable: !0, writable: !0, enumerable: r, value: void 0 };
+      return Object.defineProperty(this, t, i), i.value = n(this), Object.defineProperty(this, t, i), i.value;
+    },
+    set(i) {
+      Object.defineProperty(this, t, { configurable: !0, writable: !0, enumerable: r, value: i });
+    }
+  });
+}
+var No = "~constantCatch";
+function Po(e) {
+  let t = () => e;
+  return t[No] = !0, t;
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/core.js
+var Lo;
+var Ln = { value: void 0, enumerable: !1 }, Do = "captureStackTrace" in Error ? Error : null;
+function Ll(e) {
+  let t = Do;
+  if (t) {
+    let n = t.stackTraceLimit;
+    if (typeof n == "number") {
+      try {
+        t.stackTraceLimit = 0;
+      } catch {
+        return Do = null, new e();
+      }
+      try {
+        return new e();
+      } finally {
+        t.stackTraceLimit = n;
+      }
+    }
+  }
+  return new e();
+}
+// @__NO_SIDE_EFFECTS__
+function f(e, t, n, r) {
+  let o = {};
+  function i(m) {
+    this.def = m, this.constr = d, this.traits = /* @__PURE__ */ new Set();
+  }
+  i.prototype = o;
+  let s = n, a = s && /* @__PURE__ */ new WeakSet();
+  function c(m, g) {
+    if (m._zod) {
+      if (m._zod.traits.has(e))
+        return;
+    } else {
+      Ln.value = new i(g);
+      try {
+        Object.defineProperty(m, "_zod", Ln);
+      } finally {
+        Ln.value = void 0;
+      }
+    }
+    if (m._zod.traits.add(e), t(m, g), a) {
+      let x = Object.getPrototypeOf(m), T = m._zod.constr.prototype, I = x;
+      for (; I && I !== T; )
+        I = Object.getPrototypeOf(I);
+      let J = I ?? x;
+      a.has(J) || (a.add(J), Pn(J, s));
+    }
+    let y = d.prototype;
+    for (let x in y)
+      Object.prototype.hasOwnProperty.call(y, x) && (x in m || (m[x] = y[x].bind(m)));
+  }
+  let l = r?.Parent ?? Object;
+  class u extends l {
+  }
+  Object.defineProperty(u, "name", { value: e });
+  function d(m) {
+    let g = r?.Parent ? Ll(u) : this;
+    c(g, m);
+    let y = g._zod.deferred;
+    if (y) {
+      for (let T of y)
+        T();
+      g._zod.deferred = void 0;
+    }
+    let x = globalThis.__zod_globalConfig?.postProcessor;
+    return x && x(g), g;
+  }
+  return Object.defineProperty(d, "init", { value: c }), Object.defineProperty(d, Symbol.hasInstance, {
+    value: (m) => r?.Parent && m instanceof r.Parent ? !0 : m?._zod?.traits?.has(e)
+  }), Object.defineProperty(d, "name", { value: e }), d;
+}
+var re = class extends Error {
+  constructor() {
+    super("Encountered Promise during synchronous parse. Use .parseAsync() instead.");
+  }
+}, Oe = class extends Error {
+  constructor(t) {
+    super(`Encountered unidirectional transform during encode: ${t}`), this.name = "ZodEncodeError";
+  }
+};
+(Lo = globalThis).__zod_globalConfig ?? (Lo.__zod_globalConfig = {});
+var W = globalThis.__zod_globalConfig;
+function H(e) {
+  return e && Object.assign(W, e), W;
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/errors.js
+function Dl() {
+  let e = this._zod;
+  return e.message ?? (e.message = JSON.stringify(e.def, Ie, 2)), e.message;
+}
+function Ml(e) {
+  this._zod.message = e;
+}
+var Zl = {
+  get: Dl,
+  set: Ml,
+  enumerable: !0,
+  configurable: !0
+}, Mn = { value: void 0, enumerable: !1 }, Mo = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]), Zo = (e, t) => {
+  e.name = "$ZodError", Mn.value = t, Object.defineProperty(e, "issues", Mn), Mn.value = void 0, Object.defineProperty(e, "message", Zl);
+  let n = Object.getPrototypeOf(e);
+  Mo.has(n) || (Mo.add(n), Object.defineProperty(n, "toString", {
+    configurable: !0,
+    enumerable: !1,
+    get() {
+      let r = () => this.message;
+      return Object.defineProperty(this, "toString", { value: r, configurable: !0, writable: !0 }), r;
+    },
+    set(r) {
+      Object.defineProperty(this, "toString", { value: r, configurable: !0, writable: !0 });
+    }
+  }));
+}, jo = f("$ZodError", Zo), lg = f("$ZodError", Zo, void 0, {
+  Parent: Error
+});
+function jl(e, t, n) {
+  return Object.prototype.hasOwnProperty.call(e, t) || (t === "__proto__" ? Object.defineProperty(e, t, { value: n(), writable: !0, enumerable: !0, configurable: !0 }) : e[t] = n()), e[t];
+}
+function Fo(e, t = (n) => n.message) {
+  let n = {}, r = [];
+  for (let o of e.issues)
+    o.path.length > 0 ? jl(n, o.path[0], () => []).push(t(o)) : r.push(t(o));
+  return { formErrors: r, fieldErrors: n };
+}
+function Bo(e, t = (n) => n.message) {
+  let n = { _errors: [] }, r = (o, i = []) => {
+    for (let s of o.issues)
+      if (s.code === "invalid_union" && s.errors.length)
+        s.errors.map((a) => r({ issues: a }, [...i, ...s.path]));
+      else if (s.code === "invalid_key")
+        r({ issues: s.issues }, [...i, ...s.path]);
+      else if (s.code === "invalid_element")
+        r({ issues: s.issues }, [...i, ...s.path]);
+      else {
+        let a = [...i, ...s.path];
+        if (a.length === 0)
+          n._errors.push(t(s));
+        else {
+          let c = n, l = 0;
+          for (; l < a.length; ) {
+            let u = a[l], d = l === a.length - 1;
+            if (u === "_errors") {
+              d && c._errors.push(t(s)), l++;
+              continue;
+            }
+            Object.prototype.hasOwnProperty.call(c, u) || Object.defineProperty(c, u, {
+              value: { _errors: [] },
+              enumerable: !0,
+              writable: !0,
+              configurable: !0
+            });
+            let m = c[u];
+            d && m._errors.push(t(s)), c = m, l++;
           }
         }
-        
-        if (${X}.value === undefined) {
-          if (${le} in input) {
-            newResult[${le}] = undefined;
+      }
+  };
+  return r(e), n;
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/parse.js
+function ht(e, t) {
+  return { callee: t?.callee ?? e, Err: t?.Err };
+}
+var bt = (e) => {
+  let t = (n, r, o, i) => {
+    let s = o ? { ...o, async: !1 } : { async: !1 }, a = n._zod.run({ value: r, issues: [] }, s);
+    if (a instanceof Promise)
+      throw new re();
+    if (a.issues.length) {
+      let c = new (i?.Err ?? e)(a.issues.map((l) => ne(l, s, H())));
+      throw pt(c, i?.callee ?? t), c;
+    }
+    return a.value;
+  };
+  return t;
+};
+var xt = (e) => {
+  let t = async (n, r, o, i) => {
+    let s = o ? { ...o, async: !0 } : { async: !0 }, a = n._zod.run({ value: r, issues: [] }, s);
+    if (a instanceof Promise && (a = await a), a.issues.length) {
+      let c = new (i?.Err ?? e)(a.issues.map((l) => ne(l, s, H())));
+      throw pt(c, i?.callee ?? t), c;
+    }
+    return a.value;
+  };
+  return t;
+};
+var Tt = (e) => (t, n, r) => {
+  let o = r ? { ...r, async: !1 } : { async: !1 }, i = t._zod.run({ value: n, issues: [] }, o);
+  if (i instanceof Promise)
+    throw new re();
+  return i.issues.length ? Vo(e, i.issues, o) : { success: !0, data: i.value };
+};
+function Vo(e, t, n) {
+  let r;
+  return {
+    success: !1,
+    get error() {
+      return r || (r = new e(t.map((o) => ne(o, n, H()))), t = void 0, n = void 0), r;
+    },
+    set error(o) {
+      r = o, t = void 0, n = void 0;
+    }
+  };
+}
+var _t = (e) => async (t, n, r) => {
+  let o = r ? { ...r, async: !0 } : { async: !0 }, i = t._zod.run({ value: n, issues: [] }, o);
+  return i instanceof Promise && (i = await i), i.issues.length ? Vo(e, i.issues, o) : { success: !0, data: i.value };
+};
+var Fl = /* @__PURE__ */ Symbol.for("zod.compile.invalid"), Bl = /* @__PURE__ */ Symbol.for("zod.compile.fallback"), Zn = ((e, t, n) => {
+  let r = e._zod.bag.validator;
+  if (r !== void 0) {
+    if (r(t) !== Fl)
+      return !0;
+    if (r.definite === !0 && n === void 0)
+      return !1;
+  }
+  return Vl(e, t, n);
+});
+function Vl(e, t, n) {
+  let r = n ? { ...n, async: !1, abortEarly: !0 } : { async: !1, abortEarly: !0 }, o = e._zod.bag.fallbackRun, i;
+  if (o ? (r[Bl] = !0, i = o({ value: t, issues: [] }, r)) : i = e._zod.run({ value: t, issues: [] }, r), i instanceof Promise)
+    throw new re();
+  return i.issues.length === 0;
+}
+var jn = async (e, t, n) => {
+  let r = n ? { ...n, async: !0, abortEarly: !0 } : { async: !0, abortEarly: !0 }, o = e._zod.run({ value: t, issues: [] }, r);
+  return o instanceof Promise && (o = await o), o.issues.length === 0;
+}, Uo = (e) => {
+  let t = bt(e), n = (r, o, i, s) => {
+    let a = i ? { ...i, direction: "backward" } : { direction: "backward" };
+    return t(r, o, a, ht(n, s));
+  };
+  return n;
+};
+var Jo = (e) => {
+  let t = bt(e), n = (r, o, i, s) => t(r, o, i, ht(n, s));
+  return n;
+};
+var Go = (e) => {
+  let t = xt(e), n = async (r, o, i, s) => {
+    let a = i ? { ...i, direction: "backward" } : { direction: "backward" };
+    return await t(r, o, a, ht(n, s));
+  };
+  return n;
+};
+var Ko = (e) => {
+  let t = xt(e), n = async (r, o, i, s) => await t(r, o, i, ht(n, s));
+  return n;
+};
+var Wo = (e) => (t, n, r) => {
+  let o = r ? { ...r, direction: "backward" } : { direction: "backward" };
+  return Tt(e)(t, n, o);
+};
+var Yo = (e) => (t, n, r) => Tt(e)(t, n, r);
+var qo = (e) => async (t, n, r) => {
+  let o = r ? { ...r, direction: "backward" } : { direction: "backward" };
+  return _t(e)(t, n, o);
+};
+var Ho = (e) => async (t, n, r) => _t(e)(t, n, r);
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/regexes.js
+var Xo = /^[cC][0-9a-z]{6,}$/, Qo = /^[0-9a-z]+$/, ei = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/, ti = /^[0-9a-vA-V]{20}$/, ni = /^[A-Za-z0-9]{27}$/, ri = /^[a-zA-Z0-9_-]{21}$/;
+function oi(e) {
+  return new RegExp(`^[a-zA-Z0-9_-]{${e}}$`);
+}
+var ii = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/;
+var si = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/, Bn = (e) => e ? new RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${e}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`) : /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/;
+var ai = /^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
+var Ul = "^(?=[\\s\\S]*[\\p{Extended_Pictographic}\\p{Regional_Indicator}\\u20E3])[\\p{Extended_Pictographic}\\p{Emoji_Component}]+$";
+function ci() {
+  return new RegExp(Ul, "u");
+}
+var ui = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/, li = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/;
+var pi = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/, di = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/, fi = /^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$/, mi = /^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$/;
+var gi = /^https?$/, yi = /^\+[1-9]\d{6,14}$/;
+var hi = "(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))";
+function Jl(e) {
+  return new RegExp(`^${e}$`);
+}
+var bi = /* @__PURE__ */ Jl(hi);
+function Fn(e) {
+  let t = "(?:[01]\\d|2[0-3]):[0-5]\\d";
+  return typeof e.precision == "number" ? e.precision === -1 ? `${t}` : e.precision === 0 ? `${t}:[0-5]\\d` : `${t}:[0-5]\\d\\.\\d{${e.precision}}` : e.seconds ? `${t}:[0-5]\\d(?:\\.\\d+)?` : `${t}(?::[0-5]\\d(?:\\.\\d+)?)?`;
+}
+function xi(e) {
+  return new RegExp(`^${Fn(e)}$`);
+}
+function Ti(e) {
+  let t = ["Z"];
+  e.offset && t.push("([+-](?:[01]\\d|2[0-3]):[0-5]\\d)");
+  let n = `${Fn({ precision: e.precision, seconds: !0 })}(?:${t.join("|")})`, r = e.local ? `${n}|${Fn({ precision: e.precision })}` : n;
+  return new RegExp(`^${hi}T(?:${r})$`);
+}
+var _i = /^[\s\S]{0,}$/;
+var Vn = /^-?\d+$/, Ue = /^-?\d+(?:\.\d+)?$/, wi = /^(?:true|false)$/i, zi = /^null$/i;
+var vi = /^[^A-Z]*$/, Si = /^[^a-z]*$/;
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/checks.js
+var V = /* @__PURE__ */ f("$ZodCheck", (e, t) => {
+  var n;
+  e._zod ?? (e._zod = {}), e._zod.def = t, (n = e._zod).onattach ?? (n.onattach = []);
+});
+var Un = (e) => {
+  let t = e.value;
+  return !Sn(t) && t.length !== void 0;
+}, wt = {
+  number: "number",
+  bigint: "bigint",
+  object: "date"
+}, Jn = /* @__PURE__ */ f("$ZodCheckLessThan", (e, t) => {
+  V.init(e, t);
+  let n = wt[typeof t.value];
+  e._zod.check = (r) => {
+    (t.inclusive ? r.value <= t.value : r.value < t.value) || r.issues.push({
+      origin: wt[typeof r.value] ?? n,
+      code: "too_big",
+      maximum: typeof t.value == "object" ? t.value.getTime() : t.value,
+      input: r.value,
+      inclusive: t.inclusive,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Gn = /* @__PURE__ */ f("$ZodCheckGreaterThan", (e, t) => {
+  V.init(e, t);
+  let n = wt[typeof t.value];
+  e._zod.check = (r) => {
+    (t.inclusive ? r.value >= t.value : r.value > t.value) || r.issues.push({
+      origin: wt[typeof r.value] ?? n,
+      code: "too_small",
+      minimum: typeof t.value == "object" ? t.value.getTime() : t.value,
+      input: r.value,
+      inclusive: t.inclusive,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Ei = /* @__PURE__ */ f("$ZodCheckMultipleOf", (e, t) => {
+  V.init(e, t), e._zod.check = (n) => {
+    if (typeof n.value != typeof t.value)
+      throw new Error("Cannot mix number and bigint in multiple_of check.");
+    (typeof n.value == "bigint" ? (
+      // `value % 0n` throws, and nothing is a multiple of zero — the number branch already fails this way via NaN
+      t.value !== BigInt(0) && n.value % t.value === BigInt(0)
+    ) : En(n.value, t.value) === 0) || n.issues.push({
+      origin: typeof n.value,
+      code: "not_multiple_of",
+      divisor: t.value,
+      input: n.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Ii = /* @__PURE__ */ f("$ZodCheckNumberFormat", (e, t) => {
+  V.init(e, t), t.format = t.format || "float64";
+  let n = t.format?.includes("int"), r = n ? "int" : "number", [o, i] = je[t.format];
+  e._zod.check = (s) => {
+    let a = s.value;
+    if (n) {
+      if (!Number.isInteger(a)) {
+        s.issues.push({
+          expected: r,
+          format: t.format,
+          code: "invalid_type",
+          continue: !1,
+          input: a,
+          inst: e
+        });
+        return;
+      }
+      if (!Number.isSafeInteger(a)) {
+        a > 0 ? s.issues.push({
+          input: a,
+          code: "too_big",
+          maximum: Number.MAX_SAFE_INTEGER,
+          note: "Integers must be within the safe integer range.",
+          inst: e,
+          origin: r,
+          inclusive: !0,
+          continue: !t.abort
+        }) : s.issues.push({
+          input: a,
+          code: "too_small",
+          minimum: Number.MIN_SAFE_INTEGER,
+          note: "Integers must be within the safe integer range.",
+          inst: e,
+          origin: r,
+          inclusive: !0,
+          continue: !t.abort
+        });
+        return;
+      }
+    }
+    a < o && s.issues.push({
+      origin: "number",
+      input: a,
+      code: "too_small",
+      minimum: o,
+      inclusive: !0,
+      inst: e,
+      continue: !t.abort
+    }), a > i && s.issues.push({
+      origin: "number",
+      input: a,
+      code: "too_big",
+      maximum: i,
+      inclusive: !0,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+});
+var ki = /* @__PURE__ */ f("$ZodCheckMaxLength", (e, t) => {
+  var n;
+  V.init(e, t), (n = e._zod.def).when ?? (n.when = Un), e._zod.check = (r) => {
+    let o = r.value, i = o.length;
+    if ((typeof o == "string" && i > t.maximum ? Be(o) : i) <= t.maximum)
+      return;
+    let a = Ve(o);
+    r.issues.push({
+      origin: a,
+      code: "too_big",
+      maximum: t.maximum,
+      inclusive: !0,
+      input: o,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Ci = /* @__PURE__ */ f("$ZodCheckMinLength", (e, t) => {
+  var n;
+  V.init(e, t), (n = e._zod.def).when ?? (n.when = Un), e._zod.check = (r) => {
+    let o = r.value, i = o.length;
+    if ((typeof o == "string" && i >= t.minimum && i < t.minimum * 2 ? Be(o) : i) >= t.minimum)
+      return;
+    let a = Ve(o);
+    r.issues.push({
+      origin: a,
+      code: "too_small",
+      minimum: t.minimum,
+      inclusive: !0,
+      input: o,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Ai = /* @__PURE__ */ f("$ZodCheckLengthEquals", (e, t) => {
+  var n;
+  V.init(e, t), (n = e._zod.def).when ?? (n.when = Un), e._zod.check = (r) => {
+    let o = r.value, i = o.length, s = typeof o == "string" && i >= t.length && i <= t.length * 2 ? Be(o) : i;
+    if (s === t.length)
+      return;
+    let a = Ve(o), c = s > t.length;
+    r.issues.push({
+      origin: a,
+      ...c ? { code: "too_big", maximum: t.length } : { code: "too_small", minimum: t.length },
+      inclusive: !0,
+      exact: !0,
+      input: r.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Ge = /* @__PURE__ */ f("$ZodCheckStringFormat", (e, t) => {
+  var n, r;
+  V.init(e, t), t.pattern ? (n = e._zod).check ?? (n.check = (o) => {
+    t.pattern.lastIndex = 0, !t.pattern.test(o.value) && o.issues.push({
+      origin: "string",
+      code: "invalid_format",
+      format: t.format,
+      input: o.value,
+      ...t.pattern ? { pattern: t.pattern.toString() } : {},
+      inst: e,
+      continue: !t.abort
+    });
+  }) : (r = e._zod).check ?? (r.check = () => {
+  });
+}), Oi = /* @__PURE__ */ f("$ZodCheckRegex", (e, t) => {
+  Ge.init(e, t), e._zod.check = (n) => {
+    t.pattern.lastIndex = 0, !t.pattern.test(n.value) && n.issues.push({
+      origin: "string",
+      code: "invalid_format",
+      format: "regex",
+      input: n.value,
+      pattern: t.pattern.toString(),
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Ri = /* @__PURE__ */ f("$ZodCheckLowerCase", (e, t) => {
+  t.pattern ?? (t.pattern = vi), Ge.init(e, t);
+}), $i = /* @__PURE__ */ f("$ZodCheckUpperCase", (e, t) => {
+  t.pattern ?? (t.pattern = Si), Ge.init(e, t);
+}), Ni = /* @__PURE__ */ f("$ZodCheckIncludes", (e, t) => {
+  V.init(e, t);
+  let n = ue(t.includes), r = new RegExp(typeof t.position == "number" ? `^.{${t.position},}${n}` : n);
+  t.pattern = r, e._zod.check = (o) => {
+    o.value.includes(t.includes, t.position) || o.issues.push({
+      origin: "string",
+      code: "invalid_format",
+      format: "includes",
+      includes: t.includes,
+      input: o.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Pi = /* @__PURE__ */ f("$ZodCheckStartsWith", (e, t) => {
+  V.init(e, t);
+  let n = new RegExp(`^${ue(t.prefix)}.*`);
+  t.pattern ?? (t.pattern = n), e._zod.check = (r) => {
+    r.value.startsWith(t.prefix) || r.issues.push({
+      origin: "string",
+      code: "invalid_format",
+      format: "starts_with",
+      prefix: t.prefix,
+      input: r.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), Li = /* @__PURE__ */ f("$ZodCheckEndsWith", (e, t) => {
+  V.init(e, t);
+  let n = new RegExp(`.*${ue(t.suffix)}$`);
+  t.pattern ?? (t.pattern = n), e._zod.check = (r) => {
+    r.value.endsWith(t.suffix) || r.issues.push({
+      origin: "string",
+      code: "invalid_format",
+      format: "ends_with",
+      suffix: t.suffix,
+      input: r.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+});
+var Di = /* @__PURE__ */ f("$ZodCheckOverwrite", (e, t) => {
+  V.init(e, t), e._zod.check = (n) => {
+    n.value = t.tx(n.value);
+  };
+});
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/doc.js
+var zt = class {
+  constructor(t = [], n = {}) {
+    this.content = [], this.indent = 0, this.args = t, this.closed = n;
+  }
+  // the compiler catches a child's throw and keeps writing into this doc, so the indent has to unwind with it
+  indented(t) {
+    this.indent += 1;
+    try {
+      t(this);
+    } finally {
+      this.indent -= 1;
+    }
+  }
+  write(t) {
+    if (typeof t == "function") {
+      t(this, { execution: "sync" }), t(this, { execution: "async" });
+      return;
+    }
+    let r = t.split(`
+`).filter((s) => s), o = Math.min(...r.map((s) => s.length - s.trimStart().length)), i = r.map((s) => s.slice(o)).map((s) => " ".repeat(this.indent * 2) + s);
+    for (let s of i)
+      this.content.push(s);
+  }
+  compile() {
+    let t = Function, n = this?.content ?? [""];
+    return new t(...Object.keys(this.closed), `return function (${this.args.join(", ")}) {
+${n.join(`
+`)}
+};`)(...Object.values(this.closed));
+  }
+};
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/versions.js
+var Zi = {
+  major: 4,
+  minor: 6,
+  patch: 6
+};
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/schemas.js
+var k = /* @__PURE__ */ f("$ZodType", (e, t) => {
+  var n;
+  e ?? (e = {}), e._zod.def = t, e._zod.bag = e._zod.bag || {}, e._zod.version = Zi;
+  let r = e._zod.def.checks, o = e._zod.traits.has("$ZodCheck") ? [e, ...r ?? []] : r?.length ? [...r] : [];
+  for (let i of o)
+    for (let s of i._zod.onattach)
+      s(e);
+  if (o.length === 0)
+    (n = e._zod).deferred ?? (n.deferred = []), e._zod.deferred?.push(() => {
+      e._zod.run = e._zod.parse;
+    });
+  else {
+    let i = (a, c, l) => {
+      if (a.memo)
+        return a;
+      let u = te(a), d;
+      for (let m of c) {
+        if (m._zod.def.when) {
+          if ($n(a) || !m._zod.def.when(a))
+            continue;
+        } else if (u)
+          continue;
+        let g = a.issues.length, y = m._zod.check(a);
+        if (y instanceof Promise && l?.async === !1)
+          throw new re();
+        if (d || y instanceof Promise)
+          d = (d ?? Promise.resolve()).then(async () => {
+            await y, a.issues.length !== g && (Fe(a.issues, g, e), u || (u = te(a, g)));
+          });
+        else {
+          if (a.issues.length === g)
+            continue;
+          Fe(a.issues, g, e), u || (u = te(a, g));
+        }
+      }
+      return d ? d.then(() => a) : a;
+    }, s = (a, c, l) => {
+      if (te(a))
+        return a.aborted = !0, a;
+      let u = i(c, o, l);
+      if (u instanceof Promise) {
+        if (l.async === !1)
+          throw new re();
+        return u.then((d) => e._zod.parse(d, l));
+      }
+      return e._zod.parse(u, l);
+    };
+    e._zod.run = (a, c) => {
+      if (c.skipChecks)
+        return e._zod.parse(a, c);
+      if (c.direction === "backward") {
+        let u = e._zod.parse({ value: a.value, issues: [] }, { ...c, skipChecks: !0 });
+        return u instanceof Promise ? u.then((d) => s(d, a, c)) : s(u, a, c);
+      }
+      let l = e._zod.parse(a, c);
+      if (l instanceof Promise) {
+        if (c.async === !1)
+          throw new re();
+        return l.then((u) => i(u, o, c));
+      }
+      return i(l, o, c);
+    };
+  }
+}, {
+  // Wrappers extend this by installing a richer factory over it; reading it eagerly would defeat the laziness.
+  get "~standard"() {
+    return yt(this, "~standard", Wn(this));
+  },
+  set "~standard"(e) {
+    ye(this, "~standard", e);
+  }
+}), qi = (e, t) => e.issues.length ? { issues: e.issues.map((n) => ne(n, t, H())) } : { value: e.value };
+async function Gl(e, t) {
+  let n = { async: !0 };
+  return qi(await e._zod.run({ value: t, issues: [] }, n), n);
+}
+function Wn(e) {
+  return {
+    validate: (t) => {
+      let n = { async: !1 };
+      try {
+        let r = e._zod.run({ value: t, issues: [] }, n);
+        if (!(r instanceof Promise))
+          return qi(r, n);
+      } catch {
+      }
+      return Gl(e, t);
+    },
+    vendor: "zod",
+    version: 1
+  };
+}
+var It = /* @__PURE__ */ f("$ZodString", (e, t) => {
+  k.init(e, t), e._zod.pattern = t.pattern ?? _i, e._zod.parse = (n, r) => {
+    if (t.coerce)
+      try {
+        n.value = String(n.value);
+      } catch {
+      }
+    return typeof n.value == "string" || n.issues.push({
+      expected: "string",
+      code: "invalid_type",
+      input: n.value,
+      inst: e
+    }), n;
+  };
+}), $ = /* @__PURE__ */ f("$ZodStringFormat", (e, t) => {
+  Ge.init(e, t), It.init(e, t);
+}), Hi = /* @__PURE__ */ f("$ZodGUID", (e, t) => {
+  t.pattern ?? (t.pattern = si), $.init(e, t);
+}), Xi = /* @__PURE__ */ f("$ZodUUID", (e, t) => {
+  if (t.version) {
+    let r = {
+      v1: 1,
+      v2: 2,
+      v3: 3,
+      v4: 4,
+      v5: 5,
+      v6: 6,
+      v7: 7,
+      v8: 8
+    }[t.version];
+    if (r === void 0)
+      throw new Error(`Invalid UUID version: "${t.version}"`);
+    t.pattern ?? (t.pattern = Bn(r));
+  } else
+    t.pattern ?? (t.pattern = Bn());
+  $.init(e, t);
+}), Qi = /* @__PURE__ */ f("$ZodEmail", (e, t) => {
+  t.pattern ?? (t.pattern = ai), $.init(e, t);
+}), es = 1, St = 2;
+function ts(e) {
+  try {
+    return typeof URL < "u" && typeof URL.canParse == "function" ? URL.canParse(e) : (new URL(e), !0);
+  } catch {
+    return !1;
+  }
+}
+function Kl(e, t) {
+  return !("normalize" in t) && !("hostname" in t) && !("protocol" in t) ? ts(e) || St : Wl(e, t);
+}
+function Wl(e, t) {
+  if (!t.normalize && t.protocol?.source === gi.source && !/^https?:\/\//i.test(e))
+    return es;
+  try {
+    if (typeof URL < "u") {
+      let n = URL;
+      if (typeof n.parse == "function")
+        return n.parse(e) ?? St;
+    }
+    return new URL(e);
+  } catch {
+    return St;
+  }
+}
+var Yl = /[\t\n\r]/g;
+function ji(e) {
+  return e.replace(Yl, "");
+}
+function ql(e, t) {
+  return t.lastIndex = 0, t.test(e.hostname);
+}
+function Hl(e, t) {
+  return t.lastIndex = 0, t.test(e.protocol.endsWith(":") ? e.protocol.slice(0, -1) : e.protocol);
+}
+var ns = /* @__PURE__ */ f("$ZodURL", (e, t) => {
+  $.init(e, t), e._zod.check = (n) => {
+    try {
+      let r = n.value.trim(), o = Kl(r, t);
+      if (o === es) {
+        n.issues.push({
+          code: "invalid_format",
+          format: "url",
+          note: "Invalid URL format",
+          input: n.value,
+          inst: e,
+          continue: !t.abort
+        });
+        return;
+      }
+      if (o === St) {
+        n.issues.push({
+          code: "invalid_format",
+          format: "url",
+          input: n.value,
+          inst: e,
+          continue: !t.abort
+        });
+        return;
+      }
+      if (o === !0) {
+        n.value = ji(r);
+        return;
+      }
+      t.hostname && !ql(o, t.hostname) && n.issues.push({
+        code: "invalid_format",
+        format: "url",
+        note: "Invalid hostname",
+        pattern: t.hostname.source,
+        input: n.value,
+        inst: e,
+        continue: !t.abort
+      }), t.protocol && !Hl(o, t.protocol) && n.issues.push({
+        code: "invalid_format",
+        format: "url",
+        note: "Invalid protocol",
+        pattern: t.protocol.source,
+        input: n.value,
+        inst: e,
+        continue: !t.abort
+      }), n.value = t.normalize ? o.href : ji(r);
+      return;
+    } catch {
+      n.issues.push({
+        code: "invalid_format",
+        format: "url",
+        input: n.value,
+        inst: e,
+        continue: !t.abort
+      });
+    }
+  };
+}), rs = /* @__PURE__ */ f("$ZodEmoji", (e, t) => {
+  t.pattern ?? (t.pattern = ci()), $.init(e, t);
+}), os = /* @__PURE__ */ f("$ZodNanoID", (e, t) => {
+  if (t.length !== void 0 && (!Number.isInteger(t.length) || t.length < 1))
+    throw new Error(`Invalid nanoid length: ${t.length}`);
+  t.pattern ?? (t.pattern = t.length === void 0 ? ri : oi(t.length)), $.init(e, t);
+}), is = /* @__PURE__ */ f("$ZodCUID", (e, t) => {
+  t.pattern ?? (t.pattern = Xo), $.init(e, t);
+}), ss = /* @__PURE__ */ f("$ZodCUID2", (e, t) => {
+  t.pattern ?? (t.pattern = Qo), $.init(e, t);
+}), as = /* @__PURE__ */ f("$ZodULID", (e, t) => {
+  t.pattern ?? (t.pattern = ei), $.init(e, t);
+}), cs = /* @__PURE__ */ f("$ZodXID", (e, t) => {
+  t.pattern ?? (t.pattern = ti), $.init(e, t);
+}), us = /* @__PURE__ */ f("$ZodKSUID", (e, t) => {
+  t.pattern ?? (t.pattern = ni), $.init(e, t);
+}), ls = /* @__PURE__ */ f("$ZodISODateTime", (e, t) => {
+  t.pattern ?? (t.pattern = Ti(t)), $.init(e, t);
+}), ps = /* @__PURE__ */ f("$ZodISODate", (e, t) => {
+  t.pattern ?? (t.pattern = bi), $.init(e, t);
+}), ds = /* @__PURE__ */ f("$ZodISOTime", (e, t) => {
+  t.pattern ?? (t.pattern = xi(t)), $.init(e, t);
+}), fs = /* @__PURE__ */ f("$ZodISODuration", (e, t) => {
+  t.pattern ?? (t.pattern = ii), $.init(e, t);
+}), ms = /* @__PURE__ */ f("$ZodIPv4", (e, t) => {
+  t.pattern ?? (t.pattern = ui), $.init(e, t);
+}), Xl = /^[0-9a-fA-F:.]+$/;
+function gs(e) {
+  return Xl.test(e) ? ts(`http://[${e}]`) : !1;
+}
+var ys = /* @__PURE__ */ f("$ZodIPv6", (e, t) => {
+  t.pattern ?? (t.pattern = li), $.init(e, t), e._zod.check = (n) => {
+    gs(n.value) || n.issues.push({
+      code: "invalid_format",
+      format: "ipv6",
+      input: n.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+});
+var hs = /* @__PURE__ */ f("$ZodCIDRv4", (e, t) => {
+  t.pattern ?? (t.pattern = pi), $.init(e, t);
+});
+function Ql(e) {
+  let t = e.split("/");
+  if (t.length !== 2)
+    return !1;
+  let [n, r] = t;
+  if (!r)
+    return !1;
+  let o = Number(r);
+  return `${o}` !== r || o < 0 || o > 128 ? !1 : gs(n);
+}
+var bs = /* @__PURE__ */ f("$ZodCIDRv6", (e, t) => {
+  t.pattern ?? (t.pattern = di), $.init(e, t), e._zod.check = (n) => {
+    Ql(n.value) || n.issues.push({
+      code: "invalid_format",
+      format: "cidrv6",
+      input: n.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+});
+function xs(e) {
+  if (e === "")
+    return !0;
+  if (/\s/.test(e) || e.length % 4 !== 0)
+    return !1;
+  try {
+    return atob(e), !0;
+  } catch {
+    return !1;
+  }
+}
+var Yn = /^[0-9a-zA-Z+/]*={0,2}$/, Ts = /* @__PURE__ */ f("$ZodBase64", (e, t) => {
+  t.pattern ?? (t.pattern = Yn), $.init(e, t), e._zod.check = (n) => {
+    xs(n.value) || n.issues.push({
+      code: "invalid_format",
+      format: "base64",
+      input: n.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), kt = /^[A-Za-z0-9_-]*$/;
+function ep(e) {
+  if (!kt.test(e))
+    return !1;
+  let t = e.replace(/[-_]/g, (r) => r === "-" ? "+" : "/"), n = t.padEnd(Math.ceil(t.length / 4) * 4, "=");
+  return xs(n);
+}
+var _s = /* @__PURE__ */ f("$ZodBase64URL", (e, t) => {
+  t.pattern ?? (t.pattern = kt), $.init(e, t), e._zod.check = (n) => {
+    ep(n.value) || n.issues.push({
+      code: "invalid_format",
+      format: "base64url",
+      input: n.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+}), ws = /* @__PURE__ */ f("$ZodE164", (e, t) => {
+  t.pattern ?? (t.pattern = yi), $.init(e, t);
+});
+function tp(e, t = null) {
+  try {
+    let n = e.split(".");
+    if (n.length !== 3)
+      return !1;
+    let [r] = n;
+    if (!r)
+      return !1;
+    let o = JSON.parse(atob(r));
+    return !("typ" in o && o?.typ !== "JWT" || !o.alg || t && (!("alg" in o) || o.alg !== t));
+  } catch {
+    return !1;
+  }
+}
+var zs = /* @__PURE__ */ f("$ZodJWT", (e, t) => {
+  $.init(e, t), e._zod.check = (n) => {
+    tp(n.value, t.alg) || n.issues.push({
+      code: "invalid_format",
+      format: "jwt",
+      input: n.value,
+      inst: e,
+      continue: !t.abort
+    });
+  };
+});
+var qn = /* @__PURE__ */ f("$ZodNumber", (e, t) => {
+  k.init(e, t), e._zod.pattern = Ue, e._zod.parse = (n, r) => {
+    if (t.coerce)
+      try {
+        n.value = Number(n.value);
+      } catch {
+      }
+    let o = n.value;
+    if (typeof o == "number" && !Number.isNaN(o) && Number.isFinite(o))
+      return n;
+    let i = typeof o == "number" ? Number.isNaN(o) ? "NaN" : Number.isFinite(o) ? void 0 : String(o) : void 0;
+    return n.issues.push({
+      expected: "number",
+      code: "invalid_type",
+      input: o,
+      inst: e,
+      ...i ? { received: i } : {}
+    }), n;
+  };
+}), vs = /* @__PURE__ */ f("$ZodNumberFormat", (e, t) => {
+  Ii.init(e, t), qn.init(e, t);
+}), Ss = /* @__PURE__ */ f("$ZodBoolean", (e, t) => {
+  k.init(e, t), e._zod.pattern = wi, e._zod.parse = (n, r) => {
+    if (t.coerce)
+      try {
+        n.value = !!n.value;
+      } catch {
+      }
+    let o = n.value;
+    return typeof o == "boolean" || n.issues.push({
+      expected: "boolean",
+      code: "invalid_type",
+      input: o,
+      inst: e
+    }), n;
+  };
+});
+var Es = /* @__PURE__ */ f("$ZodNull", (e, t) => {
+  k.init(e, t), e._zod.pattern = zi, e._zod.values = /* @__PURE__ */ new Set([null]), e._zod.parse = (n, r) => {
+    let o = n.value;
+    return o === null || n.issues.push({
+      expected: "null",
+      code: "invalid_type",
+      input: o,
+      inst: e
+    }), n;
+  };
+}), Is = /* @__PURE__ */ f("$ZodAny", (e, t) => {
+  k.init(e, t), e._zod.parse = (n) => n;
+}), ks = /* @__PURE__ */ f("$ZodUnknown", (e, t) => {
+  k.init(e, t), e._zod.parse = (n) => n;
+}), Cs = /* @__PURE__ */ f("$ZodNever", (e, t) => {
+  k.init(e, t), e._zod.parse = (n, r) => (n.issues.push({
+    expected: "never",
+    code: "invalid_type",
+    input: n.value,
+    inst: e
+  }), n);
+});
+function np(e, t) {
+  let n = gt(e._zod.def.checks);
+  if (!n.length)
+    return;
+  let r = Math.min(...n.map((i) => i[0])), o = e._zod.parse;
+  e._zod.parse = (i, s) => {
+    let a = t(i.value);
+    if (a > r && !s?.skipChecks && s?.direction !== "backward") {
+      for (let [c, l] of gt(e._zod.def.checks))
+        if (a > c && l._zod.def.when(i)) {
+          let u = i.issues.length;
+          return l._zod.check(i), i.issues[u].continue = !1, Fe(i.issues, u, e), i;
+        }
+    }
+    return o(i, s);
+  };
+}
+var rp = (e) => Array.isArray(e) ? e.length : -1;
+function Fi(e, t, n) {
+  e.issues.length && t.issues.push(...le(n, e.issues)), t.value[n] = e.value;
+}
+var As = /* @__PURE__ */ f("$ZodArray", (e, t) => {
+  k.init(e, t);
+  let n = W.memoizer;
+  n?.attach(e), e._zod.parse = (r, o) => {
+    let i = r.value;
+    if (!Array.isArray(i))
+      return r.issues.push({
+        expected: "array",
+        code: "invalid_type",
+        input: i,
+        inst: e
+      }), r;
+    r.value = n ? n.alloc(e, r, Array(i.length), o) : Array(i.length);
+    let s = [], a = o?.abortEarly;
+    for (let c = 0; c < i.length; c++) {
+      let l = i[c], u = t.element._zod.run({
+        value: l,
+        issues: []
+      }, o);
+      if (u instanceof Promise)
+        s.push(u.then((d) => Fi(d, r, c)));
+      else if (Fi(u, r, c), a && u.issues.length !== 0 && te(u))
+        break;
+    }
+    return s.length ? Promise.all(s).then(() => r) : r;
+  }, np(e, rp);
+});
+function Et(e, t, n, r, o, i) {
+  let s = n in r, a = i === "optional";
+  if (!(!s && a && o === "optional")) {
+    if (e.issues.length) {
+      if (o !== void 0 && a && !s)
+        return;
+      t.issues.push(...le(n, e.issues));
+    }
+    if (!s && o === void 0) {
+      e.issues.length || t.issues.push({
+        code: "invalid_type",
+        expected: "nonoptional",
+        input: void 0,
+        path: [n]
+      });
+      return;
+    }
+    e.value === void 0 ? (s || o === "defaulted" && !a) && (t.value[n] = void 0) : t.value[n] = e.value;
+  }
+}
+var op = [];
+function Os(e) {
+  let t = Object.keys(e.shape), n = Object.getOwnPropertySymbols(e.shape), r = n.length ? n : op, o = r.length ? [...t, ...r] : t;
+  for (let s of o)
+    if (!e.shape?.[s]?._zod?.traits?.has("$ZodType"))
+      throw new Error(`Invalid element at key "${String(s)}": expected a Zod schema`);
+  let i = Rn(e.shape);
+  return {
+    ...e,
+    allKeys: o,
+    symbolKeys: r,
+    // string-only: handleCatchall matches it against `for...in`, which never yields a symbol
+    keySet: new Set(t),
+    numKeys: t.length,
+    optionalKeys: new Set(i)
+  };
+}
+function Rs(e, t, n, r, o, i, s) {
+  let a = [], c = o.keySet, l = o.catchall._zod, u = l.def.type, d = l.optin, m = l.optout, g = 0;
+  for (let y in t) {
+    if (s && n.issues.length !== g) {
+      if (te(n, g))
+        break;
+      g = n.issues.length;
+    }
+    if (c.has(y))
+      continue;
+    if (y === "__proto__") {
+      u === "never" && a.push(y);
+      continue;
+    }
+    if (u === "never") {
+      a.push(y);
+      continue;
+    }
+    let x = l.run({ value: t[y], issues: [] }, r);
+    x instanceof Promise ? e.push(x.then((T) => Et(T, n, y, t, d, m))) : Et(x, n, y, t, d, m);
+  }
+  return a.length && n.issues.push({
+    code: "unrecognized_keys",
+    keys: a,
+    input: t,
+    inst: i,
+    // Describes the shape of the input, not the validity of the parsed value, so it never aborts. The parse still fails; the schema's own checks just get to run first, and an enclosing intersection can reconcile the key against a sibling operand.
+    continue: !0
+  }), e.length ? Promise.all(e).then(() => n) : n;
+}
+var ip = /* @__PURE__ */ f("$ZodObject", (e, t) => {
+  k.init(e, t);
+  let n = Object.getOwnPropertyDescriptor(t, "shape"), r = n?.get ? n.get.raw : t.shape ?? {};
+  if (r) {
+    let l = () => {
+      let u = { ...r };
+      return Object.defineProperty(t, "shape", { value: u }), l.raw = u, u;
+    };
+    l.raw = r, Object.defineProperty(t, "shape", { get: l });
+  }
+  let o = ke(() => Os(t));
+  S(e, "propValues", (l) => {
+    let u = l.def.shape, d = {};
+    for (let m in u) {
+      let g = u[m]._zod;
+      if (g.values) {
+        Object.prototype.hasOwnProperty.call(d, m) || K(d, m, /* @__PURE__ */ new Set());
+        for (let y of g.values)
+          d[m].add(y);
+        g.optin !== void 0 && d[m].add(void 0);
+      }
+    }
+    return d;
+  });
+  let i = Te, s = t.catchall, a, c = W.memoizer;
+  c?.attach(e), e._zod.parse = (l, u) => {
+    a ?? (a = o.value);
+    let d = l.value;
+    if (!i(d))
+      return l.issues.push({
+        expected: "object",
+        code: "invalid_type",
+        input: d,
+        inst: e
+      }), l;
+    l.value = c ? c.alloc(e, l, {}, u) : {};
+    let m = [], g = a.shape, y = u?.abortEarly, x = l.issues.length;
+    for (let T of a.allKeys) {
+      if (y && l.issues.length !== x) {
+        if (te(l, x))
+          break;
+        x = l.issues.length;
+      }
+      if (T === "__proto__")
+        continue;
+      let I = g[T], J = I._zod.optin, me = I._zod.optout, Me = I._zod.run({ value: d[T], issues: [] }, u);
+      Me instanceof Promise ? m.push(Me.then((M) => Et(M, l, T, d, J, me))) : Et(Me, l, T, d, J, me);
+    }
+    return s ? Rs(m, d, l, u, o.value, e, y === !0) : m.length ? Promise.all(m).then(() => l) : l;
+  };
+}), $s = /* @__PURE__ */ f("$ZodObjectJIT", (e, t) => {
+  ip.init(e, t);
+  let n = e._zod.parse, r = ke(() => Os(t)), o = W.memoizer, i = (g) => {
+    let y = r.value, x = y.symbolKeys, T = new zt(["payload", "ctx"], { shape: g, inst: e, memo: o, syms: x }), I = (M) => `shape[${M}]._zod.run({ value: input[${M}], issues: [] }, ctx)`, J = (M, R) => `
+          let ${M}_ab = false;
+          for (let i = 0; i < ${M}.issues.length; i++) {
+            const iss = ${M}.issues[i];
+            iss.path = iss.path ? [${R}, ...iss.path] : [${R}];
+            payload.issues.push(iss);
+            if (iss.continue !== true) ${M}_ab = true;
           }
-        } else {
-          newResult[${le}] = ${X}.value;
-        }
-        
-      `):m.write(`
-        if (${X}.issues.length) {
-          payload.issues = payload.issues.concat(${X}.issues.map(iss => ({
-            ...iss,
-            path: iss.path ? [${le}, ...iss.path] : [${le}]
-          })));
-        }
-        
-        if (${X}.value === undefined) {
-          if (${le} in input) {
-            newResult[${le}] = undefined;
+          if (${M}_ab && ctx && ctx.abortEarly) {
+            payload.value = newResult;
+            return payload;
+          }`;
+    T.write("const input = payload.value;");
+    let me = /* @__PURE__ */ Object.create(null), Me = 0;
+    for (let M of y.allKeys)
+      me[M] = `key_${Me++}`;
+    T.write(o ? "const newResult = memo.alloc(inst, payload, {}, ctx);" : "const newResult = {};");
+    for (let M of y.allKeys) {
+      if (M === "__proto__")
+        continue;
+      let R = me[M], oe = typeof M == "symbol" ? `syms[${x.indexOf(M)}]` : kn(M), gn = `${oe} in input`, wo = g[M], yn = wo?._zod?.optin, zo = yn !== void 0, Hu = wo?._zod?.optout === "optional";
+      if (T.write(`const ${R} = ${I(oe)};`), zo && Hu) {
+        let Xu = yn === "optional" ? `${R}_present` : `${R}.value !== undefined || ${R}_present`;
+        T.write(`
+        const ${R}_present = ${gn};
+        if (!${R}.issues.length || ${R}_present) {
+          if (${R}.issues.length) {${J(R, oe)}
           }
-        } else {
-          newResult[${le}] = ${X}.value;
+
+          if (${Xu}) {
+            newResult[${oe}] = ${R}.value;
+          }
         }
-        
-      `)}m.write("payload.value = newResult;"),m.write("return payload;");let Mp=m.compile();return(pe,X)=>Mp(h,pe,X)},o,a=Ze,s=!nr.jitless,l=s&&Dn.value,d=t.catchall,f;e._zod.parse=(h,m)=>{f??(f=n.value);let x=h.value;return a(x)?s&&l&&m?.async===!1&&m.jitless!==!0?(o||(o=i(t.shape)),h=o(h,m),d?kc([],x,h,m,f,e):h):r(h,m):(h.issues.push({expected:"object",code:"invalid_type",input:x,inst:e}),h)}});function Os(e,t,r,n){for(let o of e)if(o.issues.length===0)return t.value=o.value,t;let i=e.filter(o=>!Ee(o));return i.length===1?(t.value=i[0].value,i[0]):(t.issues.push({code:"invalid_union",input:t.value,inst:r,errors:e.map(o=>o.issues.map(a=>Q(a,n,F())))}),t)}var hr=p("$ZodUnion",(e,t)=>{w.init(e,t),z(e._zod,"optin",()=>t.options.some(i=>i._zod.optin==="optional")?"optional":void 0),z(e._zod,"optout",()=>t.options.some(i=>i._zod.optout==="optional")?"optional":void 0),z(e._zod,"values",()=>{if(t.options.every(i=>i._zod.values))return new Set(t.options.flatMap(i=>Array.from(i._zod.values)))}),z(e._zod,"pattern",()=>{if(t.options.every(i=>i._zod.pattern)){let i=t.options.map(o=>o._zod.pattern);return new RegExp(`^(${i.map(o=>_t(o.source)).join("|")})$`)}});let r=t.options.length===1,n=t.options[0]._zod.run;e._zod.parse=(i,o)=>{if(r)return n(i,o);let a=!1,s=[];for(let c of t.options){let l=c._zod.run({value:i.value,issues:[]},o);if(l instanceof Promise)s.push(l),a=!0;else{if(l.issues.length===0)return l;s.push(l)}}return a?Promise.all(s).then(c=>Os(c,i,e,o)):Os(s,i,e,o)}});function As(e,t,r,n){let i=e.filter(o=>o.issues.length===0);return i.length===1?(t.value=i[0].value,t):(i.length===0?t.issues.push({code:"invalid_union",input:t.value,inst:r,errors:e.map(o=>o.issues.map(a=>Q(a,n,F())))}):t.issues.push({code:"invalid_union",input:t.value,inst:r,errors:[],inclusive:!1}),t)}var Nc=p("$ZodXor",(e,t)=>{hr.init(e,t),t.inclusive=!1;let r=t.options.length===1,n=t.options[0]._zod.run;e._zod.parse=(i,o)=>{if(r)return n(i,o);let a=!1,s=[];for(let c of t.options){let l=c._zod.run({value:i.value,issues:[]},o);l instanceof Promise?(s.push(l),a=!0):s.push(l)}return a?Promise.all(s).then(c=>As(c,i,e,o)):As(s,i,e,o)}}),Dc=p("$ZodDiscriminatedUnion",(e,t)=>{t.inclusive=!1,hr.init(e,t);let r=e._zod.parse;z(e._zod,"propValues",()=>{let i={};for(let o of t.options){let a=o._zod.propValues;if(!a||Object.keys(a).length===0)throw new Error(`Invalid discriminated union option at index "${t.options.indexOf(o)}"`);for(let[s,c]of Object.entries(a)){i[s]||(i[s]=new Set);for(let l of c)i[s].add(l)}}return i});let n=Qe(()=>{let i=t.options,o=new Map;for(let a of i){let s=a._zod.propValues?.[t.discriminator];if(!s||s.size===0)throw new Error(`Invalid discriminated union option at index "${t.options.indexOf(a)}"`);for(let c of s){if(o.has(c))throw new Error(`Duplicate discriminator value "${String(c)}"`);o.set(c,a)}}return o});e._zod.parse=(i,o)=>{let a=i.value;if(!Ze(a))return i.issues.push({code:"invalid_type",expected:"object",input:a,inst:e}),i;let s=n.value.get(a?.[t.discriminator]);return s?s._zod.run(i,o):t.unionFallback?r(i,o):(i.issues.push({code:"invalid_union",errors:[],note:"No matching discriminator",discriminator:t.discriminator,input:a,path:[t.discriminator],inst:e}),i)}}),Cc=p("$ZodIntersection",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value,o=t.left._zod.run({value:i,issues:[]},n),a=t.right._zod.run({value:i,issues:[]},n);return o instanceof Promise||a instanceof Promise?Promise.all([o,a]).then(([c,l])=>Ls(r,c,l)):Ls(r,o,a)}});function hi(e,t){if(e===t)return{valid:!0,data:e};if(e instanceof Date&&t instanceof Date&&+e==+t)return{valid:!0,data:e};if(ke(e)&&ke(t)){let r=Object.keys(t),n=Object.keys(e).filter(o=>r.indexOf(o)!==-1),i={...e,...t};for(let o of n){let a=hi(e[o],t[o]);if(!a.valid)return{valid:!1,mergeErrorPath:[o,...a.mergeErrorPath]};i[o]=a.data}return{valid:!0,data:i}}if(Array.isArray(e)&&Array.isArray(t)){if(e.length!==t.length)return{valid:!1,mergeErrorPath:[]};let r=[];for(let n=0;n<e.length;n++){let i=e[n],o=t[n],a=hi(i,o);if(!a.valid)return{valid:!1,mergeErrorPath:[n,...a.mergeErrorPath]};r.push(a.data)}return{valid:!0,data:r}}return{valid:!1,mergeErrorPath:[]}}function Ls(e,t,r){let n=new Map,i;for(let s of t.issues)if(s.code==="unrecognized_keys"){i??(i=s);for(let c of s.keys)n.has(c)||n.set(c,{}),n.get(c).l=!0}else e.issues.push(s);for(let s of r.issues)if(s.code==="unrecognized_keys")for(let c of s.keys)n.has(c)||n.set(c,{}),n.get(c).r=!0;else e.issues.push(s);let o=[...n].filter(([,s])=>s.l&&s.r).map(([s])=>s);if(o.length&&i&&e.issues.push({...i,keys:o}),Ee(e))return e;let a=hi(t.value,r.value);if(!a.valid)throw new Error(`Unmergable intersection. Error path: ${JSON.stringify(a.mergeErrorPath)}`);return e.value=a.data,e}var bi=p("$ZodTuple",(e,t)=>{w.init(e,t);let r=t.items;e._zod.parse=(n,i)=>{let o=n.value;if(!Array.isArray(o))return n.issues.push({input:o,inst:e,expected:"tuple",code:"invalid_type"}),n;n.value=[];let a=[],s=[...r].reverse().findIndex(d=>d._zod.optin!=="optional"),c=s===-1?0:r.length-s;if(!t.rest){let d=o.length>r.length,f=o.length<c-1;if(d||f)return n.issues.push({...d?{code:"too_big",maximum:r.length,inclusive:!0}:{code:"too_small",minimum:r.length},input:o,inst:e,origin:"array"}),n}let l=-1;for(let d of r){if(l++,l>=o.length&&l>=c)continue;let f=d._zod.run({value:o[l],issues:[]},i);f instanceof Promise?a.push(f.then(h=>ur(h,n,l))):ur(f,n,l)}if(t.rest){let d=o.slice(r.length);for(let f of d){l++;let h=t.rest._zod.run({value:f,issues:[]},i);h instanceof Promise?a.push(h.then(m=>ur(m,n,l))):ur(h,n,l)}}return a.length?Promise.all(a).then(()=>n):n}});function ur(e,t,r){e.issues.length&&t.issues.push(...re(r,e.issues)),t.value[r]=e.value}var Rc=p("$ZodRecord",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value;if(!ke(i))return r.issues.push({expected:"record",code:"invalid_type",input:i,inst:e}),r;let o=[],a=t.keyType._zod.values;if(a){r.value={};let s=new Set;for(let l of a)if(typeof l=="string"||typeof l=="number"||typeof l=="symbol"){s.add(typeof l=="number"?l.toString():l);let d=t.valueType._zod.run({value:i[l],issues:[]},n);d instanceof Promise?o.push(d.then(f=>{f.issues.length&&r.issues.push(...re(l,f.issues)),r.value[l]=f.value})):(d.issues.length&&r.issues.push(...re(l,d.issues)),r.value[l]=d.value)}let c;for(let l in i)s.has(l)||(c=c??[],c.push(l));c&&c.length>0&&r.issues.push({code:"unrecognized_keys",input:i,inst:e,keys:c})}else{r.value={};for(let s of Reflect.ownKeys(i)){if(s==="__proto__")continue;let c=t.keyType._zod.run({value:s,issues:[]},n);if(c instanceof Promise)throw new Error("Async schemas not supported in object keys currently");if(typeof s=="string"&&cr.test(s)&&c.issues.length){let f=t.keyType._zod.run({value:Number(s),issues:[]},n);if(f instanceof Promise)throw new Error("Async schemas not supported in object keys currently");f.issues.length===0&&(c=f)}if(c.issues.length){t.mode==="loose"?r.value[s]=i[s]:r.issues.push({code:"invalid_key",origin:"record",issues:c.issues.map(f=>Q(f,n,F())),input:s,path:[s],inst:e});continue}let d=t.valueType._zod.run({value:i[s],issues:[]},n);d instanceof Promise?o.push(d.then(f=>{f.issues.length&&r.issues.push(...re(s,f.issues)),r.value[c.value]=f.value})):(d.issues.length&&r.issues.push(...re(s,d.issues)),r.value[c.value]=d.value)}}return o.length?Promise.all(o).then(()=>r):r}}),Oc=p("$ZodMap",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value;if(!(i instanceof Map))return r.issues.push({expected:"map",code:"invalid_type",input:i,inst:e}),r;let o=[];r.value=new Map;for(let[a,s]of i){let c=t.keyType._zod.run({value:a,issues:[]},n),l=t.valueType._zod.run({value:s,issues:[]},n);c instanceof Promise||l instanceof Promise?o.push(Promise.all([c,l]).then(([d,f])=>{Ps(d,f,r,a,i,e,n)})):Ps(c,l,r,a,i,e,n)}return o.length?Promise.all(o).then(()=>r):r}});function Ps(e,t,r,n,i,o,a){e.issues.length&&($t.has(typeof n)?r.issues.push(...re(n,e.issues)):r.issues.push({code:"invalid_key",origin:"map",input:i,inst:o,issues:e.issues.map(s=>Q(s,a,F()))})),t.issues.length&&($t.has(typeof n)?r.issues.push(...re(n,t.issues)):r.issues.push({origin:"map",code:"invalid_element",input:i,inst:o,key:n,issues:t.issues.map(s=>Q(s,a,F()))})),r.value.set(e.value,t.value)}var Ac=p("$ZodSet",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value;if(!(i instanceof Set))return r.issues.push({input:i,inst:e,expected:"set",code:"invalid_type"}),r;let o=[];r.value=new Set;for(let a of i){let s=t.valueType._zod.run({value:a,issues:[]},n);s instanceof Promise?o.push(s.then(c=>js(c,r))):js(s,r)}return o.length?Promise.all(o).then(()=>r):r}});function js(e,t){e.issues.length&&t.issues.push(...e.issues),t.value.add(e.value)}var Lc=p("$ZodEnum",(e,t)=>{w.init(e,t);let r=xt(t.entries),n=new Set(r);e._zod.values=n,e._zod.pattern=new RegExp(`^(${r.filter(i=>$t.has(typeof i)).map(i=>typeof i=="string"?ae(i):i.toString()).join("|")})$`),e._zod.parse=(i,o)=>{let a=i.value;return n.has(a)||i.issues.push({code:"invalid_value",values:r,input:a,inst:e}),i}}),Pc=p("$ZodLiteral",(e,t)=>{if(w.init(e,t),t.values.length===0)throw new Error("Cannot create literal schema with no valid values");let r=new Set(t.values);e._zod.values=r,e._zod.pattern=new RegExp(`^(${t.values.map(n=>typeof n=="string"?ae(n):n?ae(n.toString()):String(n)).join("|")})$`),e._zod.parse=(n,i)=>{let o=n.value;return r.has(o)||n.issues.push({code:"invalid_value",values:t.values,input:o,inst:e}),n}}),jc=p("$ZodFile",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{let i=r.value;return i instanceof File||r.issues.push({expected:"file",code:"invalid_type",input:i,inst:e}),r}}),Uc=p("$ZodTransform",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{if(n.direction==="backward")throw new Me(e.constructor.name);let i=t.transform(r.value,r);if(n.async)return(i instanceof Promise?i:Promise.resolve(i)).then(a=>(r.value=a,r));if(i instanceof Promise)throw new me;return r.value=i,r}});function Us(e,t){return e.issues.length&&t===void 0?{issues:[],value:void 0}:e}var xi=p("$ZodOptional",(e,t)=>{w.init(e,t),e._zod.optin="optional",e._zod.optout="optional",z(e._zod,"values",()=>t.innerType._zod.values?new Set([...t.innerType._zod.values,void 0]):void 0),z(e._zod,"pattern",()=>{let r=t.innerType._zod.pattern;return r?new RegExp(`^(${_t(r.source)})?$`):void 0}),e._zod.parse=(r,n)=>{if(t.innerType._zod.optin==="optional"){let i=t.innerType._zod.run(r,n);return i instanceof Promise?i.then(o=>Us(o,r.value)):Us(i,r.value)}return r.value===void 0?r:t.innerType._zod.run(r,n)}}),Mc=p("$ZodExactOptional",(e,t)=>{xi.init(e,t),z(e._zod,"values",()=>t.innerType._zod.values),z(e._zod,"pattern",()=>t.innerType._zod.pattern),e._zod.parse=(r,n)=>t.innerType._zod.run(r,n)}),Zc=p("$ZodNullable",(e,t)=>{w.init(e,t),z(e._zod,"optin",()=>t.innerType._zod.optin),z(e._zod,"optout",()=>t.innerType._zod.optout),z(e._zod,"pattern",()=>{let r=t.innerType._zod.pattern;return r?new RegExp(`^(${_t(r.source)}|null)$`):void 0}),z(e._zod,"values",()=>t.innerType._zod.values?new Set([...t.innerType._zod.values,null]):void 0),e._zod.parse=(r,n)=>r.value===null?r:t.innerType._zod.run(r,n)}),Vc=p("$ZodDefault",(e,t)=>{w.init(e,t),e._zod.optin="optional",z(e._zod,"values",()=>t.innerType._zod.values),e._zod.parse=(r,n)=>{if(n.direction==="backward")return t.innerType._zod.run(r,n);if(r.value===void 0)return r.value=t.defaultValue,r;let i=t.innerType._zod.run(r,n);return i instanceof Promise?i.then(o=>Ms(o,t)):Ms(i,t)}});function Ms(e,t){return e.value===void 0&&(e.value=t.defaultValue),e}var Fc=p("$ZodPrefault",(e,t)=>{w.init(e,t),e._zod.optin="optional",z(e._zod,"values",()=>t.innerType._zod.values),e._zod.parse=(r,n)=>(n.direction==="backward"||r.value===void 0&&(r.value=t.defaultValue),t.innerType._zod.run(r,n))}),Bc=p("$ZodNonOptional",(e,t)=>{w.init(e,t),z(e._zod,"values",()=>{let r=t.innerType._zod.values;return r?new Set([...r].filter(n=>n!==void 0)):void 0}),e._zod.parse=(r,n)=>{let i=t.innerType._zod.run(r,n);return i instanceof Promise?i.then(o=>Zs(o,e)):Zs(i,e)}});function Zs(e,t){return!e.issues.length&&e.value===void 0&&e.issues.push({code:"invalid_type",expected:"nonoptional",input:e.value,inst:t}),e}var Jc=p("$ZodSuccess",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>{if(n.direction==="backward")throw new Me("ZodSuccess");let i=t.innerType._zod.run(r,n);return i instanceof Promise?i.then(o=>(r.value=o.issues.length===0,r)):(r.value=i.issues.length===0,r)}}),qc=p("$ZodCatch",(e,t)=>{w.init(e,t),z(e._zod,"optin",()=>t.innerType._zod.optin),z(e._zod,"optout",()=>t.innerType._zod.optout),z(e._zod,"values",()=>t.innerType._zod.values),e._zod.parse=(r,n)=>{if(n.direction==="backward")return t.innerType._zod.run(r,n);let i=t.innerType._zod.run(r,n);return i instanceof Promise?i.then(o=>(r.value=o.value,o.issues.length&&(r.value=t.catchValue({...r,error:{issues:o.issues.map(a=>Q(a,n,F()))},input:r.value}),r.issues=[]),r)):(r.value=i.value,i.issues.length&&(r.value=t.catchValue({...r,error:{issues:i.issues.map(o=>Q(o,n,F()))},input:r.value}),r.issues=[]),r)}}),Wc=p("$ZodNaN",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>((typeof r.value!="number"||!Number.isNaN(r.value))&&r.issues.push({input:r.value,inst:e,expected:"nan",code:"invalid_type"}),r)}),Gc=p("$ZodPipe",(e,t)=>{w.init(e,t),z(e._zod,"values",()=>t.in._zod.values),z(e._zod,"optin",()=>t.in._zod.optin),z(e._zod,"optout",()=>t.out._zod.optout),z(e._zod,"propValues",()=>t.in._zod.propValues),e._zod.parse=(r,n)=>{if(n.direction==="backward"){let o=t.out._zod.run(r,n);return o instanceof Promise?o.then(a=>dr(a,t.in,n)):dr(o,t.in,n)}let i=t.in._zod.run(r,n);return i instanceof Promise?i.then(o=>dr(o,t.out,n)):dr(i,t.out,n)}});function dr(e,t,r){return e.issues.length?(e.aborted=!0,e):t._zod.run({value:e.value,issues:e.issues},r)}var yr=p("$ZodCodec",(e,t)=>{w.init(e,t),z(e._zod,"values",()=>t.in._zod.values),z(e._zod,"optin",()=>t.in._zod.optin),z(e._zod,"optout",()=>t.out._zod.optout),z(e._zod,"propValues",()=>t.in._zod.propValues),e._zod.parse=(r,n)=>{if((n.direction||"forward")==="forward"){let o=t.in._zod.run(r,n);return o instanceof Promise?o.then(a=>pr(a,t,n)):pr(o,t,n)}else{let o=t.out._zod.run(r,n);return o instanceof Promise?o.then(a=>pr(a,t,n)):pr(o,t,n)}}});function pr(e,t,r){if(e.issues.length)return e.aborted=!0,e;if((r.direction||"forward")==="forward"){let i=t.transform(e.value,e);return i instanceof Promise?i.then(o=>mr(e,o,t.out,r)):mr(e,i,t.out,r)}else{let i=t.reverseTransform(e.value,e);return i instanceof Promise?i.then(o=>mr(e,o,t.in,r)):mr(e,i,t.in,r)}}function mr(e,t,r,n){return e.issues.length?(e.aborted=!0,e):r._zod.run({value:t,issues:e.issues},n)}var Kc=p("$ZodReadonly",(e,t)=>{w.init(e,t),z(e._zod,"propValues",()=>t.innerType._zod.propValues),z(e._zod,"values",()=>t.innerType._zod.values),z(e._zod,"optin",()=>t.innerType?._zod?.optin),z(e._zod,"optout",()=>t.innerType?._zod?.optout),e._zod.parse=(r,n)=>{if(n.direction==="backward")return t.innerType._zod.run(r,n);let i=t.innerType._zod.run(r,n);return i instanceof Promise?i.then(Vs):Vs(i)}});function Vs(e){return e.value=Object.freeze(e.value),e}var Yc=p("$ZodTemplateLiteral",(e,t)=>{w.init(e,t);let r=[];for(let n of t.parts)if(typeof n=="object"&&n!==null){if(!n._zod.pattern)throw new Error(`Invalid template literal part, no pattern found: ${[...n._zod.traits].shift()}`);let i=n._zod.pattern instanceof RegExp?n._zod.pattern.source:n._zod.pattern;if(!i)throw new Error(`Invalid template literal part: ${n._zod.traits}`);let o=i.startsWith("^")?1:0,a=i.endsWith("$")?i.length-1:i.length;r.push(i.slice(o,a))}else if(n===null||Cn.has(typeof n))r.push(ae(`${n}`));else throw new Error(`Invalid template literal part: ${n}`);e._zod.pattern=new RegExp(`^${r.join("")}$`),e._zod.parse=(n,i)=>typeof n.value!="string"?(n.issues.push({input:n.value,inst:e,expected:"string",code:"invalid_type"}),n):(e._zod.pattern.lastIndex=0,e._zod.pattern.test(n.value)||n.issues.push({input:n.value,inst:e,code:"invalid_format",format:t.format??"template_literal",pattern:e._zod.pattern.source}),n)}),Hc=p("$ZodFunction",(e,t)=>(w.init(e,t),e._def=t,e._zod.def=t,e.implement=r=>{if(typeof r!="function")throw new Error("implement() must be called with a function");return function(...n){let i=e._def.input?jn(e._def.input,n):n,o=Reflect.apply(r,this,i);return e._def.output?jn(e._def.output,o):o}},e.implementAsync=r=>{if(typeof r!="function")throw new Error("implementAsync() must be called with a function");return async function(...n){let i=e._def.input?await Un(e._def.input,n):n,o=await Reflect.apply(r,this,i);return e._def.output?await Un(e._def.output,o):o}},e._zod.parse=(r,n)=>typeof r.value!="function"?(r.issues.push({code:"invalid_type",expected:"function",input:r.value,inst:e}),r):(e._def.output&&e._def.output._zod.def.type==="promise"?r.value=e.implementAsync(r.value):r.value=e.implement(r.value),r),e.input=(...r)=>{let n=e.constructor;return Array.isArray(r[0])?new n({type:"function",input:new bi({type:"tuple",items:r[0],rest:r[1]}),output:e._def.output}):new n({type:"function",input:r[0],output:e._def.output})},e.output=r=>{let n=e.constructor;return new n({type:"function",input:e._def.input,output:r})},e)),Xc=p("$ZodPromise",(e,t)=>{w.init(e,t),e._zod.parse=(r,n)=>Promise.resolve(r.value).then(i=>t.innerType._zod.run({value:i,issues:[]},n))}),Qc=p("$ZodLazy",(e,t)=>{w.init(e,t),z(e._zod,"innerType",()=>t.getter()),z(e._zod,"pattern",()=>e._zod.innerType?._zod?.pattern),z(e._zod,"propValues",()=>e._zod.innerType?._zod?.propValues),z(e._zod,"optin",()=>e._zod.innerType?._zod?.optin??void 0),z(e._zod,"optout",()=>e._zod.innerType?._zod?.optout??void 0),e._zod.parse=(r,n)=>e._zod.innerType._zod.run(r,n)}),el=p("$ZodCustom",(e,t)=>{O.init(e,t),w.init(e,t),e._zod.parse=(r,n)=>r,e._zod.check=r=>{let n=r.value,i=t.fn(n);if(i instanceof Promise)return i.then(o=>Fs(o,r,n,e));Fs(i,r,n,e)}});function Fs(e,t,r,n){if(!e){let i={code:"custom",input:r,inst:n,path:[...n._zod.def.path??[]],continue:!n._zod.def.abort};n._zod.def.params&&(i.params=n._zod.def.params),t.issues.push(et(i))}}var Ym=()=>{let e={string:{unit:"characters",verb:"to have"},file:{unit:"bytes",verb:"to have"},array:{unit:"items",verb:"to have"},set:{unit:"items",verb:"to have"},map:{unit:"entries",verb:"to have"}};function t(i){return e[i]??null}let r={regex:"input",email:"email address",url:"URL",emoji:"emoji",uuid:"UUID",uuidv4:"UUIDv4",uuidv6:"UUIDv6",nanoid:"nanoid",guid:"GUID",cuid:"cuid",cuid2:"cuid2",ulid:"ULID",xid:"XID",ksuid:"KSUID",datetime:"ISO datetime",date:"ISO date",time:"ISO time",duration:"ISO duration",ipv4:"IPv4 address",ipv6:"IPv6 address",mac:"MAC address",cidrv4:"IPv4 range",cidrv6:"IPv6 range",base64:"base64-encoded string",base64url:"base64url-encoded string",json_string:"JSON string",e164:"E.164 number",jwt:"JWT",template_literal:"input"},n={nan:"NaN"};return i=>{switch(i.code){case"invalid_type":{let o=n[i.expected]??i.expected,a=T(i.input),s=n[a]??a;return`Invalid input: expected ${o}, received ${s}`}case"invalid_value":return i.values.length===1?`Invalid input: expected ${$(i.values[0])}`:`Invalid option: expected one of ${_(i.values,"|")}`;case"too_big":{let o=i.inclusive?"<=":"<",a=t(i.origin);return a?`Too big: expected ${i.origin??"value"} to have ${o}${i.maximum.toString()} ${a.unit??"elements"}`:`Too big: expected ${i.origin??"value"} to be ${o}${i.maximum.toString()}`}case"too_small":{let o=i.inclusive?">=":">",a=t(i.origin);return a?`Too small: expected ${i.origin} to have ${o}${i.minimum.toString()} ${a.unit}`:`Too small: expected ${i.origin} to be ${o}${i.minimum.toString()}`}case"invalid_format":{let o=i;return o.format==="starts_with"?`Invalid string: must start with "${o.prefix}"`:o.format==="ends_with"?`Invalid string: must end with "${o.suffix}"`:o.format==="includes"?`Invalid string: must include "${o.includes}"`:o.format==="regex"?`Invalid string: must match pattern ${o.pattern}`:`Invalid ${r[o.format]??i.format}`}case"not_multiple_of":return`Invalid number: must be a multiple of ${i.divisor}`;case"unrecognized_keys":return`Unrecognized key${i.keys.length>1?"s":""}: ${_(i.keys,", ")}`;case"invalid_key":return`Invalid key in ${i.origin}`;case"invalid_union":return"Invalid input";case"invalid_element":return`Invalid value in ${i.origin}`;default:return"Invalid input"}}};function _i(){return{localeError:Ym()}}var rl,Qm=Symbol("ZodOutput"),ef=Symbol("ZodInput"),$i=class{constructor(){this._map=new WeakMap,this._idmap=new Map}add(t,...r){let n=r[0];return this._map.set(t,n),n&&typeof n=="object"&&"id"in n&&this._idmap.set(n.id,t),this}clear(){return this._map=new WeakMap,this._idmap=new Map,this}remove(t){let r=this._map.get(t);return r&&typeof r=="object"&&"id"in r&&this._idmap.delete(r.id),this._map.delete(t),this}get(t){let r=t._zod.parent;if(r){let n={...this.get(r)??{}};delete n.id;let i={...n,...this._map.get(t)};return Object.keys(i).length?i:void 0}return this._map.get(t)}has(t){return this._map.has(t)}};function nl(){return new $i}(rl=globalThis).__zod_globalRegistry??(rl.__zod_globalRegistry=nl());var K=globalThis.__zod_globalRegistry;function il(e,t){return new e({type:"string",...y(t)})}function Ti(e,t){return new e({type:"string",format:"email",check:"string_format",abort:!1,...y(t)})}function vr(e,t){return new e({type:"string",format:"guid",check:"string_format",abort:!1,...y(t)})}function wi(e,t){return new e({type:"string",format:"uuid",check:"string_format",abort:!1,...y(t)})}function Si(e,t){return new e({type:"string",format:"uuid",check:"string_format",abort:!1,version:"v4",...y(t)})}function Ii(e,t){return new e({type:"string",format:"uuid",check:"string_format",abort:!1,version:"v6",...y(t)})}function zi(e,t){return new e({type:"string",format:"uuid",check:"string_format",abort:!1,version:"v7",...y(t)})}function br(e,t){return new e({type:"string",format:"url",check:"string_format",abort:!1,...y(t)})}function ki(e,t){return new e({type:"string",format:"emoji",check:"string_format",abort:!1,...y(t)})}function Ei(e,t){return new e({type:"string",format:"nanoid",check:"string_format",abort:!1,...y(t)})}function Ni(e,t){return new e({type:"string",format:"cuid",check:"string_format",abort:!1,...y(t)})}function Di(e,t){return new e({type:"string",format:"cuid2",check:"string_format",abort:!1,...y(t)})}function Ci(e,t){return new e({type:"string",format:"ulid",check:"string_format",abort:!1,...y(t)})}function Ri(e,t){return new e({type:"string",format:"xid",check:"string_format",abort:!1,...y(t)})}function Oi(e,t){return new e({type:"string",format:"ksuid",check:"string_format",abort:!1,...y(t)})}function Ai(e,t){return new e({type:"string",format:"ipv4",check:"string_format",abort:!1,...y(t)})}function Li(e,t){return new e({type:"string",format:"ipv6",check:"string_format",abort:!1,...y(t)})}function ol(e,t){return new e({type:"string",format:"mac",check:"string_format",abort:!1,...y(t)})}function Pi(e,t){return new e({type:"string",format:"cidrv4",check:"string_format",abort:!1,...y(t)})}function ji(e,t){return new e({type:"string",format:"cidrv6",check:"string_format",abort:!1,...y(t)})}function Ui(e,t){return new e({type:"string",format:"base64",check:"string_format",abort:!1,...y(t)})}function Mi(e,t){return new e({type:"string",format:"base64url",check:"string_format",abort:!1,...y(t)})}function Zi(e,t){return new e({type:"string",format:"e164",check:"string_format",abort:!1,...y(t)})}function Vi(e,t){return new e({type:"string",format:"jwt",check:"string_format",abort:!1,...y(t)})}function al(e,t){return new e({type:"string",format:"datetime",check:"string_format",offset:!1,local:!1,precision:null,...y(t)})}function sl(e,t){return new e({type:"string",format:"date",check:"string_format",...y(t)})}function cl(e,t){return new e({type:"string",format:"time",check:"string_format",precision:null,...y(t)})}function ll(e,t){return new e({type:"string",format:"duration",check:"string_format",...y(t)})}function ul(e,t){return new e({type:"number",checks:[],...y(t)})}function dl(e,t){return new e({type:"number",check:"number_format",abort:!1,format:"safeint",...y(t)})}function pl(e,t){return new e({type:"number",check:"number_format",abort:!1,format:"float32",...y(t)})}function ml(e,t){return new e({type:"number",check:"number_format",abort:!1,format:"float64",...y(t)})}function fl(e,t){return new e({type:"number",check:"number_format",abort:!1,format:"int32",...y(t)})}function gl(e,t){return new e({type:"number",check:"number_format",abort:!1,format:"uint32",...y(t)})}function hl(e,t){return new e({type:"boolean",...y(t)})}function yl(e,t){return new e({type:"bigint",...y(t)})}function vl(e,t){return new e({type:"bigint",check:"bigint_format",abort:!1,format:"int64",...y(t)})}function bl(e,t){return new e({type:"bigint",check:"bigint_format",abort:!1,format:"uint64",...y(t)})}function xl(e,t){return new e({type:"symbol",...y(t)})}function _l(e,t){return new e({type:"undefined",...y(t)})}function $l(e,t){return new e({type:"null",...y(t)})}function Tl(e){return new e({type:"any"})}function wl(e){return new e({type:"unknown"})}function Sl(e,t){return new e({type:"never",...y(t)})}function Il(e,t){return new e({type:"void",...y(t)})}function zl(e,t){return new e({type:"date",...y(t)})}function kl(e,t){return new e({type:"nan",...y(t)})}function Ne(e,t){return new fi({check:"less_than",...y(t),value:e,inclusive:!1})}function ue(e,t){return new fi({check:"less_than",...y(t),value:e,inclusive:!0})}function De(e,t){return new gi({check:"greater_than",...y(t),value:e,inclusive:!1})}function ne(e,t){return new gi({check:"greater_than",...y(t),value:e,inclusive:!0})}function El(e){return De(0,e)}function Nl(e){return Ne(0,e)}function Dl(e){return ue(0,e)}function Cl(e){return ne(0,e)}function rt(e,t){return new ms({check:"multiple_of",...y(t),value:e})}function nt(e,t){return new hs({check:"max_size",...y(t),maximum:e})}function Ce(e,t){return new ys({check:"min_size",...y(t),minimum:e})}function Rt(e,t){return new vs({check:"size_equals",...y(t),size:e})}function Ot(e,t){return new bs({check:"max_length",...y(t),maximum:e})}function Fe(e,t){return new xs({check:"min_length",...y(t),minimum:e})}function At(e,t){return new _s({check:"length_equals",...y(t),length:e})}function xr(e,t){return new $s({check:"string_format",format:"regex",...y(t),pattern:e})}function _r(e){return new Ts({check:"string_format",format:"lowercase",...y(e)})}function $r(e){return new ws({check:"string_format",format:"uppercase",...y(e)})}function Tr(e,t){return new Ss({check:"string_format",format:"includes",...y(t),includes:e})}function wr(e,t){return new Is({check:"string_format",format:"starts_with",...y(t),prefix:e})}function Sr(e,t){return new zs({check:"string_format",format:"ends_with",...y(t),suffix:e})}function Rl(e,t,r){return new ks({check:"property",property:e,schema:t,...y(r)})}function Ir(e,t){return new Es({check:"mime_type",mime:e,...y(t)})}function ve(e){return new Ns({check:"overwrite",tx:e})}function zr(e){return ve(t=>t.normalize(e))}function kr(){return ve(e=>e.trim())}function Er(){return ve(e=>e.toLowerCase())}function Nr(){return ve(e=>e.toUpperCase())}function Dr(){return ve(e=>Nn(e))}function Ol(e,t,r){return new e({type:"array",element:t,...y(r)})}function Al(e,t){return new e({type:"file",...y(t)})}function Ll(e,t,r){let n=y(r);return n.abort??(n.abort=!0),new e({type:"custom",check:"custom",fn:t,...n})}function Pl(e,t,r){return new e({type:"custom",check:"custom",fn:t,...y(r)})}function jl(e){let t=rf(r=>(r.addIssue=n=>{if(typeof n=="string")r.issues.push(et(n,r.value,t._zod.def));else{let i=n;i.fatal&&(i.continue=!1),i.code??(i.code="custom"),i.input??(i.input=r.value),i.inst??(i.inst=t),i.continue??(i.continue=!t._zod.def.abort),r.issues.push(et(i))}},e(r.value,r)));return t}function rf(e,t){let r=new O({check:"custom",...y(t)});return r._zod.check=e,r}function Ul(e){let t=new O({check:"describe"});return t._zod.onattach=[r=>{let n=K.get(r)??{};K.add(r,{...n,description:e})}],t._zod.check=()=>{},t}function Ml(e){let t=new O({check:"meta"});return t._zod.onattach=[r=>{let n=K.get(r)??{};K.add(r,{...n,...e})}],t._zod.check=()=>{},t}function Zl(e,t){let r=y(t),n=r.truthy??["true","1","yes","on","y","enabled"],i=r.falsy??["false","0","no","off","n","disabled"];r.case!=="sensitive"&&(n=n.map(m=>typeof m=="string"?m.toLowerCase():m),i=i.map(m=>typeof m=="string"?m.toLowerCase():m));let o=new Set(n),a=new Set(i),s=e.Codec??yr,c=e.Boolean??gr,l=e.String??tt,d=new l({type:"string",error:r.error}),f=new c({type:"boolean",error:r.error}),h=new s({type:"pipe",in:d,out:f,transform:((m,x)=>{let k=m;return r.case!=="sensitive"&&(k=k.toLowerCase()),o.has(k)?!0:a.has(k)?!1:(x.issues.push({code:"invalid_value",expected:"stringbool",values:[...o,...a],input:x.value,inst:h,continue:!1}),{})}),reverseTransform:((m,x)=>m===!0?n[0]||"true":i[0]||"false"),error:r.error});return h}function Lt(e,t,r,n={}){let i=y(n),o={...y(n),check:"string_format",type:"string",format:t,fn:typeof r=="function"?r:s=>r.test(s),...i};return r instanceof RegExp&&(o.pattern=r),new e(o)}function it(e){let t=e?.target??"draft-2020-12";return t==="draft-4"&&(t="draft-04"),t==="draft-7"&&(t="draft-07"),{processors:e.processors??{},metadataRegistry:e?.metadata??K,target:t,unrepresentable:e?.unrepresentable??"throw",override:e?.override??(()=>{}),io:e?.io??"output",counter:0,seen:new Map,cycles:e?.cycles??"ref",reused:e?.reused??"inline",external:e?.external??void 0}}function D(e,t,r={path:[],schemaPath:[]}){var n;let i=e._zod.def,o=t.seen.get(e);if(o)return o.count++,r.schemaPath.includes(e)&&(o.cycle=r.path),o.schema;let a={schema:{},count:1,cycle:void 0,path:r.path};t.seen.set(e,a);let s=e._zod.toJSONSchema?.();if(s)a.schema=s;else{let d={...r,schemaPath:[...r.schemaPath,e],path:r.path};if(e._zod.processJSONSchema)e._zod.processJSONSchema(t,a.schema,d);else{let h=a.schema,m=t.processors[i.type];if(!m)throw new Error(`[toJSONSchema]: Non-representable type encountered: ${i.type}`);m(e,t,h,d)}let f=e._zod.parent;f&&(a.ref||(a.ref=f),D(f,t,d),t.seen.get(f).isParent=!0)}let c=t.metadataRegistry.get(e);return c&&Object.assign(a.schema,c),t.io==="input"&&Y(e)&&(delete a.schema.examples,delete a.schema.default),t.io==="input"&&a.schema._prefault&&((n=a.schema).default??(n.default=a.schema._prefault)),delete a.schema._prefault,t.seen.get(e).schema}function ot(e,t){let r=e.seen.get(t);if(!r)throw new Error("Unprocessed schema. This is a bug in Zod.");let n=new Map;for(let a of e.seen.entries()){let s=e.metadataRegistry.get(a[0])?.id;if(s){let c=n.get(s);if(c&&c!==a[0])throw new Error(`Duplicate schema id "${s}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);n.set(s,a[0])}}let i=a=>{let s=e.target==="draft-2020-12"?"$defs":"definitions";if(e.external){let f=e.external.registry.get(a[0])?.id,h=e.external.uri??(x=>x);if(f)return{ref:h(f)};let m=a[1].defId??a[1].schema.id??`schema${e.counter++}`;return a[1].defId=m,{defId:m,ref:`${h("__shared")}#/${s}/${m}`}}if(a[1]===r)return{ref:"#"};let l=`#/${s}/`,d=a[1].schema.id??`__schema${e.counter++}`;return{defId:d,ref:l+d}},o=a=>{if(a[1].schema.$ref)return;let s=a[1],{ref:c,defId:l}=i(a);s.def={...s.schema},l&&(s.defId=l);let d=s.schema;for(let f in d)delete d[f];d.$ref=c};if(e.cycles==="throw")for(let a of e.seen.entries()){let s=a[1];if(s.cycle)throw new Error(`Cycle detected: #/${s.cycle?.join("/")}/<root>
 
-Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.`)}for(let a of e.seen.entries()){let s=a[1];if(t===a[0]){o(a);continue}if(e.external){let l=e.external.registry.get(a[0])?.id;if(t!==a[0]&&l){o(a);continue}}if(e.metadataRegistry.get(a[0])?.id){o(a);continue}if(s.cycle){o(a);continue}if(s.count>1&&e.reused==="ref"){o(a);continue}}}function at(e,t){let r=e.seen.get(t);if(!r)throw new Error("Unprocessed schema. This is a bug in Zod.");let n=a=>{let s=e.seen.get(a);if(s.ref===null)return;let c=s.def??s.schema,l={...c},d=s.ref;if(s.ref=null,d){n(d);let h=e.seen.get(d),m=h.schema;if(m.$ref&&(e.target==="draft-07"||e.target==="draft-04"||e.target==="openapi-3.0")?(c.allOf=c.allOf??[],c.allOf.push(m)):Object.assign(c,m),Object.assign(c,l),a._zod.parent===d)for(let k in c)k==="$ref"||k==="allOf"||k in l||delete c[k];if(m.$ref&&h.def)for(let k in c)k==="$ref"||k==="allOf"||k in h.def&&JSON.stringify(c[k])===JSON.stringify(h.def[k])&&delete c[k]}let f=a._zod.parent;if(f&&f!==d){n(f);let h=e.seen.get(f);if(h?.schema.$ref&&(c.$ref=h.schema.$ref,h.def))for(let m in c)m==="$ref"||m==="allOf"||m in h.def&&JSON.stringify(c[m])===JSON.stringify(h.def[m])&&delete c[m]}e.override({zodSchema:a,jsonSchema:c,path:s.path??[]})};for(let a of[...e.seen.entries()].reverse())n(a[0]);let i={};if(e.target==="draft-2020-12"?i.$schema="https://json-schema.org/draft/2020-12/schema":e.target==="draft-07"?i.$schema="http://json-schema.org/draft-07/schema#":e.target==="draft-04"?i.$schema="http://json-schema.org/draft-04/schema#":e.target,e.external?.uri){let a=e.external.registry.get(t)?.id;if(!a)throw new Error("Schema is missing an `id` property");i.$id=e.external.uri(a)}Object.assign(i,r.def??r.schema);let o=e.external?.defs??{};for(let a of e.seen.entries()){let s=a[1];s.def&&s.defId&&(o[s.defId]=s.def)}e.external||Object.keys(o).length>0&&(e.target==="draft-2020-12"?i.$defs=o:i.definitions=o);try{let a=JSON.parse(JSON.stringify(i));return Object.defineProperty(a,"~standard",{value:{...t["~standard"],jsonSchema:{input:Pt(t,"input",e.processors),output:Pt(t,"output",e.processors)}},enumerable:!1,writable:!1}),a}catch{throw new Error("Error converting schema to JSON.")}}function Y(e,t){let r=t??{seen:new Set};if(r.seen.has(e))return!1;r.seen.add(e);let n=e._zod.def;if(n.type==="transform")return!0;if(n.type==="array")return Y(n.element,r);if(n.type==="set")return Y(n.valueType,r);if(n.type==="lazy")return Y(n.getter(),r);if(n.type==="promise"||n.type==="optional"||n.type==="nonoptional"||n.type==="nullable"||n.type==="readonly"||n.type==="default"||n.type==="prefault")return Y(n.innerType,r);if(n.type==="intersection")return Y(n.left,r)||Y(n.right,r);if(n.type==="record"||n.type==="map")return Y(n.keyType,r)||Y(n.valueType,r);if(n.type==="pipe")return Y(n.in,r)||Y(n.out,r);if(n.type==="object"){for(let i in n.shape)if(Y(n.shape[i],r))return!0;return!1}if(n.type==="union"){for(let i of n.options)if(Y(i,r))return!0;return!1}if(n.type==="tuple"){for(let i of n.items)if(Y(i,r))return!0;return!!(n.rest&&Y(n.rest,r))}return!1}var Vl=(e,t={})=>r=>{let n=it({...r,processors:t});return D(e,n),ot(n,e),at(n,e)},Pt=(e,t,r={})=>n=>{let{libraryOptions:i,target:o}=n??{},a=it({...i??{},target:o,io:t,processors:r});return D(e,a),ot(a,e),at(a,e)};var nf={guid:"uuid",url:"uri",datetime:"date-time",json_string:"json-string",regex:""},Bi=(e,t,r,n)=>{let i=r;i.type="string";let{minimum:o,maximum:a,format:s,patterns:c,contentEncoding:l}=e._zod.bag;if(typeof o=="number"&&(i.minLength=o),typeof a=="number"&&(i.maxLength=a),s&&(i.format=nf[s]??s,i.format===""&&delete i.format,s==="time"&&delete i.format),l&&(i.contentEncoding=l),c&&c.size>0){let d=[...c];d.length===1?i.pattern=d[0].source:d.length>1&&(i.allOf=[...d.map(f=>({...t.target==="draft-07"||t.target==="draft-04"||t.target==="openapi-3.0"?{type:"string"}:{},pattern:f.source}))])}},Ji=(e,t,r,n)=>{let i=r,{minimum:o,maximum:a,format:s,multipleOf:c,exclusiveMaximum:l,exclusiveMinimum:d}=e._zod.bag;typeof s=="string"&&s.includes("int")?i.type="integer":i.type="number",typeof d=="number"&&(t.target==="draft-04"||t.target==="openapi-3.0"?(i.minimum=d,i.exclusiveMinimum=!0):i.exclusiveMinimum=d),typeof o=="number"&&(i.minimum=o,typeof d=="number"&&t.target!=="draft-04"&&(d>=o?delete i.minimum:delete i.exclusiveMinimum)),typeof l=="number"&&(t.target==="draft-04"||t.target==="openapi-3.0"?(i.maximum=l,i.exclusiveMaximum=!0):i.exclusiveMaximum=l),typeof a=="number"&&(i.maximum=a,typeof l=="number"&&t.target!=="draft-04"&&(l<=a?delete i.maximum:delete i.exclusiveMaximum)),typeof c=="number"&&(i.multipleOf=c)},qi=(e,t,r,n)=>{r.type="boolean"},Wi=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("BigInt cannot be represented in JSON Schema")},Gi=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Symbols cannot be represented in JSON Schema")},Ki=(e,t,r,n)=>{t.target==="openapi-3.0"?(r.type="string",r.nullable=!0,r.enum=[null]):r.type="null"},Yi=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Undefined cannot be represented in JSON Schema")},Hi=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Void cannot be represented in JSON Schema")},Xi=(e,t,r,n)=>{r.not={}},Qi=(e,t,r,n)=>{},eo=(e,t,r,n)=>{},to=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Date cannot be represented in JSON Schema")},ro=(e,t,r,n)=>{let i=e._zod.def,o=xt(i.entries);o.every(a=>typeof a=="number")&&(r.type="number"),o.every(a=>typeof a=="string")&&(r.type="string"),r.enum=o},no=(e,t,r,n)=>{let i=e._zod.def,o=[];for(let a of i.values)if(a===void 0){if(t.unrepresentable==="throw")throw new Error("Literal `undefined` cannot be represented in JSON Schema")}else if(typeof a=="bigint"){if(t.unrepresentable==="throw")throw new Error("BigInt literals cannot be represented in JSON Schema");o.push(Number(a))}else o.push(a);if(o.length!==0)if(o.length===1){let a=o[0];r.type=a===null?"null":typeof a,t.target==="draft-04"||t.target==="openapi-3.0"?r.enum=[a]:r.const=a}else o.every(a=>typeof a=="number")&&(r.type="number"),o.every(a=>typeof a=="string")&&(r.type="string"),o.every(a=>typeof a=="boolean")&&(r.type="boolean"),o.every(a=>a===null)&&(r.type="null"),r.enum=o},io=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("NaN cannot be represented in JSON Schema")},oo=(e,t,r,n)=>{let i=r,o=e._zod.pattern;if(!o)throw new Error("Pattern not found in template literal");i.type="string",i.pattern=o.source},ao=(e,t,r,n)=>{let i=r,o={type:"string",format:"binary",contentEncoding:"binary"},{minimum:a,maximum:s,mime:c}=e._zod.bag;a!==void 0&&(o.minLength=a),s!==void 0&&(o.maxLength=s),c?c.length===1?(o.contentMediaType=c[0],Object.assign(i,o)):(Object.assign(i,o),i.anyOf=c.map(l=>({contentMediaType:l}))):Object.assign(i,o)},so=(e,t,r,n)=>{r.type="boolean"},co=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Custom types cannot be represented in JSON Schema")},lo=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Function types cannot be represented in JSON Schema")},uo=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Transforms cannot be represented in JSON Schema")},po=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Map cannot be represented in JSON Schema")},mo=(e,t,r,n)=>{if(t.unrepresentable==="throw")throw new Error("Set cannot be represented in JSON Schema")},fo=(e,t,r,n)=>{let i=r,o=e._zod.def,{minimum:a,maximum:s}=e._zod.bag;typeof a=="number"&&(i.minItems=a),typeof s=="number"&&(i.maxItems=s),i.type="array",i.items=D(o.element,t,{...n,path:[...n.path,"items"]})},go=(e,t,r,n)=>{let i=r,o=e._zod.def;i.type="object",i.properties={};let a=o.shape;for(let l in a)i.properties[l]=D(a[l],t,{...n,path:[...n.path,"properties",l]});let s=new Set(Object.keys(a)),c=new Set([...s].filter(l=>{let d=o.shape[l]._zod;return t.io==="input"?d.optin===void 0:d.optout===void 0}));c.size>0&&(i.required=Array.from(c)),o.catchall?._zod.def.type==="never"?i.additionalProperties=!1:o.catchall?o.catchall&&(i.additionalProperties=D(o.catchall,t,{...n,path:[...n.path,"additionalProperties"]})):t.io==="output"&&(i.additionalProperties=!1)},Cr=(e,t,r,n)=>{let i=e._zod.def,o=i.inclusive===!1,a=i.options.map((s,c)=>D(s,t,{...n,path:[...n.path,o?"oneOf":"anyOf",c]}));o?r.oneOf=a:r.anyOf=a},ho=(e,t,r,n)=>{let i=e._zod.def,o=D(i.left,t,{...n,path:[...n.path,"allOf",0]}),a=D(i.right,t,{...n,path:[...n.path,"allOf",1]}),s=l=>"allOf"in l&&Object.keys(l).length===1,c=[...s(o)?o.allOf:[o],...s(a)?a.allOf:[a]];r.allOf=c},yo=(e,t,r,n)=>{let i=r,o=e._zod.def;i.type="array";let a=t.target==="draft-2020-12"?"prefixItems":"items",s=t.target==="draft-2020-12"||t.target==="openapi-3.0"?"items":"additionalItems",c=o.items.map((h,m)=>D(h,t,{...n,path:[...n.path,a,m]})),l=o.rest?D(o.rest,t,{...n,path:[...n.path,s,...t.target==="openapi-3.0"?[o.items.length]:[]]}):null;t.target==="draft-2020-12"?(i.prefixItems=c,l&&(i.items=l)):t.target==="openapi-3.0"?(i.items={anyOf:c},l&&i.items.anyOf.push(l),i.minItems=c.length,l||(i.maxItems=c.length)):(i.items=c,l&&(i.additionalItems=l));let{minimum:d,maximum:f}=e._zod.bag;typeof d=="number"&&(i.minItems=d),typeof f=="number"&&(i.maxItems=f)},vo=(e,t,r,n)=>{let i=r,o=e._zod.def;i.type="object";let a=o.keyType,c=a._zod.bag?.patterns;if(o.mode==="loose"&&c&&c.size>0){let d=D(o.valueType,t,{...n,path:[...n.path,"patternProperties","*"]});i.patternProperties={};for(let f of c)i.patternProperties[f.source]=d}else(t.target==="draft-07"||t.target==="draft-2020-12")&&(i.propertyNames=D(o.keyType,t,{...n,path:[...n.path,"propertyNames"]})),i.additionalProperties=D(o.valueType,t,{...n,path:[...n.path,"additionalProperties"]});let l=a._zod.values;if(l){let d=[...l].filter(f=>typeof f=="string"||typeof f=="number");d.length>0&&(i.required=d)}},bo=(e,t,r,n)=>{let i=e._zod.def,o=D(i.innerType,t,n),a=t.seen.get(e);t.target==="openapi-3.0"?(a.ref=i.innerType,r.nullable=!0):r.anyOf=[o,{type:"null"}]},xo=(e,t,r,n)=>{let i=e._zod.def;D(i.innerType,t,n);let o=t.seen.get(e);o.ref=i.innerType},_o=(e,t,r,n)=>{let i=e._zod.def;D(i.innerType,t,n);let o=t.seen.get(e);o.ref=i.innerType,r.default=JSON.parse(JSON.stringify(i.defaultValue))},$o=(e,t,r,n)=>{let i=e._zod.def;D(i.innerType,t,n);let o=t.seen.get(e);o.ref=i.innerType,t.io==="input"&&(r._prefault=JSON.parse(JSON.stringify(i.defaultValue)))},To=(e,t,r,n)=>{let i=e._zod.def;D(i.innerType,t,n);let o=t.seen.get(e);o.ref=i.innerType;let a;try{a=i.catchValue(void 0)}catch{throw new Error("Dynamic catch values are not supported in JSON Schema")}r.default=a},wo=(e,t,r,n)=>{let i=e._zod.def,o=t.io==="input"?i.in._zod.def.type==="transform"?i.out:i.in:i.out;D(o,t,n);let a=t.seen.get(e);a.ref=o},So=(e,t,r,n)=>{let i=e._zod.def;D(i.innerType,t,n);let o=t.seen.get(e);o.ref=i.innerType,r.readOnly=!0},Io=(e,t,r,n)=>{let i=e._zod.def;D(i.innerType,t,n);let o=t.seen.get(e);o.ref=i.innerType},Rr=(e,t,r,n)=>{let i=e._zod.def;D(i.innerType,t,n);let o=t.seen.get(e);o.ref=i.innerType},zo=(e,t,r,n)=>{let i=e._zod.innerType;D(i,t,n);let o=t.seen.get(e);o.ref=i},Fi={string:Bi,number:Ji,boolean:qi,bigint:Wi,symbol:Gi,null:Ki,undefined:Yi,void:Hi,never:Xi,any:Qi,unknown:eo,date:to,enum:ro,literal:no,nan:io,template_literal:oo,file:ao,success:so,custom:co,function:lo,transform:uo,map:po,set:mo,array:fo,object:go,union:Cr,intersection:ho,tuple:yo,record:vo,nullable:bo,nonoptional:xo,default:_o,prefault:$o,catch:To,pipe:wo,readonly:So,promise:Io,optional:Rr,lazy:zo};function st(e,t){if("_idmap"in e){let n=e,i=it({...t,processors:Fi}),o={};for(let c of n._idmap.entries()){let[l,d]=c;D(d,i)}let a={},s={registry:n,uri:t?.uri,defs:o};i.external=s;for(let c of n._idmap.entries()){let[l,d]=c;ot(i,d),a[l]=at(i,d)}if(Object.keys(o).length>0){let c=i.target==="draft-2020-12"?"$defs":"definitions";a.__shared={[c]:o}}return{schemas:a}}let r=it({...t,processors:Fi});return D(e,r),ot(r,e),at(r,e)}var Ut={};Ue(Ut,{ZodAny:()=>su,ZodArray:()=>du,ZodBase64:()=>Yo,ZodBase64URL:()=>Ho,ZodBigInt:()=>Fr,ZodBigIntFormat:()=>ea,ZodBoolean:()=>Vr,ZodCIDRv4:()=>Go,ZodCIDRv6:()=>Ko,ZodCUID:()=>Zo,ZodCUID2:()=>Vo,ZodCatch:()=>Cu,ZodCodec:()=>sa,ZodCustom:()=>Wr,ZodCustomStringFormat:()=>Zt,ZodDate:()=>ta,ZodDefault:()=>Iu,ZodDiscriminatedUnion:()=>mu,ZodE164:()=>Xo,ZodEmail:()=>jo,ZodEmoji:()=>Uo,ZodEnum:()=>Mt,ZodExactOptional:()=>Tu,ZodFile:()=>_u,ZodFunction:()=>Mu,ZodGUID:()=>Ar,ZodIPv4:()=>qo,ZodIPv6:()=>Wo,ZodIntersection:()=>fu,ZodJWT:()=>Qo,ZodKSUID:()=>Jo,ZodLazy:()=>ju,ZodLiteral:()=>xu,ZodMAC:()=>ru,ZodMap:()=>vu,ZodNaN:()=>Ou,ZodNanoID:()=>Mo,ZodNever:()=>lu,ZodNonOptional:()=>oa,ZodNull:()=>ou,ZodNullable:()=>Su,ZodNumber:()=>Zr,ZodNumberFormat:()=>ct,ZodObject:()=>Br,ZodOptional:()=>ia,ZodPipe:()=>aa,ZodPrefault:()=>ku,ZodPromise:()=>Uu,ZodReadonly:()=>Au,ZodRecord:()=>qr,ZodSet:()=>bu,ZodString:()=>Ur,ZodStringFormat:()=>R,ZodSuccess:()=>Du,ZodSymbol:()=>nu,ZodTemplateLiteral:()=>Pu,ZodTransform:()=>$u,ZodTuple:()=>hu,ZodType:()=>I,ZodULID:()=>Fo,ZodURL:()=>Mr,ZodUUID:()=>be,ZodUndefined:()=>iu,ZodUnion:()=>Jr,ZodUnknown:()=>cu,ZodVoid:()=>uu,ZodXID:()=>Bo,ZodXor:()=>pu,_ZodString:()=>Po,_default:()=>zu,_function:()=>sg,any:()=>P,array:()=>b,base64:()=>zf,base64url:()=>kf,bigint:()=>Uf,boolean:()=>N,catch:()=>Ru,check:()=>cg,cidrv4:()=>Sf,cidrv6:()=>If,codec:()=>ig,cuid:()=>yf,cuid2:()=>vf,custom:()=>lg,date:()=>Jf,describe:()=>ug,discriminatedUnion:()=>se,e164:()=>Ef,email:()=>sf,emoji:()=>gf,enum:()=>L,exactOptional:()=>wu,file:()=>eg,float32:()=>Af,float64:()=>Lf,function:()=>sg,guid:()=>cf,hash:()=>Of,hex:()=>Rf,hostname:()=>Cf,httpUrl:()=>ff,instanceof:()=>pg,int:()=>Lo,int32:()=>Pf,int64:()=>Mf,intersection:()=>gu,ipv4:()=>$f,ipv6:()=>wf,json:()=>fg,jwt:()=>Nf,keyof:()=>qf,ksuid:()=>_f,lazy:()=>j,literal:()=>S,looseObject:()=>Gf,looseRecord:()=>Hf,mac:()=>Tf,map:()=>Xf,meta:()=>dg,nan:()=>ng,nanoid:()=>hf,nativeEnum:()=>ra,never:()=>lt,nonoptional:()=>Nu,null:()=>au,nullable:()=>Pr,nullish:()=>tg,number:()=>E,object:()=>v,optional:()=>Lr,partialRecord:()=>Yf,pipe:()=>jr,prefault:()=>Eu,preprocess:()=>Gr,promise:()=>ag,readonly:()=>Lu,record:()=>A,refine:()=>Zu,set:()=>Qf,strictObject:()=>Wf,string:()=>u,stringFormat:()=>Df,stringbool:()=>mg,success:()=>rg,superRefine:()=>Vu,symbol:()=>Vf,templateLiteral:()=>og,transform:()=>na,tuple:()=>yu,uint32:()=>jf,uint64:()=>Zf,ulid:()=>bf,undefined:()=>Ff,union:()=>ee,unknown:()=>M,url:()=>mf,uuid:()=>lf,uuidv4:()=>uf,uuidv6:()=>df,uuidv7:()=>pf,void:()=>Bf,xid:()=>xf,xor:()=>Kf});var Or={};Ue(Or,{endsWith:()=>Sr,gt:()=>De,gte:()=>ne,includes:()=>Tr,length:()=>At,lowercase:()=>_r,lt:()=>Ne,lte:()=>ue,maxLength:()=>Ot,maxSize:()=>nt,mime:()=>Ir,minLength:()=>Fe,minSize:()=>Ce,multipleOf:()=>rt,negative:()=>Nl,nonnegative:()=>Cl,nonpositive:()=>Dl,normalize:()=>zr,overwrite:()=>ve,positive:()=>El,property:()=>Rl,regex:()=>xr,size:()=>Rt,slugify:()=>Dr,startsWith:()=>wr,toLowerCase:()=>Er,toUpperCase:()=>Nr,trim:()=>kr,uppercase:()=>$r});var jt={};Ue(jt,{ZodISODate:()=>No,ZodISODateTime:()=>ko,ZodISODuration:()=>Oo,ZodISOTime:()=>Co,date:()=>Do,datetime:()=>Eo,duration:()=>Ao,time:()=>Ro});var ko=p("ZodISODateTime",(e,t)=>{tc.init(e,t),R.init(e,t)});function Eo(e){return al(ko,e)}var No=p("ZodISODate",(e,t)=>{rc.init(e,t),R.init(e,t)});function Do(e){return sl(No,e)}var Co=p("ZodISOTime",(e,t)=>{nc.init(e,t),R.init(e,t)});function Ro(e){return cl(Co,e)}var Oo=p("ZodISODuration",(e,t)=>{ic.init(e,t),R.init(e,t)});function Ao(e){return ll(Oo,e)}var Fl=(e,t)=>{ar.init(e,t),e.name="ZodError",Object.defineProperties(e,{format:{value:r=>Pn(e,r)},flatten:{value:r=>Ln(e,r)},addIssue:{value:r=>{e.issues.push(r),e.message=JSON.stringify(e.issues,Xe,2)}},addIssues:{value:r=>{e.issues.push(...r),e.message=JSON.stringify(e.issues,Xe,2)}},isEmpty:{get(){return e.issues.length===0}}})},Ox=p("ZodError",Fl),ie=p("ZodError",Fl,{Parent:Error});var Bl=It(ie),Jl=zt(ie),ql=kt(ie),Wl=Et(ie),Gl=es(ie),Kl=ts(ie),Yl=rs(ie),Hl=ns(ie),Xl=is(ie),Ql=os(ie),eu=as(ie),tu=ss(ie);var I=p("ZodType",(e,t)=>(w.init(e,t),Object.assign(e["~standard"],{jsonSchema:{input:Pt(e,"input"),output:Pt(e,"output")}}),e.toJSONSchema=Vl(e,{}),e.def=t,e.type=t.type,Object.defineProperty(e,"_def",{value:t}),e.check=(...r)=>e.clone(g.mergeDefs(t,{checks:[...t.checks??[],...r.map(n=>typeof n=="function"?{_zod:{check:n,def:{check:"custom"},onattach:[]}}:n)]}),{parent:!0}),e.with=e.check,e.clone=(r,n)=>te(e,r,n),e.brand=()=>e,e.register=((r,n)=>(r.add(e,n),e)),e.parse=(r,n)=>Bl(e,r,n,{callee:e.parse}),e.safeParse=(r,n)=>ql(e,r,n),e.parseAsync=async(r,n)=>Jl(e,r,n,{callee:e.parseAsync}),e.safeParseAsync=async(r,n)=>Wl(e,r,n),e.spa=e.safeParseAsync,e.encode=(r,n)=>Gl(e,r,n),e.decode=(r,n)=>Kl(e,r,n),e.encodeAsync=async(r,n)=>Yl(e,r,n),e.decodeAsync=async(r,n)=>Hl(e,r,n),e.safeEncode=(r,n)=>Xl(e,r,n),e.safeDecode=(r,n)=>Ql(e,r,n),e.safeEncodeAsync=async(r,n)=>eu(e,r,n),e.safeDecodeAsync=async(r,n)=>tu(e,r,n),e.refine=(r,n)=>e.check(Zu(r,n)),e.superRefine=r=>e.check(Vu(r)),e.overwrite=r=>e.check(ve(r)),e.optional=()=>Lr(e),e.exactOptional=()=>wu(e),e.nullable=()=>Pr(e),e.nullish=()=>Lr(Pr(e)),e.nonoptional=r=>Nu(e,r),e.array=()=>b(e),e.or=r=>ee([e,r]),e.and=r=>gu(e,r),e.transform=r=>jr(e,na(r)),e.default=r=>zu(e,r),e.prefault=r=>Eu(e,r),e.catch=r=>Ru(e,r),e.pipe=r=>jr(e,r),e.readonly=()=>Lu(e),e.describe=r=>{let n=e.clone();return K.add(n,{description:r}),n},Object.defineProperty(e,"description",{get(){return K.get(e)?.description},configurable:!0}),e.meta=(...r)=>{if(r.length===0)return K.get(e);let n=e.clone();return K.add(n,r[0]),n},e.isOptional=()=>e.safeParse(void 0).success,e.isNullable=()=>e.safeParse(null).success,e.apply=r=>r(e),e)),Po=p("_ZodString",(e,t)=>{tt.init(e,t),I.init(e,t),e._zod.processJSONSchema=(n,i,o)=>Bi(e,n,i,o);let r=e._zod.bag;e.format=r.format??null,e.minLength=r.minimum??null,e.maxLength=r.maximum??null,e.regex=(...n)=>e.check(xr(...n)),e.includes=(...n)=>e.check(Tr(...n)),e.startsWith=(...n)=>e.check(wr(...n)),e.endsWith=(...n)=>e.check(Sr(...n)),e.min=(...n)=>e.check(Fe(...n)),e.max=(...n)=>e.check(Ot(...n)),e.length=(...n)=>e.check(At(...n)),e.nonempty=(...n)=>e.check(Fe(1,...n)),e.lowercase=n=>e.check(_r(n)),e.uppercase=n=>e.check($r(n)),e.trim=()=>e.check(kr()),e.normalize=(...n)=>e.check(zr(...n)),e.toLowerCase=()=>e.check(Er()),e.toUpperCase=()=>e.check(Nr()),e.slugify=()=>e.check(Dr())}),Ur=p("ZodString",(e,t)=>{tt.init(e,t),Po.init(e,t),e.email=r=>e.check(Ti(jo,r)),e.url=r=>e.check(br(Mr,r)),e.jwt=r=>e.check(Vi(Qo,r)),e.emoji=r=>e.check(ki(Uo,r)),e.guid=r=>e.check(vr(Ar,r)),e.uuid=r=>e.check(wi(be,r)),e.uuidv4=r=>e.check(Si(be,r)),e.uuidv6=r=>e.check(Ii(be,r)),e.uuidv7=r=>e.check(zi(be,r)),e.nanoid=r=>e.check(Ei(Mo,r)),e.guid=r=>e.check(vr(Ar,r)),e.cuid=r=>e.check(Ni(Zo,r)),e.cuid2=r=>e.check(Di(Vo,r)),e.ulid=r=>e.check(Ci(Fo,r)),e.base64=r=>e.check(Ui(Yo,r)),e.base64url=r=>e.check(Mi(Ho,r)),e.xid=r=>e.check(Ri(Bo,r)),e.ksuid=r=>e.check(Oi(Jo,r)),e.ipv4=r=>e.check(Ai(qo,r)),e.ipv6=r=>e.check(Li(Wo,r)),e.cidrv4=r=>e.check(Pi(Go,r)),e.cidrv6=r=>e.check(ji(Ko,r)),e.e164=r=>e.check(Zi(Xo,r)),e.datetime=r=>e.check(Eo(r)),e.date=r=>e.check(Do(r)),e.time=r=>e.check(Ro(r)),e.duration=r=>e.check(Ao(r))});function u(e){return il(Ur,e)}var R=p("ZodStringFormat",(e,t)=>{C.init(e,t),Po.init(e,t)}),jo=p("ZodEmail",(e,t)=>{qs.init(e,t),R.init(e,t)});function sf(e){return Ti(jo,e)}var Ar=p("ZodGUID",(e,t)=>{Bs.init(e,t),R.init(e,t)});function cf(e){return vr(Ar,e)}var be=p("ZodUUID",(e,t)=>{Js.init(e,t),R.init(e,t)});function lf(e){return wi(be,e)}function uf(e){return Si(be,e)}function df(e){return Ii(be,e)}function pf(e){return zi(be,e)}var Mr=p("ZodURL",(e,t)=>{Ws.init(e,t),R.init(e,t)});function mf(e){return br(Mr,e)}function ff(e){return br(Mr,{protocol:/^https?$/,hostname:fe.domain,...g.normalizeParams(e)})}var Uo=p("ZodEmoji",(e,t)=>{Gs.init(e,t),R.init(e,t)});function gf(e){return ki(Uo,e)}var Mo=p("ZodNanoID",(e,t)=>{Ks.init(e,t),R.init(e,t)});function hf(e){return Ei(Mo,e)}var Zo=p("ZodCUID",(e,t)=>{Ys.init(e,t),R.init(e,t)});function yf(e){return Ni(Zo,e)}var Vo=p("ZodCUID2",(e,t)=>{Hs.init(e,t),R.init(e,t)});function vf(e){return Di(Vo,e)}var Fo=p("ZodULID",(e,t)=>{Xs.init(e,t),R.init(e,t)});function bf(e){return Ci(Fo,e)}var Bo=p("ZodXID",(e,t)=>{Qs.init(e,t),R.init(e,t)});function xf(e){return Ri(Bo,e)}var Jo=p("ZodKSUID",(e,t)=>{ec.init(e,t),R.init(e,t)});function _f(e){return Oi(Jo,e)}var qo=p("ZodIPv4",(e,t)=>{oc.init(e,t),R.init(e,t)});function $f(e){return Ai(qo,e)}var ru=p("ZodMAC",(e,t)=>{sc.init(e,t),R.init(e,t)});function Tf(e){return ol(ru,e)}var Wo=p("ZodIPv6",(e,t)=>{ac.init(e,t),R.init(e,t)});function wf(e){return Li(Wo,e)}var Go=p("ZodCIDRv4",(e,t)=>{cc.init(e,t),R.init(e,t)});function Sf(e){return Pi(Go,e)}var Ko=p("ZodCIDRv6",(e,t)=>{lc.init(e,t),R.init(e,t)});function If(e){return ji(Ko,e)}var Yo=p("ZodBase64",(e,t)=>{dc.init(e,t),R.init(e,t)});function zf(e){return Ui(Yo,e)}var Ho=p("ZodBase64URL",(e,t)=>{pc.init(e,t),R.init(e,t)});function kf(e){return Mi(Ho,e)}var Xo=p("ZodE164",(e,t)=>{mc.init(e,t),R.init(e,t)});function Ef(e){return Zi(Xo,e)}var Qo=p("ZodJWT",(e,t)=>{fc.init(e,t),R.init(e,t)});function Nf(e){return Vi(Qo,e)}var Zt=p("ZodCustomStringFormat",(e,t)=>{gc.init(e,t),R.init(e,t)});function Df(e,t,r={}){return Lt(Zt,e,t,r)}function Cf(e){return Lt(Zt,"hostname",fe.hostname,e)}function Rf(e){return Lt(Zt,"hex",fe.hex,e)}function Of(e,t){let r=t?.enc??"hex",n=`${e}_${r}`,i=fe[n];if(!i)throw new Error(`Unrecognized hash format: ${n}`);return Lt(Zt,n,i,t)}var Zr=p("ZodNumber",(e,t)=>{yi.init(e,t),I.init(e,t),e._zod.processJSONSchema=(n,i,o)=>Ji(e,n,i,o),e.gt=(n,i)=>e.check(De(n,i)),e.gte=(n,i)=>e.check(ne(n,i)),e.min=(n,i)=>e.check(ne(n,i)),e.lt=(n,i)=>e.check(Ne(n,i)),e.lte=(n,i)=>e.check(ue(n,i)),e.max=(n,i)=>e.check(ue(n,i)),e.int=n=>e.check(Lo(n)),e.safe=n=>e.check(Lo(n)),e.positive=n=>e.check(De(0,n)),e.nonnegative=n=>e.check(ne(0,n)),e.negative=n=>e.check(Ne(0,n)),e.nonpositive=n=>e.check(ue(0,n)),e.multipleOf=(n,i)=>e.check(rt(n,i)),e.step=(n,i)=>e.check(rt(n,i)),e.finite=()=>e;let r=e._zod.bag;e.minValue=Math.max(r.minimum??Number.NEGATIVE_INFINITY,r.exclusiveMinimum??Number.NEGATIVE_INFINITY)??null,e.maxValue=Math.min(r.maximum??Number.POSITIVE_INFINITY,r.exclusiveMaximum??Number.POSITIVE_INFINITY)??null,e.isInt=(r.format??"").includes("int")||Number.isSafeInteger(r.multipleOf??.5),e.isFinite=!0,e.format=r.format??null});function E(e){return ul(Zr,e)}var ct=p("ZodNumberFormat",(e,t)=>{hc.init(e,t),Zr.init(e,t)});function Lo(e){return dl(ct,e)}function Af(e){return pl(ct,e)}function Lf(e){return ml(ct,e)}function Pf(e){return fl(ct,e)}function jf(e){return gl(ct,e)}var Vr=p("ZodBoolean",(e,t)=>{gr.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>qi(e,r,n,i)});function N(e){return hl(Vr,e)}var Fr=p("ZodBigInt",(e,t)=>{vi.init(e,t),I.init(e,t),e._zod.processJSONSchema=(n,i,o)=>Wi(e,n,i,o),e.gte=(n,i)=>e.check(ne(n,i)),e.min=(n,i)=>e.check(ne(n,i)),e.gt=(n,i)=>e.check(De(n,i)),e.gte=(n,i)=>e.check(ne(n,i)),e.min=(n,i)=>e.check(ne(n,i)),e.lt=(n,i)=>e.check(Ne(n,i)),e.lte=(n,i)=>e.check(ue(n,i)),e.max=(n,i)=>e.check(ue(n,i)),e.positive=n=>e.check(De(BigInt(0),n)),e.negative=n=>e.check(Ne(BigInt(0),n)),e.nonpositive=n=>e.check(ue(BigInt(0),n)),e.nonnegative=n=>e.check(ne(BigInt(0),n)),e.multipleOf=(n,i)=>e.check(rt(n,i));let r=e._zod.bag;e.minValue=r.minimum??null,e.maxValue=r.maximum??null,e.format=r.format??null});function Uf(e){return yl(Fr,e)}var ea=p("ZodBigIntFormat",(e,t)=>{yc.init(e,t),Fr.init(e,t)});function Mf(e){return vl(ea,e)}function Zf(e){return bl(ea,e)}var nu=p("ZodSymbol",(e,t)=>{vc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Gi(e,r,n,i)});function Vf(e){return xl(nu,e)}var iu=p("ZodUndefined",(e,t)=>{bc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Yi(e,r,n,i)});function Ff(e){return _l(iu,e)}var ou=p("ZodNull",(e,t)=>{xc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Ki(e,r,n,i)});function au(e){return $l(ou,e)}var su=p("ZodAny",(e,t)=>{_c.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Qi(e,r,n,i)});function P(){return Tl(su)}var cu=p("ZodUnknown",(e,t)=>{$c.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>eo(e,r,n,i)});function M(){return wl(cu)}var lu=p("ZodNever",(e,t)=>{Tc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Xi(e,r,n,i)});function lt(e){return Sl(lu,e)}var uu=p("ZodVoid",(e,t)=>{wc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Hi(e,r,n,i)});function Bf(e){return Il(uu,e)}var ta=p("ZodDate",(e,t)=>{Sc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(n,i,o)=>to(e,n,i,o),e.min=(n,i)=>e.check(ne(n,i)),e.max=(n,i)=>e.check(ue(n,i));let r=e._zod.bag;e.minDate=r.minimum?new Date(r.minimum):null,e.maxDate=r.maximum?new Date(r.maximum):null});function Jf(e){return zl(ta,e)}var du=p("ZodArray",(e,t)=>{Ic.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>fo(e,r,n,i),e.element=t.element,e.min=(r,n)=>e.check(Fe(r,n)),e.nonempty=r=>e.check(Fe(1,r)),e.max=(r,n)=>e.check(Ot(r,n)),e.length=(r,n)=>e.check(At(r,n)),e.unwrap=()=>e.element});function b(e,t){return Ol(du,e,t)}function qf(e){let t=e._zod.def.shape;return L(Object.keys(t))}var Br=p("ZodObject",(e,t)=>{Ec.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>go(e,r,n,i),g.defineLazy(e,"shape",()=>t.shape),e.keyof=()=>L(Object.keys(e._zod.def.shape)),e.catchall=r=>e.clone({...e._zod.def,catchall:r}),e.passthrough=()=>e.clone({...e._zod.def,catchall:M()}),e.loose=()=>e.clone({...e._zod.def,catchall:M()}),e.strict=()=>e.clone({...e._zod.def,catchall:lt()}),e.strip=()=>e.clone({...e._zod.def,catchall:void 0}),e.extend=r=>g.extend(e,r),e.safeExtend=r=>g.safeExtend(e,r),e.merge=r=>g.merge(e,r),e.pick=r=>g.pick(e,r),e.omit=r=>g.omit(e,r),e.partial=(...r)=>g.partial(ia,e,r[0]),e.required=(...r)=>g.required(oa,e,r[0])});function v(e,t){let r={type:"object",shape:e??{},...g.normalizeParams(t)};return new Br(r)}function Wf(e,t){return new Br({type:"object",shape:e,catchall:lt(),...g.normalizeParams(t)})}function Gf(e,t){return new Br({type:"object",shape:e,catchall:M(),...g.normalizeParams(t)})}var Jr=p("ZodUnion",(e,t)=>{hr.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Cr(e,r,n,i),e.options=t.options});function ee(e,t){return new Jr({type:"union",options:e,...g.normalizeParams(t)})}var pu=p("ZodXor",(e,t)=>{Jr.init(e,t),Nc.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Cr(e,r,n,i),e.options=t.options});function Kf(e,t){return new pu({type:"union",options:e,inclusive:!1,...g.normalizeParams(t)})}var mu=p("ZodDiscriminatedUnion",(e,t)=>{Jr.init(e,t),Dc.init(e,t)});function se(e,t,r){return new mu({type:"union",options:t,discriminator:e,...g.normalizeParams(r)})}var fu=p("ZodIntersection",(e,t)=>{Cc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>ho(e,r,n,i)});function gu(e,t){return new fu({type:"intersection",left:e,right:t})}var hu=p("ZodTuple",(e,t)=>{bi.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>yo(e,r,n,i),e.rest=r=>e.clone({...e._zod.def,rest:r})});function yu(e,t,r){let n=t instanceof w,i=n?r:t,o=n?t:null;return new hu({type:"tuple",items:e,rest:o,...g.normalizeParams(i)})}var qr=p("ZodRecord",(e,t)=>{Rc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>vo(e,r,n,i),e.keyType=t.keyType,e.valueType=t.valueType});function A(e,t,r){return new qr({type:"record",keyType:e,valueType:t,...g.normalizeParams(r)})}function Yf(e,t,r){let n=te(e);return n._zod.values=void 0,new qr({type:"record",keyType:n,valueType:t,...g.normalizeParams(r)})}function Hf(e,t,r){return new qr({type:"record",keyType:e,valueType:t,mode:"loose",...g.normalizeParams(r)})}var vu=p("ZodMap",(e,t)=>{Oc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>po(e,r,n,i),e.keyType=t.keyType,e.valueType=t.valueType,e.min=(...r)=>e.check(Ce(...r)),e.nonempty=r=>e.check(Ce(1,r)),e.max=(...r)=>e.check(nt(...r)),e.size=(...r)=>e.check(Rt(...r))});function Xf(e,t,r){return new vu({type:"map",keyType:e,valueType:t,...g.normalizeParams(r)})}var bu=p("ZodSet",(e,t)=>{Ac.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>mo(e,r,n,i),e.min=(...r)=>e.check(Ce(...r)),e.nonempty=r=>e.check(Ce(1,r)),e.max=(...r)=>e.check(nt(...r)),e.size=(...r)=>e.check(Rt(...r))});function Qf(e,t){return new bu({type:"set",valueType:e,...g.normalizeParams(t)})}var Mt=p("ZodEnum",(e,t)=>{Lc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(n,i,o)=>ro(e,n,i,o),e.enum=t.entries,e.options=Object.values(t.entries);let r=new Set(Object.keys(t.entries));e.extract=(n,i)=>{let o={};for(let a of n)if(r.has(a))o[a]=t.entries[a];else throw new Error(`Key ${a} not found in enum`);return new Mt({...t,checks:[],...g.normalizeParams(i),entries:o})},e.exclude=(n,i)=>{let o={...t.entries};for(let a of n)if(r.has(a))delete o[a];else throw new Error(`Key ${a} not found in enum`);return new Mt({...t,checks:[],...g.normalizeParams(i),entries:o})}});function L(e,t){let r=Array.isArray(e)?Object.fromEntries(e.map(n=>[n,n])):e;return new Mt({type:"enum",entries:r,...g.normalizeParams(t)})}function ra(e,t){return new Mt({type:"enum",entries:e,...g.normalizeParams(t)})}var xu=p("ZodLiteral",(e,t)=>{Pc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>no(e,r,n,i),e.values=new Set(t.values),Object.defineProperty(e,"value",{get(){if(t.values.length>1)throw new Error("This schema contains multiple valid literal values. Use `.values` instead.");return t.values[0]}})});function S(e,t){return new xu({type:"literal",values:Array.isArray(e)?e:[e],...g.normalizeParams(t)})}var _u=p("ZodFile",(e,t)=>{jc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>ao(e,r,n,i),e.min=(r,n)=>e.check(Ce(r,n)),e.max=(r,n)=>e.check(nt(r,n)),e.mime=(r,n)=>e.check(Ir(Array.isArray(r)?r:[r],n))});function eg(e){return Al(_u,e)}var $u=p("ZodTransform",(e,t)=>{Uc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>uo(e,r,n,i),e._zod.parse=(r,n)=>{if(n.direction==="backward")throw new Me(e.constructor.name);r.addIssue=o=>{if(typeof o=="string")r.issues.push(g.issue(o,r.value,t));else{let a=o;a.fatal&&(a.continue=!1),a.code??(a.code="custom"),a.input??(a.input=r.value),a.inst??(a.inst=e),r.issues.push(g.issue(a))}};let i=t.transform(r.value,r);return i instanceof Promise?i.then(o=>(r.value=o,r)):(r.value=i,r)}});function na(e){return new $u({type:"transform",transform:e})}var ia=p("ZodOptional",(e,t)=>{xi.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Rr(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function Lr(e){return new ia({type:"optional",innerType:e})}var Tu=p("ZodExactOptional",(e,t)=>{Mc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Rr(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function wu(e){return new Tu({type:"optional",innerType:e})}var Su=p("ZodNullable",(e,t)=>{Zc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>bo(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function Pr(e){return new Su({type:"nullable",innerType:e})}function tg(e){return Lr(Pr(e))}var Iu=p("ZodDefault",(e,t)=>{Vc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>_o(e,r,n,i),e.unwrap=()=>e._zod.def.innerType,e.removeDefault=e.unwrap});function zu(e,t){return new Iu({type:"default",innerType:e,get defaultValue(){return typeof t=="function"?t():g.shallowClone(t)}})}var ku=p("ZodPrefault",(e,t)=>{Fc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>$o(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function Eu(e,t){return new ku({type:"prefault",innerType:e,get defaultValue(){return typeof t=="function"?t():g.shallowClone(t)}})}var oa=p("ZodNonOptional",(e,t)=>{Bc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>xo(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function Nu(e,t){return new oa({type:"nonoptional",innerType:e,...g.normalizeParams(t)})}var Du=p("ZodSuccess",(e,t)=>{Jc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>so(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function rg(e){return new Du({type:"success",innerType:e})}var Cu=p("ZodCatch",(e,t)=>{qc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>To(e,r,n,i),e.unwrap=()=>e._zod.def.innerType,e.removeCatch=e.unwrap});function Ru(e,t){return new Cu({type:"catch",innerType:e,catchValue:typeof t=="function"?t:()=>t})}var Ou=p("ZodNaN",(e,t)=>{Wc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>io(e,r,n,i)});function ng(e){return kl(Ou,e)}var aa=p("ZodPipe",(e,t)=>{Gc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>wo(e,r,n,i),e.in=t.in,e.out=t.out});function jr(e,t){return new aa({type:"pipe",in:e,out:t})}var sa=p("ZodCodec",(e,t)=>{aa.init(e,t),yr.init(e,t)});function ig(e,t,r){return new sa({type:"pipe",in:e,out:t,transform:r.decode,reverseTransform:r.encode})}var Au=p("ZodReadonly",(e,t)=>{Kc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>So(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function Lu(e){return new Au({type:"readonly",innerType:e})}var Pu=p("ZodTemplateLiteral",(e,t)=>{Yc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>oo(e,r,n,i)});function og(e,t){return new Pu({type:"template_literal",parts:e,...g.normalizeParams(t)})}var ju=p("ZodLazy",(e,t)=>{Qc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>zo(e,r,n,i),e.unwrap=()=>e._zod.def.getter()});function j(e){return new ju({type:"lazy",getter:e})}var Uu=p("ZodPromise",(e,t)=>{Xc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>Io(e,r,n,i),e.unwrap=()=>e._zod.def.innerType});function ag(e){return new Uu({type:"promise",innerType:e})}var Mu=p("ZodFunction",(e,t)=>{Hc.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>lo(e,r,n,i)});function sg(e){return new Mu({type:"function",input:Array.isArray(e?.input)?yu(e?.input):e?.input??b(M()),output:e?.output??M()})}var Wr=p("ZodCustom",(e,t)=>{el.init(e,t),I.init(e,t),e._zod.processJSONSchema=(r,n,i)=>co(e,r,n,i)});function cg(e){let t=new O({check:"custom"});return t._zod.check=e,t}function lg(e,t){return Ll(Wr,e??(()=>!0),t)}function Zu(e,t={}){return Pl(Wr,e,t)}function Vu(e){return jl(e)}var ug=Ul,dg=Ml;function pg(e,t={}){let r=new Wr({type:"custom",check:"custom",fn:n=>n instanceof e,abort:!0,...g.normalizeParams(t)});return r._zod.bag.Class=e,r._zod.check=n=>{n.value instanceof e||n.issues.push({code:"invalid_type",expected:e.name,input:n.value,inst:r,path:[...r._zod.def.path??[]]})},r}var mg=(...e)=>Zl({Codec:sa,Boolean:Vr,String:Ur},...e);function fg(e){let t=j(()=>ee([u(e),E(),N(),au(),b(t),A(u(),t)]));return t}function Gr(e,t){return jr(na(e),t)}var Fu;Fu||(Fu={});var Vx={...Ut,...Or,iso:jt};F(_i());var _e=(i=>(i.APP="app",i.LOGIC="logic",i.DATA="data",i.TEST_SUITE="testSuite",i))(_e||{}),ca=u().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/,{message:"ID must be a valid slug (lowercase letters, numbers, hyphens only)"}),p_=v({id:ca.optional().default(()=>vt()),modelType:ra(_e),label:u(),description:u()});var hg=v({type:u(),fields:A(u(),M()).optional()}),Bu=v({id:u(),label:u(),description:u().optional(),group:u().optional(),input:A(u(),M()).optional(),expectedOutput:A(u(),M()).optional(),expectsError:N().optional(),expectedError:hg.optional()});var yg=v({id:u(),label:u(),modelType:u().default("testSuite"),description:u().optional(),testCases:b(Bu)}),h_=v({id:u(),label:u(),modelType:S("testSuite").default("testSuite"),description:u().optional(),testCases:b(Bu)}).refine(e=>{let t=e.testCases.map(r=>r.id);return new Set(t).size===t.length},{message:"Test case ids must be unique within a suite",path:["testCases"]}),y_=st(yg,{target:"draft-07"});var Ju="any",qu="problem";function Wu(e){return"label"in e&&"description"in e}function Gu(e){return"children"in e&&Array.isArray(e.children)}function Ku(e){return e.fields!==void 0&&!!e.exceptionType&&!e.errorMessage}var Kr=class e{target="";expression="";static of(t){if(typeof t=="string")return e.parse(t);if(_g(t)){let r=new e;return r.target=t.target,r.expression=t.expression,r}throw new Error(`Invalid input for ExpressionAssignment: ${t}`)}static parse(t){let r=new e,n=-1;for(let i=0;i<t.length;i++)if(t[i]==="="){let o=i>0?t[i-1]:"",a=i<t.length-1?t[i+1]:"";if(o===">"||o==="<"||o==="="||o==="!"||o==="+"||o==="-"||o==="*"||o==="/"||o==="%"||a==="=")continue;n=i;break}return n===-1?(r.target="",r.expression=t.trim()):(r.target=t.substring(0,n).trim(),r.expression=t.substring(n+1).trim()),r}toExpressionString(){return!this.target&&!this.expression?"":this.target?this.expression?`${this.target}=${this.expression}`:this.target:"= "+this.expression}};function _g(e){return typeof e=="object"&&e!==null&&("target"in e||"expression"in e)}var $_=Object.freeze([]);function $e(e){return typeof e=="object"&&e!==null&&(e.kind==="TypeAlias"||e.kind==="Choice")}function Yu(e){if(!$e(e.type))return;let t=e.type.defaultValue;return t!==null&&typeof t=="object"?structuredClone(t):t}function ut(e){return typeof e=="object"&&e!==null&&e.kind==="AnyType"?"any":$e(e)?e.typeRef:e}function Hu(){return{input:[],output:[],declarations:[]}}var la=L(["SINGLE","LIST","MAP"]),Xu=L(["ERROR","WARN","INFO"]),$g=L(["options","range","length"]),ua=v({constraint:$g,severity:Xu,message:u().min(1,"Message is required")}),Tg=ua.extend({constraint:S("options"),options:b(u())}),Qu=ua.extend({constraint:S("range"),min:E().optional(),max:E().optional()}).refine(e=>e.min!==void 0||e.max!==void 0,{message:"RangeConstraint requires min and/or max"}).refine(e=>e.min===void 0||e.max===void 0||e.min<=e.max,{message:"RangeConstraint min must be less than or equal to max"}),ed=ua.extend({constraint:S("length"),min:E().int().nonnegative().optional(),max:E().int().nonnegative().optional()}).refine(e=>e.min!==void 0||e.max!==void 0,{message:"LengthConstraint requires min and/or max"}).refine(e=>e.min===void 0||e.max===void 0||e.min<=e.max,{message:"LengthConstraint min must be less than or equal to max"}),da=se("constraint",[Tg,Qu,ed]),wg=se("constraint",[Qu,ed]),Yr=A(u(),M()).optional(),Sg=L(["SINGLE","MULTIPLE"]),Vt=v({kind:S("AnyType"),name:u().min(1,"Name is required"),description:u().default(""),cardinality:Sg,technicalDetails:u().optional(),metadata:Yr}),S_=L(["SimpleType","Structure","TypeAlias","Choice","AnyType"]),Ig=v({kind:S("SimpleType"),id:u().optional(),name:u().min(1,"Name is required"),description:u().min(1,"Description is required"),cardinality:la,defaultValue:M().optional(),typeConstraints:b(da).optional(),technicalDetails:u().optional(),metadata:Yr}),pa=v({id:u().optional(),name:u().min(1,"Name is required"),description:u().default(""),cardinality:la,typeRef:u().min(1,"TypeRef is required"),defaultValue:M().optional(),technicalDetails:u().optional(),metadata:Yr}),td=pa.extend({kind:S("TypeAlias"),typeConstraints:b(wg).optional()}),ma=["text","number"],rd=pa.extend({kind:S("Choice"),typeRef:L(ma),options:b(u()),severity:Xu.optional(),message:u().optional()}),zg=pa.extend({kind:S("TypeAlias"),typeConstraints:b(da).optional()}),Hr=td.extend({description:u()}),Xr=rd.extend({description:u()}),nd=zg.extend({description:u()}),kg=ee([u().min(1,"Type reference is required"),Hr,Xr,Vt]),Eg=v({id:u().optional(),name:u().min(1,"Name is required"),description:u().default(""),type:kg,isOptional:N().optional(),metadata:A(u(),M()).optional()}),Ng=v({kind:S("Structure"),id:u().optional(),name:u().min(1,"Name is required"),description:u().default(""),cardinality:la,fields:b(Eg),typeConstraints:b(da).optional(),technicalDetails:u().optional(),metadata:Yr,isException:N().optional()}),Dg=se("kind",[Ig,td,rd,Ng,Vt]),I_=v({id:ca.optional(),label:u().min(1,"Label is required"),description:u().optional(),modelType:S("data"),types:b(Dg).refine(e=>e.every(t=>t.kind!=="AnyType"),{message:"AnyType cannot be a top-level type. Use it inline only."}),x:E().optional().default(0),y:E().optional().default(0)});var ha=v({isList:N().optional().describe("Indicates if the type represents a list/array"),type:u().describe("The data type (e.g., string, number, boolean, date, datetime, enum)"),required:N().optional().describe("Whether this parameter is required"),description:u().optional().describe("Human-readable description of the field"),defaultValue:P().optional().describe("Default value for the field"),options:b(u()).optional().describe("Available options for enum-like types to restrict values to a limited set.")}).describe("Schema definition for a type with optional metadata"),Cg=ha.omit({required:!0}),ad=v({input:A(u(),ha),output:A(u(),ha),declarations:A(u(),Cg).optional().describe("Local variable declarations derived from the logic flow.")}),Rg=ee([u().min(1,"Type reference is required"),Hr,Xr,Vt]),Og=ee([u().min(1,"Type reference is required"),Hr,Xr,Vt,nd]),Qr=v({id:u().optional(),name:u().min(1,"Name is required"),description:u(),type:Rg,isOptional:N().optional()}),sd=v({input:b(Qr),output:b(Qr),declarations:b(Qr).optional()}),fa=Qr.extend({type:Og}),Ag=sd.extend({input:b(fa),output:b(fa),declarations:b(fa).optional()}),cd=ee([sd,ad]),id=ee([Ag,ad]),ga=v({target:u(),expression:u()}),Lg=ee([v({wildcard:S(!0),value:lt().optional()}),v({wildcard:lt().optional(),value:u()})]),Pg=v({cells:b(Lg)}),jg=v({target:u()}),od=v({id:u(),type:S("catch"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)),variable:u(),exceptionType:u()}),ld=v({id:u(),type:S("hidden-start"),disable:N().optional(),children:b(j(()=>B)),variables:cd}),ud=v({id:u(),type:S("start"),disable:N().optional(),children:b(j(()=>B)),variables:cd}),B=se("type",[ld,ud,v({id:u(),type:S("assign"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)).optional(),compartments:b(ga)}),v({id:u(),type:S("decision"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)),expression:u(),matchType:u().optional()}),v({id:u(),type:S("decision-table"),label:u(),description:u().optional(),disable:N().optional(),policy:u(),inputs:b(u()),outputs:b(jg),rows:b(Pg)}),v({id:u(),type:S("condition"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)),when:u()}),v({id:u(),type:S("else"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B))}),v({id:u(),type:S("return"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)).optional()}),v({id:u(),type:S("exit-loop"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)).optional()}),v({id:u(),type:S("continue-loop"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)).optional()}),v({id:u(),type:S("error"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)).optional(),errorCode:u(),errorMessage:u(),exceptionType:u().optional(),fields:A(u(),u()).optional()}),v({id:u(),type:S("for-each-loop"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)),expression:u(),itemVariable:u(),counterVariable:u().optional()}),v({id:u(),type:S("for-loop"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)),initialization:ga,condition:u(),iteration:ga}),v({id:u(),type:S("while-loop"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)),condition:u()}),v({id:u(),type:S("call"),label:u(),description:u().optional(),disable:N().optional(),children:b(j(()=>B)),modelRef:v({modelName:u().describe("Name of the target blueprint"),appName:u().optional().describe("App name (optional, defaults to current app)")}).optional(),inputs:A(u(),u()).optional().describe("Maps parameter names to caller expressions"),resultVariable:u().optional().describe("Variable name to store the call result")}),od,v({id:u(),type:S("box"),label:u().optional(),children:b(j(()=>B)),description:u().optional(),catches:b(j(()=>od)).optional()})]),Ug=v({id:u(),label:u(),x:E().optional(),y:E().optional(),description:u(),expressionLanguage:u(),logicFlow:j(()=>B),modelType:S("logic"),role:L(["main"]).nullable().optional()}),N_=Ug.extend({logicFlow:ee([se("type",[ld.extend({variables:id}),ud.extend({variables:id})]),j(()=>B)])});var Zg=L(["exit","iteration","throw","catch"]).describe("The type of event that occurred at this trace point."),Vg=v({type:u().optional().describe("The exception type name, e.g. `MissingData` or `Error`."),fields:A(u(),M()).optional().describe("The evaluated payload, keyed by field name."),detail:u().optional().describe("The human-readable message of the failure.")}).describe("The exception a `throw` raised or a `catch` clause took."),Fg=v({modelId:u().describe("The blueprint the `throw` node belongs to."),nodeId:u().describe("The id of the `throw` node."),callDepth:E().describe("The call depth the `throw` was raised at (0 for the root).")}).describe("The throw site the exception on a `catch` entry unwound from."),Bg=v({type:L(["full","patch"]).default("full").optional(),variables:A(u(),M()).describe("A set of variables for the data context at this moment."),patch:b(v({op:L(["add","remove","replace","move","copy","test"]),path:u(),value:M().optional(),from:u().optional()})).optional()}).describe("A snapshot of the data context variables at a specific point in the trace."),Jg=v({policy:u().describe("The table's match policy (only 'first' is executable today)."),firedRows:b(v({rowIndex:E().describe("The row's ordinal in the model's rows[] \u2014 the primary address."),matchedInputCols:b(E()).describe("Absolute indices (0..inputs-1) of the non-wildcard input cells that held."),firedOutputCols:b(E()).describe("Absolute indices (inputs..inputs+outputs-1) of the output cells that were assigned."),inputTuple:A(u(),M()).optional().describe("The evaluated input values, for tooltips.")})).describe("The rows that fired. Empty array positively encodes fallthrough (ran, no match).")}).describe("Records which decision-table rows/cells fired during this node evaluation."),qg=v({id:u(),modelId:u(),callDepth:E().default(0).describe("The call depth of this trace entry (0 for root, incremented for nested model calls). Used with modelId to disambiguate recursive calls."),nodeId:u().describe("The unique identifier for the node in the trace."),event:Zg,timestamp:E().describe("Timestamp when the trace entry was logged."),iteration:E().optional().describe("The loop iteration index for loop-based events."),dataContext:Bg.optional().describe("Snapshot of the data context at the moment of this event."),error:P().optional().describe("The error information."),duration:E().optional().describe("Duration of the node execution in milliseconds."),decisionTable:Jg.optional().describe("For decision-table nodes: which rows/cells fired during this evaluation."),exception:Vg.optional().describe("For `throw` and `catch` events: the exception raised or taken."),unwoundFrom:Fg.optional().describe("For `catch` events: the throw site the exception unwound from.")}).describe("A single entry in the flat trace log."),dd=v({trace:b(qg).default([]).describe("Array of trace entries for this execution."),totalDuration:E().default(0).describe("The total duration of the trace")}).describe("The complete tracing schema, including trace entries with inline data contexts.");var Ft={debug:1,info:2,warn:3,error:4,none:5},pd=()=>{if(typeof process<"u"&&process.env){let e=process.env.LOG_LEVEL;return e&&Ft[e]?e:"error"}return"error"},ya=class e{logLevel;context;constructor(t,r={}){this.logLevel=t||pd(),this.context=r}setLogLevel(t){this.logLevel=t}getLogLevel(){return this.logLevel}isLogLevelActive(t){return Ft[this.logLevel]<=Ft[t]}formatMessage(t,r){let i=`[${new Date().toISOString()}] [${t}]`;return Object.keys(this.context).length>0?[i,this.context,...r]:[i,...r]}debug(...t){this.isLogLevelActive("debug")&&console.debug(...this.formatMessage("DEBUG",t))}info(...t){this.isLogLevelActive("info")&&console.info(...this.formatMessage("INFO",t))}warn(...t){this.isLogLevelActive("warn")&&console.warn(...this.formatMessage("WARN",t))}error(...t){this.isLogLevelActive("error")&&console.error(...this.formatMessage("ERROR",t))}child(t){return new e(this.logLevel,{...this.context,...t})}},va=class e{winstonLogger;logLevel;context;constructor(t,r,n={}){this.winstonLogger=t,this.logLevel=r||pd(),this.context=n}setLogLevel(t){this.logLevel=t,this.winstonLogger.level=t}getLogLevel(){return this.logLevel}isLogLevelActive(t){return Ft[this.logLevel]<=Ft[t]}logWithContext(t,r){let n=r.length===1&&typeof r[0]=="string"?r[0]:r.map(i=>typeof i=="object"?JSON.stringify(i):String(i)).join(" ");this.winstonLogger[t]({message:n,...this.context,data:r.length>1?r:void 0})}debug(...t){this.isLogLevelActive("debug")&&this.logWithContext("debug",t)}info(...t){this.isLogLevelActive("info")&&this.logWithContext("info",t)}warn(...t){this.isLogLevelActive("warn")&&this.logWithContext("warn",t)}error(...t){this.isLogLevelActive("error")&&this.logWithContext("error",t)}child(t){return new e(this.winstonLogger,this.logLevel,{...this.context,...t})}},ba=class e{static createConsoleLogger(t,r){return new ya(t,r)}static createWinstonLogger(t,r,n){return new va(t,r,n)}static createLogger(t,r,n){let i=typeof process<"u"&&typeof process.versions=="object"&&process.versions!==null&&"node"in process.versions;return t&&i?e.createWinstonLogger(t,r,n):e.createConsoleLogger(r,n)}},Je=ba.createConsoleLogger();var qe=(s=>(s.NUMBER="number",s.STRING="string",s.BOOLEAN="boolean",s.LIST="list",s.OBJECT="object",s.DATE="date",s.ANY="any",s))(qe||{}),W=class e{static coerceNumber(t){if(typeof t=="number")return t;if(typeof t=="string"){let r=Number(t);return isNaN(r)?void 0:r}}static coerceString(t){if(typeof t=="string")return t;if(typeof t=="number"||typeof t=="boolean")return String(t)}static coerceBoolean(t){if(typeof t=="boolean")return t;if(typeof t=="string"){let r=t.toLowerCase();if(r==="true")return!0;if(r==="false")return!1}}static coerceList(t){if(Array.isArray(t))return t}static coerceObject(t){if(typeof t=="object"&&!Array.isArray(t)&&t!==null)return t}static coerceDate(t){if(t instanceof Date)return t;if(typeof t=="string")try{let r=new Date(t);if(!isNaN(r.getTime()))return r}catch{}if(typeof t=="number")try{let r=new Date(t);if(!isNaN(r.getTime()))return r}catch{}}static coerceValue(t,r){switch(e.normalizePrimitive(r)){case"number":return e.coerceNumber(t);case"string":return e.coerceString(t);case"boolean":return e.coerceBoolean(t);case"list":return e.coerceList(t);case"object":return e.coerceObject(t);case"date":return e.coerceDate(t);case"any":return t;default:{Je.error("Unsupported type for coercion",{targetType:r});return}}}static getDefaultValueForType(t){switch(e.normalizePrimitive(t)){case"number":return 0;case"string":return"";case"boolean":return!1;case"list":return[];case"date":return new Date;case"any":return null;default:return null}}static normalizePrimitive(t){switch(t){case"text":return"string";case"date-time":return"date";default:return t}}static inferElementTypeDef(t){if(t==null)return;let r;if(t instanceof Date)r="date";else if(typeof t=="string"&&t.trim()!==""&&!isNaN(Number(t)))r="number";else if(typeof t=="number")r="number";else if(typeof t=="string"){let n=t.toLowerCase();if(n==="true"||n==="false")r="boolean";else if(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{3})?Z?)?$/.test(t)){let o=new Date(t);isNaN(o.getTime())?r="string":r="date"}else r="string"}else if(typeof t=="boolean")r="boolean";else if(Array.isArray(t))r="list";else if(typeof t=="object"&&t!==null)r="object";else return;return{type:r,required:!1}}};function dt(e){return e.kind==="SimpleType"}function Re(e){return e.kind==="TypeAlias"}function Bt(e){return e.kind==="Choice"}function oe(e){return e.kind==="Structure"}function md(e){return e.kind==="AnyType"}function Oe(e){return typeof e=="object"&&e!==null&&(e.kind==="TypeAlias"||e.kind==="Choice")}function Wg(e){return typeof e=="object"&&e!==null&&e.kind==="Choice"}function We(e){return typeof e=="object"&&e!==null&&e.kind==="AnyType"}function Jt(e){return We(e)?"any":Oe(e)?e.typeRef:e}function Te(e,t,r){return{kind:"SimpleType",name:e,description:t,cardinality:r?.cardinality??"SINGLE",defaultValue:r?.defaultValue,typeConstraints:r?.typeConstraints,technicalDetails:r?.technicalDetails}}function fd(e,t,r,n){return{kind:"TypeAlias",...n?.id?{id:n.id}:{},name:e,typeRef:t,description:r??"",cardinality:n?.cardinality??"SINGLE",defaultValue:n?.defaultValue,typeConstraints:n?.typeConstraints}}function gd(e){return e.constraint==="options"}function xa(e){return e.constraint==="range"}function _a(e){return e.constraint==="length"}function qt(e){if(Wg(e))return e.options;if(Oe(e)){let t=e.typeConstraints?.find(gd);if(t)return t.options}}function hd(e){if(Oe(e)){let t=e.typeConstraints?.find(xa);if(t)return{...t.min!==void 0&&{min:t.min},...t.max!==void 0&&{max:t.max}}}}function yd(e){if(Oe(e)){let t=e.typeConstraints?.find(_a);if(t)return{...t.min!==void 0&&{min:t.min},...t.max!==void 0&&{max:t.max}}}}function Gg(e,t,r,n){return{...n?.id?{id:n.id}:{},name:e,type:t,description:r,isOptional:n?.isOptional}}function Kg(e,t,r,n){return{kind:"Structure",...n?.id?{id:n.id}:{},name:e,description:t,cardinality:n?.cardinality??"SINGLE",fields:r,typeConstraints:n?.typeConstraints,...n?.isException?{isException:!0}:{}}}var Ae="message";function Yg(){return Gg(Ae,"text","What went wrong, in plain words")}function vd(e,t,r){return Kg(e,t,[Yg()],{...r,isException:!0})}function $a(e){return Array.isArray(e.fields)?e.fields:[]}function Hg(e){let t={type:ut(e.type),required:!e.isOptional,description:e.description};if(We(e.type))e.type.cardinality==="MULTIPLE"&&(t.isList=!0);else if($e(e.type)){e.type.cardinality==="LIST"&&(t.isList=!0),e.type.defaultValue!==void 0&&(t.defaultValue=e.type.defaultValue);let r=qt(e.type);r&&(t.options=r)}return t}function tn(e){let t={};for(let r of e)t[r.name]=Hg(r);return t}var de=class{static splitPath(t){let r=t.split(".");return{rootKey:r[0]??"",parts:r}}static getNestedValue(t,r){let n=t;for(let i=1;i<r.length&&n!==void 0&&n!==null;i++){let o=r[i];if(o===void 0)break;n=n[o]}return n}static setNestedValue(t,r,n){let i=t;for(let a=1;a<r.length-1;a++){let s=r[a];if(s===void 0)return;s in i||(i[s]={}),i=i[s]}let o=r[r.length-1];o!==void 0&&(i[o]=n)}static buildPath(t,r){return t?`${t}.${r}`:r}},J=class e{static isCompoundType(t){return t==="object"||t==="list"||t==="any"}static isCompoundTypeDef(t){return t?t.isList||e.isCompoundType(t.type):!1}static coerceTypedList(t,r){let n=W.coerceValue(t,"list");return n===void 0?void 0:r==="any"||typeof r=="string"&&!Object.values(qe).includes(r)||n.length===0?n:n.map(o=>{let a=W.coerceValue(o,r);return a!==void 0?a:o})}static coerceValueWithTypeDef(t,r){return r&&(t==null||t==null)?r.isList?W.getDefaultValueForType("list"):W.getDefaultValueForType(r.type):r===void 0||t===null||t===void 0?t:r.isList?e.coerceTypedList(t,r.type):typeof r.type=="string"&&!Object.values(qe).includes(r.type)?r.type.toLowerCase()==="date"?W.coerceValue(t,"date"):t:W.coerceValue(t,r.type)}static formatValueForError(t){return t===null?"null":t===void 0?"undefined":Array.isArray(t)?"[Array]":typeof t=="object"?"{Object}":typeof t=="string"?`"${t}"`:String(t)}static validateCoercedValue(t,r,n,i){if(i===void 0)return t;if(t===void 0){let o={number:"number",string:"text",boolean:"boolean",list:"array",object:"object",date:"date",any:"any"},a=i.isList?"list":i.type,s=a in o?o[a]:a;throw new Error(`Cannot convert ${e.formatValueForError(r)} to ${s} for field "${n}"`)}}},en=class{variables;types;nestedTypes={};constructor(t={},r={}){this.variables={},this.types={...t};for(let[n,i]of Object.entries(r)){let o=this.types[n];if(o){let a=J.coerceValueWithTypeDef(i,o);J.validateCoercedValue(a,i,n,o),this.variables[n]=a}else this.variables[n]=i}this.initializeDefaults(),this.inferNestedTypes()}get(t){let{rootKey:r,parts:n}=de.splitPath(t),i=this.types[r],o=this.variables[r];if(o===void 0)return this.handleUndefinedRootValue(r,n,i);if(n.length===1&&i)return J.coerceValueWithTypeDef(o,i);if(i&&J.isCompoundTypeDef(i))return this.handleNestedGet(t,n,o);if(i&&n.length>1)throw new Error(`Cannot access nested property ${t} on primitive type ${i.type}`);return o}handleUndefinedRootValue(t,r,n){if(n?.defaultValue!==void 0){let i=J.coerceValueWithTypeDef(n.defaultValue,n);return this.set(t,i),r.length===1?i:void 0}}handleNestedGet(t,r,n){n=de.getNestedValue(n,r);let i=this.getTypeDefForPath(t);return i&&n!==void 0?J.coerceValueWithTypeDef(n,i):n}set(t,r){let{rootKey:n,parts:i}=de.splitPath(t),o=this.ensureTypeDef(n,r);if(i.length===1){this.handleDirectSet(t,r,o);return}if(o&&J.isCompoundTypeDef(o)){this.handleNestedSet(t,i,r);return}if(o)throw new Error(`Cannot set nested property ${t} on primitive type ${o.type}`);let a=this.variables[n]??{};this.variables[n]=a,de.setNestedValue(a,i,r)}ensureTypeDef(t,r){if(!this.types[t]){let i=W.inferElementTypeDef(r);i&&(this.types[t]=i)}return this.types[t]}handleDirectSet(t,r,n){if(!n){this.variables[t]=r;return}let i=J.coerceValueWithTypeDef(r,n);J.validateCoercedValue(i,r,t,n),this.variables[t]=i}handleNestedSet(t,r,n){let i=r[0];if(i===void 0)return;let o=this.variables[i]??{};this.variables[i]=o;let a=this.getOrCreateNestedTypeDef(t,o,r,n),s=J.coerceValueWithTypeDef(n,a);J.validateCoercedValue(s,n,t,a),de.setNestedValue(o,r,s)}getOrCreateNestedTypeDef(t,r,n,i){if(this.nestedTypes[t])return this.nestedTypes[t];let o=n[n.length-1];if(o===void 0)return;let a=r[o],s=a!==void 0?W.inferElementTypeDef(a):W.inferElementTypeDef(i);return s&&(this.nestedTypes[t]=s),s}getTypeDef(t){return this.types[t]}hasTypeDef(t){return t in this.types}getVariables(){return this.variables}getTypeDefs(){return this.types}setTypeDef(t,r){this.types[t]=r}deleteVariable(t){delete this.variables[t],delete this.types[t]}[Symbol.iterator](){return Object.entries(this.variables)[Symbol.iterator]()}getTypeDefForPath(t){if(this.nestedTypes[t])return this.nestedTypes[t];let{rootKey:r,parts:n}=de.splitPath(t);if(n.length===1)return this.types[t];let i=this.types[r];if(!i||!J.isCompoundType(i.type))return;let o=de.getNestedValue(this.variables[r],n);if(o!=null){let a=W.inferElementTypeDef(o);return a&&(this.nestedTypes[t]=a),a}}setTypeDefForPath(t,r){let{rootKey:n,parts:i}=de.splitPath(t);if(i.length===1){this.types[t]=r;return}let o=this.types[n];if(!o||!J.isCompoundType(o.type))throw new Error(`Cannot set type definition for ${t}: parent must be an object or array type`);this.nestedTypes[t]=r}initializeDefaults(){for(let[t,r]of Object.entries(this.types))this.shouldInitializeParameter(t,r)&&this.initializeParameter(t,r)}shouldInitializeParameter(t,r){let n=this.variables[t];return n==null}initializeParameter(t,r){if(r.defaultValue!==void 0){let n=J.coerceValueWithTypeDef(r.defaultValue,r);J.validateCoercedValue(n,r.defaultValue,t,r),this.variables[t]=n}else this.shouldSetTypeSpecificDefault(r)&&(r.isList?this.variables[t]=W.getDefaultValueForType("list"):this.variables[t]=W.getDefaultValueForType(r.type))}shouldSetTypeSpecificDefault(t){return t.isList||t.type==="list"?!0:t.required===!0&&typeof t.type=="string"&&Object.values(qe).includes(t.type)}inferNestedTypes(){for(let[t,r]of Object.entries(this.variables))J.isCompoundTypeDef(this.types[t])&&this.inferTypesRecursively(r,t)}inferTypesRecursively(t,r=""){if(t&&typeof t=="object")for(let[n,i]of Object.entries(t)){let o=de.buildPath(r,n);if(i&&typeof i=="object"){let a=W.inferElementTypeDef(i);a&&(this.nestedTypes[o]=a),this.inferTypesRecursively(i,o)}else if(i!=null){let a=W.inferElementTypeDef(i);a&&(this.nestedTypes[o]=a)}}}};var Ta={};Ue(Ta,{JsonPatchError:()=>U,_areEquals:()=>Kt,applyOperation:()=>Ge,applyPatch:()=>ln,applyReducer:()=>rh,deepClone:()=>eh,getValueByPointer:()=>sn,validate:()=>xd,validator:()=>cn});var Xg=(function(){var e=function(t,r){return e=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(n,i){n.__proto__=i}||function(n,i){for(var o in i)i.hasOwnProperty(o)&&(n[o]=i[o])},e(t,r)};return function(t,r){e(t,r);function n(){this.constructor=t}t.prototype=r===null?Object.create(r):(n.prototype=r.prototype,new n)}})(),Qg=Object.prototype.hasOwnProperty;function nn(e,t){return Qg.call(e,t)}function on(e){if(Array.isArray(e)){for(var t=new Array(e.length),r=0;r<t.length;r++)t[r]=""+r;return t}if(Object.keys)return Object.keys(e);var n=[];for(var i in e)nn(e,i)&&n.push(i);return n}function G(e){switch(typeof e){case"object":return JSON.parse(JSON.stringify(e));case"undefined":return null;default:return e}}function an(e){for(var t=0,r=e.length,n;t<r;){if(n=e.charCodeAt(t),n>=48&&n<=57){t++;continue}return!1}return!0}function ge(e){return e.indexOf("/")===-1&&e.indexOf("~")===-1?e:e.replace(/~/g,"~0").replace(/\//g,"~1")}function Wt(e){return e.replace(/~1/g,"/").replace(/~0/g,"~")}function rn(e){if(e===void 0)return!0;if(e){if(Array.isArray(e)){for(var t=0,r=e.length;t<r;t++)if(rn(e[t]))return!0}else if(typeof e=="object"){for(var n=on(e),i=n.length,o=0;o<i;o++)if(rn(e[n[o]]))return!0}}return!1}function bd(e,t){var r=[e];for(var n in t){var i=typeof t[n]=="object"?JSON.stringify(t[n],null,2):t[n];typeof i<"u"&&r.push(n+": "+i)}return r.join(`
-`)}var Gt=(function(e){Xg(t,e);function t(r,n,i,o,a){var s=this.constructor,c=e.call(this,bd(r,{name:n,index:i,operation:o,tree:a}))||this;return c.name=n,c.index=i,c.operation=o,c.tree=a,Object.setPrototypeOf(c,s.prototype),c.message=bd(r,{name:n,index:i,operation:o,tree:a}),c}return t})(Error);var U=Gt,eh=G,pt={add:function(e,t,r){return e[t]=this.value,{newDocument:r}},remove:function(e,t,r){var n=e[t];return delete e[t],{newDocument:r,removed:n}},replace:function(e,t,r){var n=e[t];return e[t]=this.value,{newDocument:r,removed:n}},move:function(e,t,r){var n=sn(r,this.path);n&&(n=G(n));var i=Ge(r,{op:"remove",path:this.from}).removed;return Ge(r,{op:"add",path:this.path,value:i}),{newDocument:r,removed:n}},copy:function(e,t,r){var n=sn(r,this.from);return Ge(r,{op:"add",path:this.path,value:G(n)}),{newDocument:r}},test:function(e,t,r){return{newDocument:r,test:Kt(e[t],this.value)}},_get:function(e,t,r){return this.value=e[t],{newDocument:r}}},th={add:function(e,t,r){return an(t)?e.splice(t,0,this.value):e[t]=this.value,{newDocument:r,index:t}},remove:function(e,t,r){var n=e.splice(t,1);return{newDocument:r,removed:n[0]}},replace:function(e,t,r){var n=e[t];return e[t]=this.value,{newDocument:r,removed:n}},move:pt.move,copy:pt.copy,test:pt.test,_get:pt._get};function sn(e,t){if(t=="")return e;var r={op:"_get",path:t};return Ge(e,r),r.value}function Ge(e,t,r,n,i,o){if(r===void 0&&(r=!1),n===void 0&&(n=!0),i===void 0&&(i=!0),o===void 0&&(o=0),r&&(typeof r=="function"?r(t,0,e,t.path):cn(t,0)),t.path===""){var a={newDocument:e};if(t.op==="add")return a.newDocument=t.value,a;if(t.op==="replace")return a.newDocument=t.value,a.removed=e,a;if(t.op==="move"||t.op==="copy")return a.newDocument=sn(e,t.from),t.op==="move"&&(a.removed=e),a;if(t.op==="test"){if(a.test=Kt(e,t.value),a.test===!1)throw new U("Test operation failed","TEST_OPERATION_FAILED",o,t,e);return a.newDocument=e,a}else{if(t.op==="remove")return a.removed=e,a.newDocument=null,a;if(t.op==="_get")return t.value=e,a;if(r)throw new U("Operation `op` property is not one of operations defined in RFC-6902","OPERATION_OP_INVALID",o,t,e);return a}}else{n||(e=G(e));var s=t.path||"",c=s.split("/"),l=e,d=1,f=c.length,h=void 0,m=void 0,x=void 0;for(typeof r=="function"?x=r:x=cn;;){if(m=c[d],m&&m.indexOf("~")!=-1&&(m=Wt(m)),i&&(m=="__proto__"||m=="prototype"&&d>0&&c[d-1]=="constructor"))throw new TypeError("JSON-Patch: modifying `__proto__` or `constructor/prototype` prop is banned for security reasons, if this was on purpose, please set `banPrototypeModifications` flag false and pass it to this function. More info in fast-json-patch README");if(r&&h===void 0&&(l[m]===void 0?h=c.slice(0,d).join("/"):d==f-1&&(h=t.path),h!==void 0&&x(t,0,e,h)),d++,Array.isArray(l)){if(m==="-")m=l.length;else{if(r&&!an(m))throw new U("Expected an unsigned base-10 integer value, making the new referenced value the array element with the zero-based index","OPERATION_PATH_ILLEGAL_ARRAY_INDEX",o,t,e);an(m)&&(m=~~m)}if(d>=f){if(r&&t.op==="add"&&m>l.length)throw new U("The specified index MUST NOT be greater than the number of elements in the array","OPERATION_VALUE_OUT_OF_BOUNDS",o,t,e);var a=th[t.op].call(t,l,m,e);if(a.test===!1)throw new U("Test operation failed","TEST_OPERATION_FAILED",o,t,e);return a}}else if(d>=f){var a=pt[t.op].call(t,l,m,e);if(a.test===!1)throw new U("Test operation failed","TEST_OPERATION_FAILED",o,t,e);return a}if(l=l[m],r&&d<f&&(!l||typeof l!="object"))throw new U("Cannot perform operation at the desired path","OPERATION_PATH_UNRESOLVABLE",o,t,e)}}}function ln(e,t,r,n,i){if(n===void 0&&(n=!0),i===void 0&&(i=!0),r&&!Array.isArray(t))throw new U("Patch sequence must be an array","SEQUENCE_NOT_AN_ARRAY");n||(e=G(e));for(var o=new Array(t.length),a=0,s=t.length;a<s;a++)o[a]=Ge(e,t[a],r,!0,i,a),e=o[a].newDocument;return o.newDocument=e,o}function rh(e,t,r){var n=Ge(e,t);if(n.test===!1)throw new U("Test operation failed","TEST_OPERATION_FAILED",r,t,e);return n.newDocument}function cn(e,t,r,n){if(typeof e!="object"||e===null||Array.isArray(e))throw new U("Operation is not an object","OPERATION_NOT_AN_OBJECT",t,e,r);if(pt[e.op]){if(typeof e.path!="string")throw new U("Operation `path` property is not a string","OPERATION_PATH_INVALID",t,e,r);if(e.path.indexOf("/")!==0&&e.path.length>0)throw new U('Operation `path` property must start with "/"',"OPERATION_PATH_INVALID",t,e,r);if((e.op==="move"||e.op==="copy")&&typeof e.from!="string")throw new U("Operation `from` property is not present (applicable in `move` and `copy` operations)","OPERATION_FROM_REQUIRED",t,e,r);if((e.op==="add"||e.op==="replace"||e.op==="test")&&e.value===void 0)throw new U("Operation `value` property is not present (applicable in `add`, `replace` and `test` operations)","OPERATION_VALUE_REQUIRED",t,e,r);if((e.op==="add"||e.op==="replace"||e.op==="test")&&rn(e.value))throw new U("Operation `value` property is not present (applicable in `add`, `replace` and `test` operations)","OPERATION_VALUE_CANNOT_CONTAIN_UNDEFINED",t,e,r);if(r){if(e.op=="add"){var i=e.path.split("/").length,o=n.split("/").length;if(i!==o+1&&i!==o)throw new U("Cannot perform an `add` operation at the desired path","OPERATION_PATH_CANNOT_ADD",t,e,r)}else if(e.op==="replace"||e.op==="remove"||e.op==="_get"){if(e.path!==n)throw new U("Cannot perform the operation at a path that does not exist","OPERATION_PATH_UNRESOLVABLE",t,e,r)}else if(e.op==="move"||e.op==="copy"){var a={op:"_get",path:e.from,value:void 0},s=xd([a],r);if(s&&s.name==="OPERATION_PATH_UNRESOLVABLE")throw new U("Cannot perform the operation from a path that does not exist","OPERATION_FROM_UNRESOLVABLE",t,e,r)}}}else throw new U("Operation `op` property is not one of operations defined in RFC-6902","OPERATION_OP_INVALID",t,e,r)}function xd(e,t,r){try{if(!Array.isArray(e))throw new U("Patch sequence must be an array","SEQUENCE_NOT_AN_ARRAY");if(t)ln(G(t),G(e),r||!0);else{r=r||cn;for(var n=0;n<e.length;n++)r(e[n],n,t,void 0)}}catch(i){if(i instanceof U)return i;throw i}}function Kt(e,t){if(e===t)return!0;if(e&&t&&typeof e=="object"&&typeof t=="object"){var r=Array.isArray(e),n=Array.isArray(t),i,o,a;if(r&&n){if(o=e.length,o!=t.length)return!1;for(i=o;i--!==0;)if(!Kt(e[i],t[i]))return!1;return!0}if(r!=n)return!1;var s=Object.keys(e);if(o=s.length,o!==Object.keys(t).length)return!1;for(i=o;i--!==0;)if(!t.hasOwnProperty(s[i]))return!1;for(i=o;i--!==0;)if(a=s[i],!Kt(e[a],t[a]))return!1;return!0}return e!==e&&t!==t}var za={};Ue(za,{compare:()=>uh,generate:()=>wa,observe:()=>lh,unobserve:()=>ch});var Sa=new WeakMap,nh=(function(){function e(t){this.observers=new Map,this.obj=t}return e})(),ih=(function(){function e(t,r){this.callback=t,this.observer=r}return e})();function oh(e){return Sa.get(e)}function ah(e,t){return e.observers.get(t)}function sh(e,t){e.observers.delete(t.callback)}function ch(e,t){t.unobserve()}function lh(e,t){var r=[],n,i=oh(e);if(!i)i=new nh(e),Sa.set(e,i);else{var o=ah(i,t);n=o&&o.observer}if(n)return n;if(n={},i.value=G(e),t){n.callback=t,n.next=null;var a=function(){wa(n)},s=function(){clearTimeout(n.next),n.next=setTimeout(a)};typeof window<"u"&&(window.addEventListener("mouseup",s),window.addEventListener("keyup",s),window.addEventListener("mousedown",s),window.addEventListener("keydown",s),window.addEventListener("change",s))}return n.patches=r,n.object=e,n.unobserve=function(){wa(n),clearTimeout(n.next),sh(i,n),typeof window<"u"&&(window.removeEventListener("mouseup",s),window.removeEventListener("keyup",s),window.removeEventListener("mousedown",s),window.removeEventListener("keydown",s),window.removeEventListener("change",s))},i.observers.set(t,new ih(t,n)),n}function wa(e,t){t===void 0&&(t=!1);var r=Sa.get(e.object);Ia(r.value,e.object,e.patches,"",t),e.patches.length&&ln(r.value,e.patches);var n=e.patches;return n.length>0&&(e.patches=[],e.callback&&e.callback(n)),n}function Ia(e,t,r,n,i){if(t!==e){typeof t.toJSON=="function"&&(t=t.toJSON());for(var o=on(t),a=on(e),s=!1,c=!1,l=a.length-1;l>=0;l--){var d=a[l],f=e[d];if(nn(t,d)&&!(t[d]===void 0&&f!==void 0&&Array.isArray(t)===!1)){var h=t[d];typeof f=="object"&&f!=null&&typeof h=="object"&&h!=null&&Array.isArray(f)===Array.isArray(h)?Ia(f,h,r,n+"/"+ge(d),i):f!==h&&(s=!0,i&&r.push({op:"test",path:n+"/"+ge(d),value:G(f)}),r.push({op:"replace",path:n+"/"+ge(d),value:G(h)}))}else Array.isArray(e)===Array.isArray(t)?(i&&r.push({op:"test",path:n+"/"+ge(d),value:G(f)}),r.push({op:"remove",path:n+"/"+ge(d)}),c=!0):(i&&r.push({op:"test",path:n,value:e}),r.push({op:"replace",path:n,value:t}),s=!0)}if(!(!c&&o.length==a.length))for(var l=0;l<o.length;l++){var d=o[l];!nn(e,d)&&t[d]!==void 0&&r.push({op:"add",path:n+"/"+ge(d),value:G(t[d])})}}}function uh(e,t,r){r===void 0&&(r=!1);var n=[];return Ia(e,t,n,"",r),n}var ka=Object.assign({},Ta,za,{JsonPatchError:Gt,deepClone:G,escapePathComponent:ge,unescapePathComponent:Wt});var Ea=v({type:L(["app","model","testsuite"]),appId:u()}),dh=Ea.extend({type:S("app")}),ph=Ea.extend({type:S("model"),modelId:u()}),mh=Ea.extend({type:S("testsuite"),testId:u(),modelId:u()}),_d=se("type",[dh,ph,mh]);var $d=fd("percent","number","A ratio per hundred, stored as a fraction (0.5 = 50%)");$d.metadata={format:{format:"percent"}};var un="Error",fh=vd(un,"A failure with a message"),Na=Object.freeze([$d,fh]),gh=Object.freeze(new Map(Na.map(e=>[e.name,Object.freeze(e)]))),hh=Object.freeze(Na.map(e=>e.name));function Da(){return Na}function Td(e){return gh.get(e)}var wd=["text","number","boolean","date","time","date-time","duration","range"],Ca=Object.freeze(["time","duration","range"]),h$=Object.freeze(wd.filter(e=>!Ca.includes(e)));var yh=Te("number","A numeric value (whole numbers or decimals)",{defaultValue:0,technicalDetails:"IEEE 754 double-precision floating-point. Literal formats: 42, 3.14, -100, 1.2e3, 0xFF (hex), 0b1010 (binary), 1_000_000 (separator). Range: \xB11.7976931348623157e+308. Safe integers: -9007199254740991 to 9007199254740991. Special values: Infinity, -Infinity (NaN not supported)."}),vh=Te("text","Any sequence of characters, words, or sentences",{defaultValue:"",technicalDetails:"UTF-16 encoded string (JavaScript String type). Literal formats: \"Hello\", 'World', `Template ${var}`. Escape sequences: \\n (newline), \\t (tab), \\\" (quote), \\' (apostrophe), \\\\ (backslash), \\uXXXX (unicode)."}),bh=Te("boolean","A true or false value",{defaultValue:!1,technicalDetails:"Two-value logic: true or false. No automatic type coercion in conditions (use explicit comparisons like count > 0). absent evaluates to false in boolean context."}),xh=Te("date","A calendar date (e.g., January 15, 2025)",{technicalDetails:'Calendar date without time information. Format: ISO 8601 date YYYY-MM-DD. Literal: @"2025-01-16". Constructor: date("2025-01-16") or date(2025, 1, 16). Properties: year, month (1-12), day, dayOfWeek (1=Monday), dayOfYear.'}),_h=Te("time","A time of day (e.g., 2:30 PM)",{technicalDetails:'Time of day without date information. Format: ISO 8601 time HH:MM:SS or HH:MM:SS\xB1HH:MM (with timezone). Literal: @"14:30:00", @"14:30:00+02:00". Constructor: time("14:30:00") or time(14, 30, 0). Properties: hour (0-23), minute (0-59), second (0-59), offset.'}),$h=Te("date-time","A specific date and time together (e.g., January 15, 2025 at 2:30 PM)",{technicalDetails:'Combined date and time representing a single moment. Format: ISO 8601 combined YYYY-MM-DDTHH:MM:SSZ or YYYY-MM-DDTHH:MM:SS\xB1HH:MM. Stored as milliseconds since Unix epoch (Jan 1, 1970 UTC). Constructor: new Date("2025-01-16T14:30:00Z") or new Date(timestamp). Range: \xB1100,000,000 days from epoch.'}),Th=Te("duration","A length of time (e.g., 2 hours, 30 minutes)",{technicalDetails:'Time span with days, hours, minutes, seconds, milliseconds. Format: ISO 8601 duration PnDTnHnMnS (days/time) or PnYnM (years/months). Literal: duration("P1DT2H30M"), duration({ days: 1, hours: 2 }). Properties: years, months, days, hours, minutes, seconds, milliseconds. Totals: totalMilliseconds, totalSeconds, totalMinutes, totalHours, totalDays. Auto-normalizes: duration({ hours: 25 }) \u2192 { days: 1, hours: 1 }.'}),wh=Te("range","A range between two values (e.g., 1 to 100)",{technicalDetails:"Interval of values with start, end, and inclusivity flags. Syntax: [1..10] (inclusive), (1..10) (exclusive), [1..10) (start inclusive), (1..10] (end inclusive). Comparison operators: < 10, <= 10, > 0, >= 0. Works with: number, text, date, time, date-time, duration."}),Sd=Object.freeze([vh,yh,bh,xh,_h,$h,Th,wh]),Sh=Object.freeze(new Map(Sd.map(e=>[e.name,Object.freeze(e)]))),Ih="veritas-lang-types",zh=Object.freeze({id:Ih,label:"Built-in Types",description:"System-provided SimpleType definitions",modelType:"data",types:Sd});function Id(){return zh}function zd(e){return Sh.get(e)}function Ra(e){return wd.includes(e)}var w$=new Set(ma);function kh(e){return e?.format==="percent"}function Eh(e){return Number.parseFloat(e.toPrecision(12))}function kd(e,t){return Array.isArray(e)?e.map(r=>kd(r,t)):kh(t)&&typeof e=="number"&&Number.isFinite(e)?Eh(e/100):e}function dn(e,t){let r=kd(e,t);return typeof r=="number"?r:e}function Ed(e,t){if($e(e.type)){let i=e.type.metadata?.format;if(i)return i}let r=ut(e.type);return(r?t?.resolve(r):void 0)?.metadata?.format}var Nh=Object.freeze({kind:"AnyType",name:"any",description:"Dynamic type resolved at runtime",cardinality:"SINGLE"}),Oa=class{builtInModel;projectModel;typeMap;deferredTypes;constructor(t=null,r=Id()){this.builtInModel=r,this.projectModel=t,this.deferredTypes=new Set(Ca),this.typeMap=this.buildTypeMap()}buildTypeMap(){let t=new Map,r=this.projectModel?.types;if(r&&Array.isArray(r))for(let n of r)t.set(n.name,n);return t}isDeferredType(t){return this.deferredTypes.has(t)}resolve(t){if(t==="any")return Nh;if(this.isDeferredType(t))return null;let r=zd(t);if(r)return r;let n=Td(t);return n||(this.typeMap.has(t)?this.typeMap.get(t):null)}exists(t){return this.resolve(t)!==null}getTypeNames(){let t=this.builtInModel.types.map(o=>o.name).filter(o=>!this.isDeferredType(o)),r=Da().map(o=>o.name),n=this.projectModel?.types,i=n&&Array.isArray(n)?n.map(o=>o.name):[];return[...t,...r,...i]}getTypesByKind(){let t=[],r=[],n=[],i=[],o=[];for(let s of this.builtInModel.types)this.isDeferredType(s.name)||t.push(s.name);for(let s of Da())oe(s)?r.push(s.name):n.push(s.name);let a=this.projectModel?.types;if(a&&Array.isArray(a))for(let s of a)dt(s)?t.push(s.name):oe(s)?r.push(s.name):Re(s)?n.push(s.name):Bt(s)?i.push(s.name):md(s)&&o.push(s.name);return{simpleTypes:t,structures:r,typeAliases:n,choices:i,anyTypes:o}}resolveFieldPath(t,r){let n=this.resolve(t);if(!n||!oe(n))return null;let i=n;for(let o=0;o<r.length;o++){let a=r[o];if(!oe(i))return null;let s=i.fields.find(d=>d.name===a);if(!s)return null;if(o===r.length-1)return s;let c=Jt(s.type),l=this.resolve(c);if(!l)return null;i=l}return null}getFields(t){let r=this.resolve(t);return!r||!oe(r)?null:r.fields}isBuiltIn(t){return this.isDeferredType(t)?!1:Ra(t)}detectCircularReferences(){let t=[],r=new Set,n=new Set,i=(a,s)=>{if(n.has(a)){t.push({type:"circular_reference",location:s.join(" \u2192 "),message:`Circular reference detected: ${[...s,a].join(" \u2192 ")}`,cycle:[...s,a]});return}if(r.has(a))return;r.add(a),n.add(a);let c=this.resolve(a);if(c&&oe(c))for(let l of c.fields){let d=Jt(l.type);d&&!this.isBuiltIn(d)&&i(d,[...s,a])}n.delete(a)},o=this.projectModel?.types;if(o&&Array.isArray(o))for(let a of o)oe(a)&&i(a.name,[]);return t}validateReferences(){let t=[],r=this.projectModel?.types;if(r&&Array.isArray(r)){for(let i of r)if(Re(i))this.resolve(i.typeRef)||t.push({type:"undefined_type",location:i.name,message:`TypeAlias "${i.name}" references undefined type "${i.typeRef}"`});else if(oe(i))for(let o of i.fields){let a=Jt(o.type);this.resolve(a)||t.push({type:"undefined_type",location:`${i.name}.${o.name}`,message:`Field "${o.name}" in Structure "${i.name}" references undefined type "${a}"`})}}let n=this.detectCircularReferences();return t.push(...n),t}};function Nd(e,t){if(e===void 0)return!1;let r=new Set,n=e;for(;!r.has(n);){if(r.add(n),n==="number")return!0;if(Ra(n))return!1;let i=t?.resolve(n);if(!i||!Re(i)&&!Bt(i)||i.cardinality==="LIST"||i.cardinality==="MAP")return!1;n=i.typeRef}return!1}function Dd(e=null){return new Oa(e)}var Dh=v({id:u().min(1),displayName:u().min(1),email:u().email().optional(),pictureUrl:u().min(1).optional()}),Ch=v({message:ee([u(),v({messageId:u().optional(),conversationId:u().optional()})]).optional(),transcriptStreamId:u().optional(),fromArchiveCursor:E().int().nonnegative().optional(),toArchiveCursor:E().int().nonnegative().optional()}),J$=v({user:Dh,operation:L(["create","update","delete"]),entity:_d,description:u().min(1),prompt:Ch.optional(),source:L(["user","api","import","sync","ai","copilot"]),metadata:A(u(),P()).optional()});var Cd=v({type:L(["draft","sync"]),markerId:u().min(1),modelId:u().min(1),timestamp:E(),meta:A(u(),P())}),Rh=Cd.extend({type:S("draft")}),Oh=Cd.extend({type:S("sync")}),W$=se("type",[Rh,Oh]);function Od(e,t){let r=ut(e.type),n=qt(e.type),i=hd(e.type),o=yd(e.type),a=Ed(e,t),s;n&&n.length>0?s=Ad(n,r,t,a):(s=Ah(r,t,a),s=jd(s,Ld(i,a),o));let c=e.description||"";if(n&&n.length>0){let h=n.join(", ");c=c?`${c} Allowed options are [${h}]`:`Allowed options are [${h}]`}let l=Ph(i,o);l&&(c=c?`${c} ${l}`:l),c&&(s=s.describe(c)),$e(e.type)&&(s=Pa(s,e.type.metadata?.format??a));let d=$e(e.type)?e.type.cardinality:"SINGLE";d==="LIST"&&(s=b(s));let f=Yu(e);return f!==void 0&&(s=d==="MAP"?s.default(f):Ud(s,f)),e.isOptional&&!Md(s)&&(s=s.optional()),s}function pn(e,t=!1,r){let n=t?e.output:e.input;if(!n||!Array.isArray(n)||n.length===0)return v({});let i={};for(let o of n)i[o.name]=Od(o,r);return v(i)}function mn(e,t="jsonSchema7"){return st(e,{cycles:"throw",reused:"inline",target:t==="openApi3"?"openapi-3.0":"draft-07"})}function Ah(e,t,r){let n=fn(e);return n||(t?Aa(e,t,new Set,r):P())}function fn(e){switch(e.toLowerCase()){case"string":case"text":return u();case"number":return E();case"boolean":return N();case"date":return u().date();case"datetime":case"date-time":return u().datetime({offset:!0,local:!0});case"any":return P();default:return}}function Aa(e,t,r,n){if(r.has(e))return P();let i=t.resolve(e);return i?Lh(i,t,r,n):P()}function Ad(e,t,r,n){if(Nd(t,r)){let i=e.map(s=>s.trim()===""?Number.NaN:dn(Number(s),n)),[o,...a]=i;if(o!==void 0&&i.every(Number.isFinite)){let s=a.reduce((l,d)=>l.or(S(d)),S(o)),c=new Map(e.map((l,d)=>[l,i[d]]));return Gr(l=>typeof l=="string"&&c.has(l)?c.get(l):l,s)}}return L(e)}function Ld(e,t){return!e||!t?e:{...e.min!==void 0&&{min:dn(e.min,t)},...e.max!==void 0&&{max:dn(e.max,t)}}}function Lh(e,t,r,n){if(dt(e)){let i=fn(e.name)??P();return La(i,e)}return Re(e)||Bt(e)?Pd(e,t,r,n):oe(e)?jh(e,t,r):P()}function Pd(e,t,r,n){let i=qt(e),o=e.typeConstraints?.find(xa),a=e.typeConstraints?.find(_a),s=e.metadata?.format??n,c;return i&&i.length>0?c=Ad(i,e.typeRef,t,s):(c=fn(e.typeRef)??Aa(e.typeRef,t,r),c=jd(c,Ld(o,s),a)),e.cardinality==="LIST"&&(c=b(c)),La(c,e)}function jd(e,t,r){let n=e;return t&&(t.min!==void 0&&"min"in n&&(n=n.min(t.min)),t.max!==void 0&&"max"in n&&(n=n.max(t.max))),r&&(r.min!==void 0&&"min"in n&&(n=n.min(r.min)),r.max!==void 0&&"max"in n&&(n=n.max(r.max))),n}function Ph(e,t){if(e)return Rd("Value",e.min,e.max);if(t)return Rd("Length",t.min,t.max)}function Rd(e,t,r){if(t!==void 0&&r!==void 0)return`${e} is ${t}-${r}.`;if(t!==void 0)return`${e} is at least ${t}.`;if(r!==void 0)return`${e} is at most ${r}.`}function jh(e,t,r){let n=new Set(r).add(e.name),i={};for(let a of e.fields)i[a.name]=Uh(a,t,n);let o=v(i);return e.cardinality==="LIST"&&(o=b(o)),La(o,e)}function Uh(e,t,r){let n;return We(e.type)?(n=P(),e.type.cardinality==="MULTIPLE"&&(n=b(n))):Oe(e.type)?n=Pd(e.type,t,r,e.metadata?.format):n=fn(e.type)??Aa(e.type,t,r,e.metadata?.format),e.description&&(n=n.describe(e.description)),n=Pa(n,e.metadata?.format),e.isOptional&&!Md(n)&&(n=n.optional()),n}function La(e,t){let r=e;return t.description&&(r=r.describe(t.description)),r=Pa(r,t.metadata?.format),"defaultValue"in t&&t.defaultValue!==void 0&&(r=Ud(r,t.defaultValue)),r}function Ud(e,t){let r=e.safeParse(t);return r.success?e.default(r.data):Gr(n=>n===void 0?t:n,e).meta({default:t})}function Md(e){return K.get(e)?.default!==void 0&&!e.safeParse(void 0).success}function Pa(e,t){return t?.format?e.meta({format:t.format,...t.currency!==void 0&&{currency:t.currency},...t.fractionDigits!==void 0&&{fractionDigits:t.fractionDigits}}):e}var gn=class{blueprints;constructor(t){this.blueprints=t instanceof Map?t:new Map(Object.entries(t))}resolve(t){let r=this.blueprints.get(t.modelName);if(r)return r;let n=t.modelName.toLowerCase();for(let[i,o]of this.blueprints)if(i.toLowerCase()===n)return o;throw new Error(`Blueprint not found: "${t.modelName}"`)}};function Mh(e){return Number.isNaN(e.getTime())?null:e.toISOString().slice(0,10)}function ja(e){return e.toLowerCase()==="date"}function Ua(e){return e instanceof Date?Mh(e):e}function Zh(e){return typeof e=="object"&&e!==null&&!Array.isArray(e)&&!(e instanceof Date)}function hn(e,t){return Array.isArray(e)?e.map(t):t(e)}function yn(e,t,r,n=new Set){if(ja(t))return Ua(e);let i=r.resolve(t);if(!i)return e;if(dt(i))return ja(i.name)?Ua(e):e;if(Re(i)){if(n.has(i.name))return e;let o=new Set(n).add(i.name),a=s=>yn(s,i.typeRef,r,o);return i.cardinality==="LIST"?hn(e,a):a(e)}if(oe(i)){let o=a=>Vh(a,i,r);return i.cardinality==="LIST"?hn(e,o):o(e)}return e}function Vh(e,t,r){if(!Zh(e))return e;let n={...e};for(let i of $a(t))Object.hasOwn(e,i.name)&&(n[i.name]=Fh(e[i.name],i,r));return n}function Fh(e,t,r){if(We(t.type))return e;if(Oe(t.type)){let n=t.type,i=o=>yn(o,n.typeRef,r);return n.cardinality==="LIST"?hn(e,i):i(e)}return yn(e,t.type,r)}function Ma(e,t,r){let n={};for(let[i,o]of Object.entries(e)){let a=t(i);if(typeof a?.type!="string"){n[i]=o;continue}let s=a.type,c=r?l=>yn(l,s,r):l=>ja(s)?Ua(l):l;n[i]=a.isList?hn(o,c):c(o)}return n}var Bh=v({appId:u(),modelId:u(),nodeId:u()}),Zd=v({nodeRef:Bh.optional(),causingNode:P().optional(),detail:u(),title:u(),additionalData:P().optional(),type:u().optional(),fields:A(u(),P()).optional()}),fw=v({outputData:A(u(),P()),errorOutput:b(Zd),runtimeErrors:b(Zd),traceData:dd.optional()});function mt(e){if(e==null)return e;if(e instanceof RegExp)return e.toString();if(e instanceof Date)return e.toISOString();if(typeof e=="function")return"[Function]";if(Array.isArray(e))return e.map(mt);if(typeof e=="object"){let t={};for(let[r,n]of Object.entries(e))t[r]=mt(n);return t}return e}var vn=class{traceData={trace:[],totalDuration:0};lastFullData=null;eventCounter=0;pendingDecisionTables=new Map;pendingThrowOrigin=null;raisedEntry=null;modelRef;callDepth;enabled=!0;includeDataSnapshot=!0;runId;constructor(t,r,n=0,i=0){this.modelRef=r,this.callDepth=n,this.runId=t,this.eventCounter=i}getEventCounter(){return this.eventCounter}setEnabled(t){this.enabled=t}setIncludeDataSnapshot(t){this.includeDataSnapshot=t}getTraceData(){return this.traceData}captureDataSnapshot(t){if(!this.includeDataSnapshot)return{type:"full",variables:{}};if(!this.lastFullData)return this.lastFullData=mt(t),{type:"full",variables:mt(t)};let r=mt(t),n=this.calculatePatch(this.lastFullData,r);return this.lastFullData=r,{type:"patch",patch:n,variables:{}}}calculatePatch(t,r){return ka.compare(t,r,!0).filter(i=>["add","remove","replace","move","copy"].includes(i.op)).map(i=>({op:i.op,path:i.path,value:"value"in i?i.value:void 0,from:"from"in i?i.from:void 0}))}recordDecisionTableMatch(t,r){this.enabled&&this.pendingDecisionTables.set(t,r)}traceNodeEnd(t,r,n,i,o){if(!this.enabled)return;let a=this.raisedEntry;if(this.raisedEntry=null,a?.nodeId===t){a.duration=n,this.traceData.totalDuration+=n;return}let s=this.pendingDecisionTables.get(t);s!==void 0&&this.pendingDecisionTables.delete(t),this.traceData.trace.push({id:`${this.runId}_${++this.eventCounter}`,modelId:this.modelRef.modelId,callDepth:this.callDepth,nodeId:t,event:"exit",timestamp:r+n,duration:n,dataContext:this.captureDataSnapshot(i),error:o,decisionTable:s}),this.traceData.totalDuration+=n}getPendingThrowOrigin(){return this.pendingThrowOrigin}traceThrow(t,r,n,{error:i}={}){if(!this.enabled)return;this.pendingThrowOrigin={modelId:this.modelRef.modelId,nodeId:t,callDepth:this.callDepth};let o={id:`${this.runId}_${++this.eventCounter}`,modelId:this.modelRef.modelId,callDepth:this.callDepth,nodeId:t,event:"throw",timestamp:Date.now(),exception:Vd(r),dataContext:this.captureDataSnapshot(n),error:i};this.raisedEntry=o,this.traceData.trace.push(o)}traceCatch(t,r,n){if(!this.enabled)return;let i=this.pendingThrowOrigin??void 0;this.pendingThrowOrigin=null,this.traceData.trace.push({id:`${this.runId}_${++this.eventCounter}`,modelId:this.modelRef.modelId,callDepth:this.callDepth,nodeId:t,event:"catch",timestamp:Date.now(),exception:Vd(r),unwoundFrom:i,dataContext:this.captureDataSnapshot(n)})}traceIteration(t,r,n){this.enabled&&this.traceData.trace.push({id:`${this.runId}_${++this.eventCounter}`,modelId:this.modelRef.modelId,callDepth:this.callDepth,nodeId:t,event:"iteration",timestamp:Date.now(),iteration:r,dataContext:this.captureDataSnapshot(n)})}mergeChildTrace(t,r,n){this.traceData.trace.push(...t.trace),this.traceData.totalDuration+=t.totalDuration,this.eventCounter=r,n&&(this.pendingThrowOrigin=n)}};function Vd(e){let t={};if(e.type!==void 0&&(t.type=e.type),e.fields!==void 0){let r=Object.create(null);for(let[n,i]of Object.entries(e.fields))r[n]=mt(i);t.fields=r}return e.detail!==void 0&&(t.detail=e.detail),t}var Za=(o=>(o[o.TRACE=0]="TRACE",o[o.DEBUG=1]="DEBUG",o[o.INFO=2]="INFO",o[o.WARN=3]="WARN",o[o.ERROR=4]="ERROR",o))(Za||{}),ft=class{log(t,r,...n){console.log(`[${Za[t]}] ${r}`,...n)}},bn=class{loggers;constructor(...t){this.loggers=t}log(t,r,...n){for(let i of this.loggers)i.log(t,r,...n)}};var Le=class e{data;categories;dataContract;static getNames(t){return t.map(r=>r.name)}static createForSubtree(t,r,n){let i=n??{};return new e(t,i,r)}constructor(t=Hu(),r={},n={}){this.dataContract=t;let i=tn(this.dataContract.input),o=tn(this.dataContract.output),s={...this.dataContract.declarations?tn(this.dataContract.declarations):{},...r},c={...i,...o,...s};this.data=new en(c,n),this.categories={};for(let l of e.getNames(this.dataContract.input))this.categories[l]="input";for(let l of e.getNames(this.dataContract.output))this.categories[l]="output";for(let l of Object.keys(s))this.categories[l]="local"}getDataContext(){return this.data.getVariables()}syncDataContextChanges(){let t=this.data.getVariables(),r={};for(let n of Object.keys(t)){let i=t[n],o=this.data.getTypeDef(n);o&&i!==null&&i!==void 0&&this.shouldRecoerce(i,o)&&(r[n]=i)}for(let[n,i]of Object.entries(r))this.data.set(n,i)}shouldRecoerce(t,r){let n=r.type==="date"||r.type==="date";return!!(n&&typeof t=="string"||n&&typeof t=="number"||typeof t=="object")}get(t){return this.data.get(t)}set(t,r){this.data.set(t,r)}setWithTypeDef(t,r,n){this.data.setTypeDef(t,n),this.data.set(t,r)}getTypeDef(t){return this.data.getTypeDef(t)}setLoopVariable(t,r){this.has(t)||(this.categories[t]="loop"),this.data.set(t,r)}clearLoopVariables(){for(let[t,r]of Object.entries(this.categories))r==="loop"&&(this.data.deleteVariable(t),delete this.categories[t])}has(t){return t in this.categories}getVariableCategory(t){return this.categories[t]}getOutputData(){let t={},r=this.data.getVariables();for(let[n,i]of Object.entries(r))this.categories[n]==="output"&&(t[n]=i);return t}getState(){let t={input:[],output:[],local:[],loop:[]},r=this.data.getVariables(),n=this.data.getTypeDefs();for(let[i,o]of Object.entries(r)){let a=this.categories[i];if(a){let s=n[i],c=s?.type||"object";t[a].push({name:i,value:o,type:typeof c=="string"&&Object.values(qe).includes(c)?c:"object",category:a,defaultValue:s?.defaultValue,required:s?.required??!1})}}return t}};function Fd(e){let t=e;return typeof t.getCallDepth=="function"&&typeof t.getTraceCapture=="function"&&typeof t.createChildContext=="function"}var Yt=class e{traceIncludeRuntimeLog=!0;traceIncludeDataSnapshot=!0;traceEnabled=!0;modelRef;data;variableScope=null;traceCapture;logger;modeledErrors=[];runtimeErrors=[];pendingException=null;runId;callDepth;static EMPTY=new e({appId:"<empty>",modelId:"<empty>"},null,new ft);constructor(t,r,n,i,o=0,a=0){this.runId=i??vt(),this.callDepth=o,this.modelRef=t,this.data={...r},this.logger=this.traceIncludeRuntimeLog?new bn(n,this):n,this.traceCapture=new vn(this.runId,t,this.callDepth,a),this.traceCapture.setEnabled(this.traceEnabled),this.traceCapture.setIncludeDataSnapshot(this.traceIncludeDataSnapshot)}getRunId(){return this.runId}getModelRef(){return this.modelRef}getData2(){return this.data||(this.data={}),this.data}getVariableScope(){return this.variableScope??=new Le,this.variableScope}setVariableScope(t){this.variableScope=t}getLogger(){return this.logger}traceNodeStart(t,r){}traceNodeEnd(t,r,n,i){if(this.traceEnabled){let o=i??this.ownRuntimeError(n);this.traceCapture.traceNodeEnd(n.id,t,r,this.variableScope?.getDataContext()||{},o)}}recordDecisionTableMatch(t,r){this.traceEnabled&&this.traceCapture.recordDecisionTableMatch(t,r)}traceThrow(t,r){this.traceEnabled&&this.traceCapture.traceThrow(t.id,r,this.variableScope?.getDataContext()||{},{error:this.ownRuntimeError(t)})}ownRuntimeError(t){let r=this.runtimeErrors[this.runtimeErrors.length-1];return r?.nodeRef?.nodeId===t.id?r:void 0}traceCatch(t,r){this.traceEnabled&&this.traceCapture.traceCatch(t.id,r,this.variableScope?.getDataContext()||{})}modeledError(t){this.modeledErrors.push(t)}raiseException(t){this.pendingException=t}getPendingException(){return this.pendingException}takePendingException(){let t=this.pendingException;return this.pendingException=null,t}settlePendingException(){let t=this.takePendingException();t&&this.modeledError(t)}traceModelRuntimeError(t,r){let n={detail:t.detail,title:t.title,nodeRef:{appId:this.getModelRef().appId,modelId:this.getModelRef().modelId,nodeId:r.id}};if(t.causingNode){let i=t.causingNode;if(Gu(i)){let{children:o,catches:a,...s}=i;n.causingNode=s}else n.causingNode={...i}}this.runtimeErrors.push(n)}getModelReturnedErrors(){return this.modeledErrors}getRuntimeErrors(){return this.runtimeErrors}getTraceData(){return this.traceCapture.getTraceData()}getCallDepth(){return this.callDepth}getTraceCapture(){return this.traceCapture}createChildContext(t,r,n){return new e(t,r,n,this.runId,this.callDepth+1,this.traceCapture.getEventCounter())}traceIteration(t,r){this.traceEnabled&&this.traceCapture.traceIteration(t.id,r,this.getVariableScope().getDataContext())}log(t,r,...n){}};var Ke=class{delegate;constructor(t){this.delegate=t}visitNode(t,r,n){if(t.node.type==="box"){this.delegate.visitNode(t,r,n);return}if(t.node.type==="decision"){this.visitDecisionWithTracing(t,r,n);return}this.visitWithTracing(t,r,()=>this.delegate.visitNode(t,r,n))}visitWithTracing(t,r,n){let i=performance.now(),o=Date.now();r.traceNodeStart(t.node,o);try{n()}finally{let s=performance.now()-i;r.traceNodeEnd(o,s,t.node)}}visitDecisionWithTracing(t,r,n){let i=!1,o={proceed:(c,l)=>{c&&c.length>0&&(i=!0),n.proceed(c,l)},stopTraversal:()=>n.stopTraversal(),isStopped:()=>n.isStopped()},a=performance.now(),s=Date.now();r.traceNodeStart(t.node,s);try{this.delegate.visitNode(t,r,o)}finally{if(i){let c=performance.now()-a;r.traceNodeEnd(s,c,t.node)}}}};var we=class e extends Error{constructor(){super("Loop exit requested"),this.name="LoopExitSignal",Object.setPrototypeOf(this,e.prototype)}},Se=class e extends Error{constructor(){super("Loop continue requested"),this.name="LoopContinueSignal",Object.setPrototypeOf(this,e.prototype)}};var Ye=class e{static DEFAULT_MAX_NODE_VISITS=1e4;visitor;maxNodeVisits;nodeVisitCount=0;constructor(t,r){if(!t)throw new Error("NodeVisitor cannot be null");this.visitor=t,this.maxNodeVisits=r??e.DEFAULT_MAX_NODE_VISITS}traverse(t,r){if(this.nodeVisitCount=0,!t)throw new Error("Root node cannot be null");if(!r)throw new Error("RuntimeContext cannot be null");try{this.traverseInternal({isStopped:!1},{node:t,parent:null,level:0},r)}catch(n){if(n instanceof we){let i={title:"INVALID MODEL",detail:"Exit-loop node executed outside of any loop. This indicates a model validation error.",modelRef:r.getModelRef()};r.traceModelRuntimeError(i,t)}else if(n instanceof Se){let i={title:"INVALID MODEL",detail:"Continue-loop node executed outside of any loop. This indicates a model validation error.",modelRef:r.getModelRef()};r.traceModelRuntimeError(i,t)}else throw n}}traverseInternal(t,r,n){if(!r.node)throw new Error("node cannot be null");if(!n)throw new Error("RuntimeContext cannot be null");let i=[],o=new Set;for(i.push(r);i.length>0&&!t.isStopped;){let a=i.pop(),s=a.node,c=a.level;if(this.isLoop(s)){if(o.has(s.id)){Je.error("Detected loop at node; skipping to prevent infinite traversal",{nodeId:s.id,nodeType:s.type});continue}o.add(s.id)}let l={proceed:(d,f=!1)=>{let h=f??!1;if(!t.isStopped&&d&&d.length>0)if(h)for(let m of d){if(t.isStopped||n.getPendingException())return;m.disable?Je.debug("Skipping disabled node",{nodeId:m.id,nodeType:m.type}):this.traverseInternal(t,{node:m,parent:s,level:c+1},n)}else for(let m=d.length-1;m>=0;m--){let x=d[m];x&&!x.disable?i.push({node:x,parent:s,level:c+1}):x&&Je.debug("Skipping disabled node",{nodeId:x.id,nodeType:x.type})}},stopTraversal:()=>{t.isStopped=!0,i.length=0},isStopped(){return t.isStopped}};if(this.nodeVisitCount++,this.nodeVisitCount>this.maxNodeVisits){let d={title:"EXECUTION SAFETY LIMIT",detail:`Maximum node visits (${this.maxNodeVisits}) exceeded. Execution halted to prevent crash.`,modelRef:n.getModelRef()};n.traceModelRuntimeError(d,s),t.isStopped=!0;break}if(this.dispatchVisit(a,n,l),this.isLoop(s)&&o.delete(s.id),n.getRuntimeErrors()?.length>0){Je.debug("Errors encountered in RuntimeContext; halting traversal"),t.isStopped=!0;break}if(n.getModelReturnedErrors()?.length>0){t.isStopped=!0;break}if(n.getPendingException())break}}isLoop(t){return t.type==="for-each-loop"||t.type==="for-loop"||t.type==="while-loop"}dispatchVisit(t,r,n){this.visitor.beforeNode?.(t),this.visitor.visitNode(t,r,n),this.visitor.afterNode?.(t)}};function Jh(e){if(!e)return!1;let t=e.trim().replace(/^['"]|['"]$/g,"").toLowerCase();return t==="descending"||t==="desc"}function qh(e){return/^\s*(['"]).*\1\s*$/.test(e)}function ce(e){return`(_ for _ in ()).throw(TypeError(${JSON.stringify(e)}))`}var gt="match on a primitive field",xn="test a record with find(list, field, value)";function Ht(e){return`isinstance(${e}, (int, float)) and not isinstance(${e}, bool)`}function he(e,t,r){return`(lambda _v: ${r("_v")} if ${Ht("_v")} else ${ce(`${e}() needs a number`)})(${t})`}function Wh(e,t,r,n){return`(lambda _a, _b: ${n("_a","_b")} if ${Ht("_a")} and ${Ht("_b")} else ${ce(`${e}() needs numbers`)})(${t}, ${r})`}var Bd={name:"sort",signature:'sort(list, order: "ascending" | "descending" = "ascending") -> list',summary:"Return a new list ordered ascending or descending; the input list is left unchanged.",arity:{min:1,max:2},behavior:{description:'Return a NEW list with the elements in natural order \u2014 numbers numerically, strings lexicographically. "descending" reverses the order. Equal elements keep their input order (stable sort). The input list is not mutated. Mirrors FEEL sort() (non-mutating, returns a new list); the Tier-1 `order` string stands in for FEEL\'s `precedes` comparator until lambdas land.',edgeCases:["sort([10, 2, 3]) = [2, 3, 10]            // numeric, NOT lexicographic",'sort([10, 2, 3], "descending") = [10, 3, 2]','sort(["b", "a", "c"]) = ["a", "b", "c"]  // lexicographic for strings',"sort([]) = []","the input list is not mutated"]},conformance:[{args:[[10,2,3]],expect:[2,3,10]},{args:[[10,2,3],"ascending"],expect:[2,3,10]},{args:[[10,2,3],"descending"],expect:[10,3,2]},{args:[["b","a","c"]],expect:["a","b","c"]},{args:[[]],expect:[]},{args:[[5]],expect:[5]},{args:[[1,2,3]],expect:[1,2,3]},{args:[[3,2,1]],expect:[1,2,3]},{args:[[2,10,1]],expect:[1,2,10]},{args:[[3,1,3,1]],expect:[1,1,3,3]},{args:[[-1,-5,3]],expect:[-5,-1,3]},{args:[[1.5,1.05,1.2]],expect:[1.05,1.2,1.5]},{args:[[-1,-5,3],"descending"],expect:[3,-1,-5]},{args:[[],"descending"],expect:[]}],js:["function sort(list, order) {",...Z("list","sort"),"  var descending = order === 'descending' || order === 'desc';","  var ascending = function (a, b) { return a < b ? -1 : a > b ? 1 : 0; };","  var descend = function (a, b) { return a < b ? 1 : a > b ? -1 : 0; };","  return list.slice().sort(descending ? descend : ascending);","}"].join(`
-`),python:e=>{let t=e[1],r=t===void 0||qh(t)?Jh(t)?"True":"False":`((${t}) in ('descending', 'desc'))`;return`(lambda _l: sorted(${V("_l","sort")}, reverse=${r}))(${e[0]})`}},Jd={name:"round",signature:"round(value: number, decimals: number = 0) -> number",summary:"Round a number to the given number of decimal places, rounding halves away from zero.",arity:{min:1,max:2},behavior:{description:"Round `value` to `decimals` places (default 0). Ties round AWAY from zero, matching Excel ROUND and business convention \u2014 NOT JS half-up or Python half-to-even.",edgeCases:["round(2.5) = 3      // not 2 (Python) ","round(-2.5) = -3    // not -2 (JS half-up)","round(0.5) = 1","round(3.14159, 2) = 3.14","round(1.25, 1) = 1.3"]},conformance:[{args:[2.5],expect:3},{args:[-2.5],expect:-3},{args:[.5],expect:1},{args:[-.5],expect:-1},{args:[2.4],expect:2},{args:[-2.4],expect:-2},{args:[3.14159,2],expect:3.14},{args:[3.14159,3],expect:3.142},{args:[-3.14159,3],expect:-3.142},{args:[1.25,1],expect:1.3},{args:[.125,2],expect:.13},{args:[-.125,2],expect:-.13},{args:[0],expect:0},{args:[0,2],expect:0},{args:[5,2],expect:5},{args:[-7],expect:-7},{args:[2.675,2],expect:2.68},{args:[1.005,2],expect:1}],js:["function round(value, decimals) {","  var factor = Math.pow(10, decimals || 0);","  var scaled = value * factor;","  var rounded = scaled < 0 ? -Math.round(-scaled) : Math.round(scaled);","  return rounded / factor;","}"].join(`
-`),python:e=>{let t=`(${e[0]})`,r=`(10 ** (${e[1]??"0"}))`;return`(int(${t} * ${r} + 0.5) if ${t} >= 0 else -int(-${t} * ${r} + 0.5)) / ${r}`}},qd={name:"sum",signature:"sum(list: list of number) -> number",summary:"Add up the numbers in a list, skipping any absent (null) entries; an empty list totals 0.",arity:{min:1,max:1},behavior:{description:'Return the total of every number in the list. Absent (null) entries are skipped (be kind to gappy data). An empty list \u2014 or a list of only absent values \u2014 returns 0. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`. A present element that is not a number is an ERROR, never a coercion: `sum([1, "2"])` raises rather than answering the text "12".',edgeCases:["sum([1, 2, 3]) = 6","sum([]) = 0","sum([1, null, 2]) = 3   // absent skipped","sum([null, null]) = 0",'sum([1, "2"]) \u2192 error   // NOT the text "12" \u2014 no coercion',"sum([true]) \u2192 error     // a boolean is not a number"]},conformance:[{args:[[1,2,3]],expect:6},{args:[[]],expect:0},{args:[[5]],expect:5},{args:[[10,-2,3.5]],expect:11.5},{args:[[-1,-2,-3]],expect:-6},{args:[[.5,.25,.25]],expect:1},{args:[[100,200,300]],expect:600},{args:[[7,-7]],expect:0},{args:[[1,null,2]],expect:3},{args:[[null,5,null]],expect:5},{args:[[null,null]],expect:0}],js:["function sum(list) {",...Z("list","sum"),"  var total = 0;","  for (var i = 0; i < list.length; i = i + 1) {","    var v = list[i];","    if (v === null || v === undefined) continue;","    if (typeof v !== 'number') {","      throw new Error('sum() needs a list of numbers \u2014 got ' + typeof v);","    }","    total = total + v;","  }","  return total;","}"].join(`
-`),python:e=>`(lambda _l: (lambda _n: sum(_n) if all(isinstance(_x, (int, float)) and not isinstance(_x, bool) for _x in _n) else ${ce("sum() needs a list of numbers")})([_v for _v in ${V("_l","sum")} if _v is not None]))(${e[0]})`},Wd={name:"max",signature:"max(list: list of number, fallback?: number) -> number",summary:"Largest number in a list (absent entries skipped). Empty list returns the fallback, or errors if none is given.",arity:{min:1,max:2},behavior:{description:"Return the largest number in the list, skipping absent (null) entries. If the list has no numbers, return `fallback` when supplied, otherwise raise an error \u2014 never null, so an empty list cannot silently corrupt downstream math. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`.",edgeCases:["max([3, 1, 2]) = 3","max([-5, -1, -3]) = -1","max([3, null, 5]) = 5      // absent skipped","max([], 0) = 0             // fallback","max([]) \u2192 error            // no fallback","max(null) \u2192 error         // an ABSENT list is not an empty one \u2014 it faults"]},conformance:[{args:[[3,1,2]],expect:3},{args:[[5]],expect:5},{args:[[-5,-1,-3]],expect:-1},{args:[[1.5,1.05,1.2]],expect:1.5},{args:[[7,7,7]],expect:7},{args:[[2,10,3]],expect:10},{args:[[3,null,5]],expect:5},{args:[[null,2,null]],expect:2},{args:[[],0],expect:0},{args:[[null,null],-1],expect:-1}],js:["function max(list) {",...Z("list","max"),"  var result = null;","  var found = false;","  for (var i = 0; i < list.length; i = i + 1) {","    var v = list[i];","    if (v === null || v === undefined) continue;","    if (!found || v > result) { result = v; found = true; }","  }","  if (found) return result;","  if (arguments.length > 1) return arguments[1];","  throw new Error('max() of an empty list \u2014 pass a fallback: max(list, fallback)');","}"].join(`
-`),python:e=>{let t=`(_v for _v in ${V("_l","max")} if _v is not None)`;return`(lambda _l: ${e[1]!==void 0?`max(${t}, default=${e[1]})`:`max(${t})`})(${e[0]})`}},Gd={name:"min",signature:"min(list: list of number, fallback?: number) -> number",summary:"Smallest number in a list (absent entries skipped). Empty list returns the fallback, or errors if none is given.",arity:{min:1,max:2},behavior:{description:"Return the smallest number in the list, skipping absent (null) entries. If the list has no numbers, return `fallback` when supplied, otherwise raise an error \u2014 never null. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`.",edgeCases:["min([3, 1, 2]) = 1","min([-5, -1, -3]) = -5","min([3, null, 1]) = 1      // absent skipped","min([], 0) = 0             // fallback","min([]) \u2192 error            // no fallback","min(null) \u2192 error         // an ABSENT list is not an empty one \u2014 it faults"]},conformance:[{args:[[3,1,2]],expect:1},{args:[[5]],expect:5},{args:[[-5,-1,-3]],expect:-5},{args:[[1.5,1.05,1.2]],expect:1.05},{args:[[7,7,7]],expect:7},{args:[[10,2,3]],expect:2},{args:[[3,null,1]],expect:1},{args:[[null,4,null]],expect:4},{args:[[],0],expect:0},{args:[[null,null],99],expect:99}],js:["function min(list) {",...Z("list","min"),"  var result = null;","  var found = false;","  for (var i = 0; i < list.length; i = i + 1) {","    var v = list[i];","    if (v === null || v === undefined) continue;","    if (!found || v < result) { result = v; found = true; }","  }","  if (found) return result;","  if (arguments.length > 1) return arguments[1];","  throw new Error('min() of an empty list \u2014 pass a fallback: min(list, fallback)');","}"].join(`
-`),python:e=>{let t=`(_v for _v in ${V("_l","min")} if _v is not None)`;return`(lambda _l: ${e[1]!==void 0?`min(${t}, default=${e[1]})`:`min(${t})`})(${e[0]})`}},Kd={name:"length",signature:"length(value: list | text) -> number",summary:"Number of items in a list, or characters in a text; an absent value has length 0.",arity:{min:1,max:1},behavior:{description:"Return the number of elements in a list, or the number of characters in a text. Text is counted in Unicode characters (code points), so an emoji counts as ONE \u2014 NOT the 2 that JS `.length` reports. An absent (null) value has length 0. Anything that is neither a list nor a text raises an error.",edgeCases:["length([1, 2, 3]) = 3","length([]) = 0","length([null, null]) = 2  // absent ENTRIES still count \u2014 length is structural","length(null) = 0          // the ONE absent-list concession (spec \xA710.1.4)",'length("hello") = 5','length("\u{1F44D}") = 1          // one character, NOT 2 (JS .length counts UTF-16 units)',"length(42) \u2192 error        // neither a list nor a text"]},conformance:[{args:[[1,2,3]],expect:3},{args:[[]],expect:0},{args:[[5]],expect:1},{args:[[null,null]],expect:2},{args:[null],expect:0},{args:[["a","b"]],expect:2},{args:[[[1,2],[3,4,5]]],expect:2},{args:["hello"],expect:5},{args:[""],expect:0},{args:["\u{1F44D}"],expect:1},{args:["a\u{1F44D}b"],expect:3}],js:["function length(value) {","  if (value === null || value === undefined) return 0;","  var isList = Object.prototype.toString.call(value) === '[object Array]';","  if (isList) return value.length;","  if (typeof value !== 'string') {","    throw new Error('length() needs a list or text \u2014 got ' + typeof value);","  }","  var count = 0;","  for (var i = 0; i < value.length; i = i + 1) {","    var code = value.charCodeAt(i);","    if (code >= 0xd800 && code <= 0xdbff && i + 1 < value.length) {","      var next = value.charCodeAt(i + 1);","      if (next >= 0xdc00 && next <= 0xdfff) i = i + 1;","    }","    count = count + 1;","  }","  return count;","}"].join(`
-`),python:e=>`(lambda _v: 0 if _v is None else len(_v) if isinstance(_v, (str, list)) else ${ce("length() needs a list or text")})(${e[0]})`},Yd={name:"floor",signature:"floor(value: number) -> number",summary:"Largest whole number less than or equal to the value.",arity:{min:1,max:1},behavior:{description:"Round `value` DOWN to a whole number \u2014 toward negative infinity, NOT toward zero. A value that is not a number (absent, text, record) raises an error rather than being coerced. The result is never negative zero.",edgeCases:["floor(2.7) = 2","floor(-2.1) = -3    // toward negative infinity, NOT -2","floor(-2) = -2","floor(2) = 2",'floor("2.7") \u2192 error  // no coercion (JS would answer 2)',"floor(null) \u2192 error"]},conformance:[{args:[2.7],expect:2},{args:[2],expect:2},{args:[2],expect:2},{args:[0],expect:0},{args:[.5],expect:0},{args:[99.999],expect:99},{args:[-2.1],expect:-3},{args:[-2.9],expect:-3},{args:[-2],expect:-2},{args:[-.5],expect:-1},{args:[-.1],expect:-1}],js:["function floor(value) {","  if (typeof value !== 'number') {","    throw new Error('floor() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  var result = Math.floor(value);","  return result === 0 ? 0 : result;","}"].join(`
-`),python:e=>he("floor",e[0],t=>`__import__('math').floor(${t})`)},Hd={name:"ceil",signature:"ceil(value: number) -> number",summary:"Smallest whole number greater than or equal to the value.",arity:{min:1,max:1},behavior:{description:"Round `value` UP to a whole number \u2014 toward positive infinity, NOT away from zero. A value that is not a number raises an error rather than being coerced. The result is never negative zero: `ceil(-0.5)` is 0, not -0.",edgeCases:["ceil(2.1) = 3","ceil(-2.9) = -2    // toward positive infinity, NOT -3","ceil(2) = 2","ceil(-0.5) = 0     // zero, not negative zero","ceil(null) \u2192 error"]},conformance:[{args:[2.1],expect:3},{args:[2],expect:2},{args:[2],expect:2},{args:[0],expect:0},{args:[.5],expect:1},{args:[99.001],expect:100},{args:[-2.1],expect:-2},{args:[-2.9],expect:-2},{args:[-2],expect:-2},{args:[-.5],expect:0},{args:[-.1],expect:0}],js:["function ceil(value) {","  if (typeof value !== 'number') {","    throw new Error('ceil() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  var result = Math.ceil(value);","  return result === 0 ? 0 : result;","}"].join(`
-`),python:e=>he("ceil",e[0],t=>`__import__('math').ceil(${t})`)},Xd={name:"abs",signature:"abs(value: number) -> number",summary:"The value without its sign \u2014 its distance from zero.",arity:{min:1,max:1},behavior:{description:"Return `value` with any negative sign removed. A value that is not a number raises an error rather than being coerced.",edgeCases:["abs(-3) = 3","abs(3) = 3","abs(0) = 0","abs(-0.5) = 0.5",'abs("-3") \u2192 error   // no coercion']},conformance:[{args:[-3],expect:3},{args:[3],expect:3},{args:[0],expect:0},{args:[-.5],expect:.5},{args:[-2.5],expect:2.5},{args:[2.5],expect:2.5},{args:[-.001],expect:.001},{args:[-1e6],expect:1e6}],js:["function abs(value) {","  if (typeof value !== 'number') {","    throw new Error('abs() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  return Math.abs(value);","}"].join(`
-`),python:e=>he("abs",e[0],t=>`abs(${t})`)},Qd={name:"sqrt",signature:"sqrt(value: number) -> number",summary:"Square root of a number; a negative value is an error, never a non-number result.",arity:{min:1,max:1},behavior:{description:"Return the square root of `value`. A NEGATIVE value raises an error \u2014 never NaN (JS) and never a complex number (Python), because both propagate silently into downstream arithmetic. A value that is not a number also raises.",edgeCases:["sqrt(9) = 3","sqrt(0) = 0","sqrt(2) = 1.4142135623730951","sqrt(-1) \u2192 error    // not NaN, not a complex number"]},conformance:[{args:[9],expect:3},{args:[0],expect:0},{args:[1],expect:1},{args:[4],expect:2},{args:[.25],expect:.5},{args:[1e4],expect:100},{args:[2],expect:1.4142135623730951}],js:["function sqrt(value) {","  if (typeof value !== 'number') {","    throw new Error('sqrt() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  if (value < 0) {","    throw new Error('sqrt() of a negative number: ' + value);","  }","  var result = Math.sqrt(value);","  return result === 0 ? 0 : result;","}"].join(`
-`),python:e=>he("sqrt",e[0],t=>`__import__('math').sqrt(${t})`)},ep={name:"pow",signature:"pow(base: number, exponent: number) -> number",summary:"Raise a base to an exponent; a result that is not a finite number is an error.",arity:{min:2,max:2},behavior:{description:"Return `base` raised to `exponent`. Any result that is not a finite number raises an error \u2014 no Infinity (JS `pow(0, -1)`), no NaN (JS `pow(-8, 1/3)`), no complex number (Python `**` on a negative base with a fractional exponent). Non-number operands raise. The result is never negative zero.",edgeCases:["pow(2, 3) = 8","pow(2, 0) = 1","pow(0, 0) = 1","pow(2, -1) = 0.5","pow(9, 0.5) = 3       // fractional exponent is a root","pow(0, -1) \u2192 error    // not Infinity","pow(-8, 1 / 3) \u2192 error  // not NaN, not a complex number"]},conformance:[{args:[2,3],expect:8},{args:[2,0],expect:1},{args:[0,0],expect:1},{args:[2,1],expect:2},{args:[2,-1],expect:.5},{args:[10,-2],expect:.01},{args:[9,.5],expect:3},{args:[2,.5],expect:1.4142135623730951},{args:[-2,3],expect:-8},{args:[-2,2],expect:4},{args:[1.5,2],expect:2.25}],js:["function pow(base, exponent) {","  if (typeof base !== 'number' || typeof exponent !== 'number') {","    throw new Error('pow() needs numbers');","  }","  var result = Math.pow(base, exponent);","  if (isNaN(result) || !isFinite(result)) {","    throw new Error('pow() has no finite result for ' + base + ' ^ ' + exponent);","  }","  return result === 0 ? 0 : result;","}"].join(`
-`),python:e=>`(lambda _b, _e: __import__('math').pow(_b, _e) if ${Ht("_b")} and ${Ht("_e")} else ${ce("pow() needs numbers")})(${e[0]}, ${e[1]})`},tp={name:"modulo",signature:"modulo(dividend: number, divisor: number) -> number",summary:"Remainder after division; the result takes the sign of the divisor, as in Excel MOD.",arity:{min:2,max:2},behavior:{description:"Return the remainder of `dividend` divided by `divisor`, where the result takes the sign of the DIVISOR (floored division \u2014 FEEL modulo, Excel MOD, Python `%`). This deliberately differs from the JavaScript `%` operator, which takes the sign of the dividend: `modulo(-5, 3)` is 1, where JS `-5 % 3` is -2. A divisor of 0 raises an error rather than returning NaN.",edgeCases:["modulo(5, 3) = 2","modulo(-5, 3) = 1     // sign of the DIVISOR \u2014 JS `%` would say -2","modulo(5, -3) = -1    // JS `%` would say 2","modulo(-5, -3) = -2","modulo(5, 0) \u2192 error  // not NaN"]},conformance:[{args:[5,3],expect:2},{args:[6,3],expect:0},{args:[1,3],expect:1},{args:[-5,3],expect:1},{args:[5,-3],expect:-1},{args:[-5,-3],expect:-2},{args:[-6,3],expect:0},{args:[5.5,2],expect:1.5},{args:[-5.5,2],expect:.5},{args:[7,7],expect:0},{args:[0,5],expect:0}],js:["function modulo(dividend, divisor) {","  if (typeof dividend !== 'number' || typeof divisor !== 'number') {","    throw new Error('modulo() needs numbers');","  }","  if (divisor === 0) {","    throw new Error('modulo() by zero');","  }","  var result = ((dividend % divisor) + divisor) % divisor;","  return result === 0 ? 0 : result;","}"].join(`
-`),python:e=>Wh("modulo",e[0],e[1],(t,r)=>`${t} % ${r}`)},rp={name:"log",signature:"log(value: number) -> number",summary:"Natural logarithm (base e) of a positive number; zero or negative is an error.",arity:{min:1,max:1},behavior:{description:"Return the natural logarithm (base e) of `value`. `value` must be greater than zero \u2014 zero or a negative raises an error rather than returning -Infinity or NaN as JavaScript would. For base 10 use `log10`, for base 2 use `log2`.",edgeCases:["log(1) = 0","log(2.718281828459045) = 1   // e","log(0) \u2192 error               // not -Infinity","log(-1) \u2192 error              // not NaN"]},conformance:[{args:[1],expect:0},{args:[2.718281828459045],expect:1},{args:[10],expect:2.302585092994046},{args:[100],expect:4.605170185988092},{args:[.5],expect:-.6931471805599453}],js:["function log(value) {","  if (typeof value !== 'number') {","    throw new Error('log() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  if (value <= 0) {","    throw new Error('log() needs a value greater than zero: ' + value);","  }","  return Math.log(value);","}"].join(`
-`),python:e=>he("log",e[0],t=>`__import__('math').log(${t})`)},np={name:"log10",signature:"log10(value: number) -> number",summary:"Base-10 logarithm of a positive number; zero or negative is an error.",arity:{min:1,max:1},behavior:{description:"Return the base-10 logarithm of `value`. `value` must be greater than zero \u2014 zero or a negative raises an error rather than returning -Infinity or NaN. This is Excel's `LOG` with its default base.",edgeCases:["log10(1) = 0","log10(1000) = 3","log10(0.1) = -1","log10(0) \u2192 error"]},conformance:[{args:[1],expect:0},{args:[10],expect:1},{args:[1e3],expect:3},{args:[.1],expect:-1},{args:[1e6],expect:6}],js:["function log10(value) {","  if (typeof value !== 'number') {","    throw new Error('log10() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  if (value <= 0) {","    throw new Error('log10() needs a value greater than zero: ' + value);","  }","  return Math.log10(value);","}"].join(`
-`),python:e=>he("log10",e[0],t=>`__import__('math').log10(${t})`)},ip={name:"log2",signature:"log2(value: number) -> number",summary:"Base-2 logarithm of a positive number; zero or negative is an error.",arity:{min:1,max:1},behavior:{description:"Return the base-2 logarithm of `value`. `value` must be greater than zero \u2014 zero or a negative raises an error rather than returning -Infinity or NaN.",edgeCases:["log2(1) = 0","log2(8) = 3","log2(0.5) = -1","log2(0) \u2192 error"]},conformance:[{args:[1],expect:0},{args:[2],expect:1},{args:[8],expect:3},{args:[1024],expect:10},{args:[.5],expect:-1}],js:["function log2(value) {","  if (typeof value !== 'number') {","    throw new Error('log2() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  if (value <= 0) {","    throw new Error('log2() needs a value greater than zero: ' + value);","  }","  return Math.log2(value);","}"].join(`
-`),python:e=>he("log2",e[0],t=>`__import__('math').log2(${t})`)},op={name:"exp",signature:"exp(value: number) -> number",summary:"e raised to the given power; an overflowing result is an error.",arity:{min:1,max:1},behavior:{description:"Return e raised to the power `value` \u2014 the inverse of `log`. A result too large to represent raises an error rather than returning Infinity, so an overflow cannot flow onward unnoticed.",edgeCases:["exp(0) = 1","exp(1) = 2.718281828459045   // e","exp(1000) \u2192 error            // not Infinity"]},conformance:[{args:[0],expect:1},{args:[1],expect:2.718281828459045},{args:[-1],expect:.36787944117144233},{args:[2],expect:7.38905609893065},{args:[.5],expect:1.6487212707001282}],js:["function exp(value) {","  if (typeof value !== 'number') {","    throw new Error('exp() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  var result = Math.exp(value);","  if (!isFinite(result)) {","    throw new Error('exp() overflowed for ' + value);","  }","  return result;","}"].join(`
-`),python:e=>he("exp",e[0],t=>`__import__('math').exp(${t})`)},ap={name:"trunc",signature:"trunc(value: number) -> number",summary:"Drop the fractional part, rounding toward zero.",arity:{min:1,max:1},behavior:{description:'Return `value` with its fractional part removed, rounding toward ZERO. This is the "chop off the decimals" operation, and it differs from `floor` for negatives: `trunc(-2.7)` is -2 while `floor(-2.7)` is -3. The result is never negative zero.',edgeCases:["trunc(2.7) = 2","trunc(-2.7) = -2     // toward zero, NOT -3 like floor","trunc(-0.5) = 0      // zero, not negative zero"]},conformance:[{args:[2.7],expect:2},{args:[2],expect:2},{args:[0],expect:0},{args:[.9],expect:0},{args:[99.999],expect:99},{args:[-2.7],expect:-2},{args:[-2.1],expect:-2},{args:[-2],expect:-2},{args:[-.5],expect:0},{args:[-.9],expect:0}],js:["function trunc(value) {","  if (typeof value !== 'number') {","    throw new Error('trunc() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  var result = Math.trunc(value);","  return result === 0 ? 0 : result;","}"].join(`
-`),python:e=>he("trunc",e[0],t=>`__import__('math').trunc(${t})`)},sp={name:"sign",signature:"sign(value: number) -> number",summary:"Whether a number is negative (-1), zero (0) or positive (1).",arity:{min:1,max:1},behavior:{description:"Return -1 when `value` is negative, 1 when positive, and 0 when zero. The result is never negative zero.",edgeCases:["sign(-3) = -1","sign(3) = 1","sign(0) = 0","sign(-0.1) = -1"]},conformance:[{args:[-3],expect:-1},{args:[3],expect:1},{args:[0],expect:0},{args:[-.1],expect:-1},{args:[.1],expect:1},{args:[-1e6],expect:-1}],js:["function sign(value) {","  if (typeof value !== 'number') {","    throw new Error('sign() needs a number \u2014 got ' + (value === null || value === undefined ? 'absent' : typeof value));","  }","  if (value > 0) return 1;","  if (value < 0) return -1;","  return 0;","}"].join(`
-`),python:e=>he("sign",e[0],t=>`(1 if ${t} > 0 else (-1 if ${t} < 0 else 0))`)},cp={name:"find",signature:"find(list, field, value) -> item | null",summary:"Return the first item in a list whose named field equals value, or null if none matches.",arity:{min:3,max:3},behavior:{description:"Scan `list` in order and return the FIRST element whose `field` equals `value`. Return null when nothing matches. Absent (null) entries are skipped. First match wins (not last). Returns the item itself, NOT a one-element list \u2014 a documented deviation from FEEL, whose bracket filter always yields a collection. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`. The value must be a primitive or null: matching a field against a record or a list is an ERROR, because the two runtimes disagree about what equality means for one.",edgeCases:['find([{ id: "a" }, { id: "b" }], "id", "b") = { id: "b" }','find([{ id: "a" }], "id", "zzz") = null            // no match','find([], "id", "a") = null                         // empty list','find([{ r: "x", n: 1 }, { r: "x", n: 2 }], "r", "x") = { r: "x", n: 1 } // FIRST, not last','find([{ a: 1 }], "b", null) = null                 // a MISSING field never matches null','find([{ x: 0 }], "x", false) = null                // no coercion: 0 is not false','find(rows, "tags", ["a"]) \u2192 error                  // match on a primitive field']},conformance:[{args:[[{id:"a"},{id:"b"},{id:"c"}],"id","b"],expect:{id:"b"}},{args:[[{id:"a"}],"id","zzz"],expect:null},{args:[[],"id","a"],expect:null},{args:[[{role:"captain",n:1},{role:"captain",n:2}],"role","captain"],expect:{role:"captain",n:1}},{args:[[{code:1},{code:2}],"code",2],expect:{code:2}},{args:[[null,{id:"x"}],"id","x"],expect:{id:"x"}},{args:[[{id:"L1",dep:"AAA"},{id:"L2",dep:"BBB"}],"id","L2"],expect:{id:"L2",dep:"BBB"}},{args:[[{a:1}],"b",null],expect:null},{args:[[{status:null}],"status",null],expect:{status:null}},{args:[[{active:0}],"active",!1],expect:null},{args:[[{active:!1}],"active",!1],expect:{active:!1}}],js:["function find(list, field, value) {",...Z("list","find"),...Xt("value","find",gt),"  for (var i = 0; i < list.length; i = i + 1) {","    var item = list[i];","    if (item === null || item === undefined) continue;","    if (item[field] === value) return item;","  }","  return null;","}"].join(`
-`),python:e=>`(lambda _l, _x: (lambda _q: next((_v for _v in ${V("_l","find")} if _v is not None and ${e[1]} in _v and isinstance(_v[${e[1]}], bool) == isinstance(_q, bool) and _v[${e[1]}] == _q), None))(${Qt("_x","find",gt)}))(${e[0]}, ${e[2]})`,fieldArgs:[{fieldArgIndex:1,listArgIndex:0}]},lp={name:"if_absent",signature:"if_absent(value, fallback) -> value | fallback",summary:'Return value unless it is absent (null); then return fallback. Present-but-empty values (0, "", false) are kept.',arity:{min:2,max:2},behavior:{description:'Return `value` unless it is absent (null) \u2014 then return `fallback`. Absence means ONLY null/absent: a present-but-empty value (0, "", false, an empty list, an empty struct) is a real value and passes straight through. This is null-coalescing, NOT truthiness \u2014 the companion to `find` and other operations that can yield null.',edgeCases:['if_absent("Anna", "Guest") = "Anna"','if_absent(null, "Guest") = "Guest"   // absent \u2192 fallback',"if_absent(0, 5) = 0                   // zero is a real value, NOT absent",'if_absent("", "n/a") = ""             // empty text is a real value','if_absent(find(rules, "role", r), defaultRule) = defaultRule // when nothing matched']},conformance:[{args:["Anna","Guest"],expect:"Anna"},{args:[null,"Guest"],expect:"Guest"},{args:[42,99],expect:42},{args:[0,5],expect:0},{args:["","n/a"],expect:""},{args:[!1,!0],expect:!1},{args:[null,null],expect:null},{args:[null,0],expect:0},{args:[{id:"a"},{}],expect:{id:"a"}},{args:[null,{id:"x"}],expect:{id:"x"}},{args:[[1,2],[]],expect:[1,2]}],js:["function if_absent(value, fallback) {","  return (value === null || value === undefined) ? fallback : value;","}"].join(`
-`),python:e=>`next((_v for _v in (${e[0]},) if _v is not None), ${e[1]})`},up={name:"contains",signature:"contains(list, value) -> boolean",summary:"Return true when the list already holds an element equal to value (strict, no coercion).",arity:{min:2,max:2},behavior:{description:'Return true if any element of `list` equals `value`, false otherwise. Equality is strict and mirrors the `find` built-in: no type coercion (0 is not false, "1" is not 1), text is case-sensitive, and an explicit null value matches a null element. Elements are primitives (text, number, boolean) or null; for record membership use find(list, field, value) \u2014 passing a record or a list AS the value is an ERROR, because the two runtimes disagree about what equality means for one. An empty list \u2014 or an absent (null) one \u2014 returns false.',edgeCases:['contains(["a", "b"], "b") = true','contains([], "a") = false          // empty list','contains(["A"], "a") = false       // case-sensitive',"contains([0], false) = false       // no coercion","contains([1, null, 2], null) = true",'contains(rows, { id: "a" }) \u2192 error // records: use find(rows, "id", "a")']},conformance:[{args:[["a","b","c"],"b"],expect:!0},{args:[["a","b","c"],"z"],expect:!1},{args:[[],"a"],expect:!1},{args:[[1,2,3],2],expect:!0},{args:[[1,2,3],4],expect:!1},{args:[[-1,-5,3],-5],expect:!0},{args:[[1.5,1.05,1.2],1.05],expect:!0},{args:[["A"],"a"],expect:!1},{args:[[0],!1],expect:!1},{args:[[1],!0],expect:!1},{args:[[!1],!1],expect:!0},{args:[[!0,!1],!0],expect:!0},{args:[["1"],1],expect:!1},{args:[[1],"1"],expect:!1},{args:[[1,null,2],null],expect:!0},{args:[[1,2],null],expect:!1},{args:[[null,null],null],expect:!0}],js:["function contains(list, value) {",...Z("list","contains"),...Xt("value","contains",xn),"  for (var i = 0; i < list.length; i = i + 1) {","    if (list[i] === value) return true;","  }","  return false;","}"].join(`
-`),python:e=>`(lambda _l, _x: (lambda _q: any(isinstance(_v, bool) == isinstance(_q, bool) and _v == _q for _v in ${V("_l","contains")}))(${Qt("_x","contains",xn)}))(${e[0]}, ${e[1]})`};function Z(e,t){return[`  if (${e} === null || ${e} === undefined) {`,`    throw new Error('${t}() needs a list \u2014 an absent list is not an empty one; supply it with if_absent(list, [])');`,"  }",`  if (Object.prototype.toString.call(${e}) !== '[object Array]') {`,`    throw new Error('${t}() needs a list');`,"  }"]}function V(e,t){return`(${e} if isinstance(${e}, list) else ${ce(`${t}() needs a list`)})`}function Xt(e,t,r){return[`  if (${e} !== null && ${e} !== undefined && typeof ${e} === 'object') {`,`    throw new Error('${t}() cannot compare a record or a list \u2014 ${r}');`,"  }"]}function Qt(e,t,r){return`(${e} if ${e} is None or isinstance(${e}, (str, int, float, bool)) else ${ce(`${t}() cannot compare a record or a list \u2014 ${r}`)})`}var dp={name:"position_of",signature:"position_of(list, value) -> number",summary:"Position of the first element equal to value (counting from 0), or -1 when it is not there.",arity:{min:2,max:2},behavior:{description:'Return the 0-based position of the FIRST element of `list` that equals `value`, or -1 when no element does. Equality is strict and mirrors `contains`: no type coercion (0 is not false, "1" is not 1), text is case-sensitive, and an explicit null value matches a null element. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`. To test membership use `contains` \u2014 it says what it means; use this when the POSITION is the answer. The value must be a primitive (text, number, boolean) or null: a record or a list is an ERROR, because the two runtimes disagree about what equality means for one.',edgeCases:['position_of(["a", "b", "c"], "b") = 1','position_of(["a"], "zzz") = -1        // not present','position_of([], "a") = -1             // empty list',"position_of([1, 2, 1], 1) = 0         // FIRST match, not last",'position_of(["A"], "a") = -1          // case-sensitive',"position_of([0], false) = -1          // no coercion",'position_of(rows, { id: "a" }) \u2192 error // records: use find(rows, "id", "a")','a miss is -1, and sublist() reads -1 as "from the end" \u2014 never write sublist(l, position_of(l, v)) without checking the position first']},conformance:[{args:[["a","b","c"],"b"],expect:1},{args:[["a","b","c"],"a"],expect:0},{args:[["a","b","c"],"c"],expect:2},{args:[["a","b","c"],"z"],expect:-1},{args:[[],"a"],expect:-1},{args:[[1,2,3],2],expect:1},{args:[[1,2,1],1],expect:0},{args:[[-5,3],-5],expect:0},{args:[[1.5,1.05],1.05],expect:1},{args:[["A"],"a"],expect:-1},{args:[[0],!1],expect:-1},{args:[[1],!0],expect:-1},{args:[[!1],!1],expect:0},{args:[["1"],1],expect:-1},{args:[[1],"1"],expect:-1},{args:[[1,null,2],null],expect:1},{args:[[1,2],null],expect:-1}],js:["function position_of(list, value) {",...Z("list","position_of"),...Xt("value","position_of",xn),"  for (var i = 0; i < list.length; i = i + 1) {","    if (list[i] === value) return i;","  }","  return -1;","}"].join(`
-`),python:e=>`(lambda _l, _x: (lambda _q: next((_i for _i, _v in enumerate(${V("_l","position_of")}) if isinstance(_v, bool) == isinstance(_q, bool) and _v == _q), -1))(${Qt("_x","position_of",xn)}))(${e[0]}, ${e[1]})`},pp={name:"join",signature:"join(list: list of text, separator: text) -> text",summary:"Glue a list of text into one text with a separator between the items; absent entries are skipped.",arity:{min:2,max:2},behavior:{description:'Return the elements of `list` run together with `separator` between each pair. Absent (null) entries are SKIPPED rather than rendered as blanks \u2014 the same kindness `sum` shows gappy data, and it avoids the "a,,c" artifact. An empty list (or an absent one) gives empty text. Every present element must be TEXT: a number or a boolean is an error, never a silent conversion, because JS and Python print numbers differently. An empty text element is a real value and is kept.',edgeCases:['join(["a", "b", "c"], ", ") = "a, b, c"','join(["a"], ", ") = "a"              // no trailing separator','join([], ", ") = ""                  // empty list','join(["a", null, "b"], "; ") = "a; b" // absent skipped, NOT "a; ; b"','join(["", "a"], ",") = ",a"          // empty text is a real value','join([1, 2], ",") \u2192 error            // numbers are not auto-converted']},conformance:[{args:[["a","b","c"],", "],expect:"a, b, c"},{args:[["a"],", "],expect:"a"},{args:[[],", "],expect:""},{args:[["a","b"],""],expect:"ab"},{args:[["Alice","Bob"]," and "],expect:"Alice and Bob"},{args:[["a",null,"b"],"; "],expect:"a; b"},{args:[[null,null],"; "],expect:""},{args:[[null,"a"],"; "],expect:"a"},{args:[[""],","],expect:""},{args:[["","a"],","],expect:",a"},{args:[["a","","b"],"-"],expect:"a--b"},{args:[["too short","not a number"],"; "],expect:"too short; not a number"}],js:["function join(list, separator) {",...Z("list","join"),"  if (typeof separator !== 'string') {","    throw new Error('join() needs a text separator');","  }","  var parts = [];","  for (var i = 0; i < list.length; i = i + 1) {","    var v = list[i];","    if (v === null || v === undefined) continue;","    if (typeof v !== 'string') {","      throw new Error('join() needs a list of text \u2014 got ' + typeof v);","    }","    parts.push(v);","  }","  return parts.join(separator);","}"].join(`
-`),python:e=>`(lambda _l, _s: _s.join([_v for _v in ${V("_l","join")} if _v is not None]))(${e[0]}, ${e[1]})`},mp={name:"concatenate",signature:"concatenate(list_a, list_b) -> list",summary:"Return a new list with the items of the second list after the items of the first; neither input changes.",arity:{min:2,max:2},behavior:{description:"Return a NEW list holding every element of `list_a` in order, followed by every element of `list_b` in order. Neither input list is mutated. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`. Duplicates are kept \u2014 this is not a set union; wrap it in `distinct_values` if you need one. Nested lists are kept as elements, NOT flattened.",edgeCases:["concatenate([1, 2], [3]) = [1, 2, 3]","concatenate([], []) = []","concatenate([1, 2], [2, 3]) = [1, 2, 2, 3] // duplicates kept","concatenate([[1]], [[2]]) = [[1], [2]]     // not flattened","concatenate(null, [1]) \u2192 error             // EITHER operand absent faults","neither input list is mutated"]},conformance:[{args:[[1,2],[3]],expect:[1,2,3]},{args:[[],[]],expect:[]},{args:[[1],[]],expect:[1]},{args:[[],[1]],expect:[1]},{args:[["a"],["b"]],expect:["a","b"]},{args:[[1,2],[2,3]],expect:[1,2,2,3]},{args:[[null],[1]],expect:[null,1]},{args:[[{id:"a"}],[{id:"b"}]],expect:[{id:"a"},{id:"b"}]},{args:[[[1]],[[2]]],expect:[[1],[2]]}],js:["function concatenate(list_a, list_b) {",...Z("list_a","concatenate"),...Z("list_b","concatenate"),"  return list_a.concat(list_b);","}"].join(`
-`),python:e=>`(lambda _f: _f(${e[0]}) + _f(${e[1]}))(lambda _v: ${V("_v","concatenate")})`},fp={name:"append",signature:"append(list, item) -> list",summary:"Return a new list with item added after the last item; the original list does not change.",arity:{min:2,max:2},behavior:{description:"Return a new list: every element of `list` in order, then `item` as one element. Neither argument changes. A list or record item is one element, never flattened; two lists end to end is `concatenate`.",edgeCases:["append([1, 2], 3) = [1, 2, 3]","append([[1]], [3]) = [[1], [3]]  // one element, not flattened","append(null, 1) \u2192 error          // an absent list faults"]},conformance:[{args:[[],1],expect:[1]},{args:[[1,2],3],expect:[1,2,3]},{args:[["a"],"b"],expect:["a","b"]},{args:[[],{id:"a"}],expect:[{id:"a"}]},{args:[[{id:"a"}],{id:"b"}],expect:[{id:"a"},{id:"b"}]},{args:[[[1]],[3]],expect:[[1],[3]]},{args:[[],[]],expect:[[]]},{args:[[1],null],expect:[1,null]},{args:[[],0],expect:[0]},{args:[[],""],expect:[""]},{args:[[],!1],expect:[!1]}],js:["function append(list, item) {",...Z("list","append"),"  return list.concat([item]);","}"].join(`
-`),python:e=>`(lambda _l, _i: ${V("_l","append")} + [_i])(${e[0]}, ${e[1]})`},gp={name:"sublist",signature:"sublist(list, start: number, count?: number) -> list",summary:"Return a new list of count items starting at position start; without count, everything from start onward.",arity:{min:2,max:3},behavior:{description:"Return a NEW list holding `count` elements taken from `list` starting at position `start`. Positions count from 0, so `sublist(l, 0, 3)` is the first three. An ABSENT (null) `start` is an error, not a default of 0 \u2014 a missing position is a missing operand. Omitting `count` \u2014 or passing absent (null) \u2014 takes everything from `start` to the end. A negative `start` counts back from the end, so -1 starts at the last element. A `start` past the end, or a `count` larger than what remains, clamps rather than erroring; a `count` of 0 or less gives an empty list. The input list is not mutated. A fractional `start` or `count` is an error, not a silent truncation.",edgeCases:["sublist([1, 2, 3, 4, 5], 1, 2) = [2, 3]  // 2 items from position 1","sublist([1, 2, 3], 0, 2) = [1, 2]        // the first two","sublist([1, 2, 3], 1) = [2, 3]           // no count \u21D2 the rest","sublist([1, 2, 3], -1) = [3]             // negative start counts back","sublist([1, 2, 3], 1, 100) = [2, 3]      // clamps, does not error","sublist([1, 2, 3], 1, 0) = []            // a count of 0 takes nothing","sublist([1, 2, 3], 0.5) \u2192 error          // whole numbers only","sublist([1, 2, 3], null) \u2192 error         // an absent start is NOT 0",'sublist(l, position_of(l, missing)) = the LAST item \u2014 a -1 miss is a valid "from the end" start here, not an error']},conformance:[{args:[[1,2,3,4,5],1,2],expect:[2,3]},{args:[[1,2,3,4,5],0,2],expect:[1,2]},{args:[[1,2,3,4,5],2,3],expect:[3,4,5]},{args:[[1,2,3],1],expect:[2,3]},{args:[[1,2,3],0],expect:[1,2,3]},{args:[[1,2,3],3],expect:[]},{args:[[1,2,3],5],expect:[]},{args:[[1,2,3],-1],expect:[3]},{args:[[1,2,3],-2],expect:[2,3]},{args:[[1,2,3],-99],expect:[1,2,3]},{args:[[1,2,3],-2,1],expect:[2]},{args:[[1,2,3],0,2],expect:[1,2]},{args:[[1,2,3],1,100],expect:[2,3]},{args:[[1,2,3],1,0],expect:[]},{args:[[1,2,3],1,-1],expect:[]},{args:[[],0],expect:[]},{args:[[],0,5],expect:[]},{args:[["a","b","c"],1,1],expect:["b"]},{args:[[1,2,3],0,null],expect:[1,2,3]},{args:[[{id:"a"},{id:"b"}],1],expect:[{id:"b"}]},{args:[[10,9,8,7,6],0,3],expect:[10,9,8]}],js:["function sublist(list, start, count) {",...Z("list","sublist"),"  var from = start;","  if (typeof from !== 'number' || Math.floor(from) !== from) {","    throw new Error('sublist() needs a whole-number start position');","  }","  if (from < 0) from = Math.max(0, list.length + from);","  if (count === null || count === undefined) return list.slice(from);","  if (typeof count !== 'number' || Math.floor(count) !== count) {","    throw new Error('sublist() needs a whole-number count');","  }","  if (count <= 0) return [];","  return list.slice(from, from + count);","}"].join(`
-`),python:e=>{let t=i=>`(isinstance(${i}, int) and not isinstance(${i}, bool))`;return`(lambda _l, _s, _c: (lambda _g: ${`(lambda _f: _g[_f:] if _c is None else ([] if _c <= 0 else _g[_f:_f + _c]))(max(0, len(_g) + _s) if _s < 0 else _s) if ${t("_s")} and (_c is None or ${t("_c")}) else ${ce("sublist() needs whole-number positions")}`})(${V("_l","sublist")}))(${e[0]}, ${e[1]}, ${e[2]??"None"})`}},hp={name:"find_all",signature:"find_all(list, field, value) -> list",summary:"Return every item in a list whose named field equals value, in their original order.",arity:{min:3,max:3},behavior:{description:"Scan `list` in order and return a NEW list of EVERY element whose `field` equals `value`. Input order is preserved. Nothing matching gives an empty list \u2014 never null, so the result is always safe to pass to `length`, `sum` or `first`. Absent (null) entries are skipped. Equality is strict, exactly as in `find`: a missing field never matches null, and there is no coercion between 0 and false. The value must be a primitive or null \u2014 matching against a record or a list is an ERROR.",edgeCases:['find_all([{ r: "x" }, { r: "y" }, { r: "x" }], "r", "x") = [{ r: "x" }, { r: "x" }]','find_all([{ id: "a" }], "id", "zzz") = []   // no match \u21D2 EMPTY LIST, not null','find_all([], "id", "a") = []','find_all([{ a: 1 }], "b", null) = []        // a MISSING field never matches null','find_all(rows, "tags", ["a"]) \u2192 error       // match on a primitive field',"length(find_all(l, f, v)) is the same as count_where(l, f, v)"]},conformance:[{args:[[{id:"a"},{id:"b"},{id:"a"}],"id","a"],expect:[{id:"a"},{id:"a"}]},{args:[[{id:"a"}],"id","zzz"],expect:[]},{args:[[],"id","a"],expect:[]},{args:[[{id:"a"}],"id","a"],expect:[{id:"a"}]},{args:[[{r:"x",n:1},{r:"y",n:2},{r:"x",n:3}],"r","x"],expect:[{r:"x",n:1},{r:"x",n:3}]},{args:[[{code:1},{code:2}],"code",2],expect:[{code:2}]},{args:[[null,{id:"x"}],"id","x"],expect:[{id:"x"}]},{args:[[{a:1}],"b",null],expect:[]},{args:[[{status:null}],"status",null],expect:[{status:null}]},{args:[[{active:0}],"active",!1],expect:[]},{args:[[{active:!1}],"active",!1],expect:[{active:!1}]}],js:["function find_all(list, field, value) {",...Z("list","find_all"),...Xt("value","find_all",gt),"  var result = [];","  for (var i = 0; i < list.length; i = i + 1) {","    var item = list[i];","    if (item === null || item === undefined) continue;","    if (item[field] === value) result.push(item);","  }","  return result;","}"].join(`
-`),python:e=>`(lambda _l, _x: (lambda _q: [_v for _v in ${V("_l","find_all")} if _v is not None and ${e[1]} in _v and isinstance(_v[${e[1]}], bool) == isinstance(_q, bool) and _v[${e[1]}] == _q])(${Qt("_x","find_all",gt)}))(${e[0]}, ${e[2]})`,fieldArgs:[{fieldArgIndex:1,listArgIndex:0}]},yp={name:"count_where",signature:"count_where(list, field, value) -> number",summary:"How many items in a list have the named field equal to value; 0 when none do.",arity:{min:3,max:3},behavior:{description:"Return how many elements of `list` have `field` equal to `value`. Nothing matching gives 0. Absent (null) entries are skipped. Equality is strict, exactly as in `find` and `find_all`, and the value must likewise be a primitive or null \u2014 a record or a list is an ERROR. Always equal to `length(find_all(list, field, value))`.",edgeCases:['count_where([{ r: "x" }, { r: "y" }, { r: "x" }], "r", "x") = 2','count_where([{ id: "a" }], "id", "zzz") = 0   // no match','count_where([], "id", "a") = 0','count_where([{ a: 1 }], "b", null) = 0        // a MISSING field never matches null','count_where(rows, "tags", ["a"]) \u2192 error      // match on a primitive field']},conformance:[{args:[[{id:"a"},{id:"b"},{id:"a"}],"id","a"],expect:2},{args:[[{id:"a"}],"id","zzz"],expect:0},{args:[[],"id","a"],expect:0},{args:[[{id:"a"}],"id","a"],expect:1},{args:[[{r:"x",n:1},{r:"y",n:2},{r:"x",n:3}],"r","x"],expect:2},{args:[[{code:1},{code:2}],"code",2],expect:1},{args:[[null,{id:"x"}],"id","x"],expect:1},{args:[[null,null],"id","x"],expect:0},{args:[[{a:1}],"b",null],expect:0},{args:[[{status:null}],"status",null],expect:1},{args:[[{active:0}],"active",!1],expect:0},{args:[[{active:!1}],"active",!1],expect:1}],js:["function count_where(list, field, value) {",...Z("list","count_where"),...Xt("value","count_where",gt),"  var total = 0;","  for (var i = 0; i < list.length; i = i + 1) {","    var item = list[i];","    if (item === null || item === undefined) continue;","    if (item[field] === value) total = total + 1;","  }","  return total;","}"].join(`
-`),python:e=>`(lambda _l, _x: (lambda _q: sum(1 for _v in ${V("_l","count_where")} if _v is not None and ${e[1]} in _v and isinstance(_v[${e[1]}], bool) == isinstance(_q, bool) and _v[${e[1]}] == _q))(${Qt("_x","count_where",gt)}))(${e[0]}, ${e[2]})`,fieldArgs:[{fieldArgIndex:1,listArgIndex:0}]},vp={name:"first",signature:"first(list) -> item | null",summary:"The first item of a list, or null when the list is empty or absent.",arity:{min:1,max:1},behavior:{description:"Return the element at position 0 of `list`, or null when the list is empty or absent. Position is structural: if the first element is itself absent (null), that null is the answer \u2014 this does not scan forward for the first present value. Never errors on an empty list, so it pairs with `if_absent`.",edgeCases:["first([1, 2, 3]) = 1","first([]) = null              // empty \u21D2 null, not an error",'first([null, "a"]) = null     // structural: position 0 IS absent',"first([0]) = 0                // zero is a real value","first(find_all(l, f, v)) is the same as find(l, f, v)"]},conformance:[{args:[[1,2,3]],expect:1},{args:[["a"]],expect:"a"},{args:[[]],expect:null},{args:[[null,"a"]],expect:null},{args:[[0]],expect:0},{args:[[!1]],expect:!1},{args:[[""]],expect:""},{args:[[{id:"a"},{id:"b"}]],expect:{id:"a"}},{args:[[[1,2],[3]]],expect:[1,2]}],js:["function first(list) {",...Z("list","first"),"  if (list.length === 0) return null;","  var v = list[0];","  return v === undefined ? null : v;","}"].join(`
-`),python:e=>`(lambda _l: (lambda _g: _g[0] if len(_g) > 0 else None)(${V("_l","first")}))(${e[0]})`},bp={name:"last",signature:"last(list) -> item | null",summary:"The last item of a list, or null when the list is empty or absent.",arity:{min:1,max:1},behavior:{description:"Return the final element of `list`, or null when the list is empty or absent. Position is structural: if the last element is itself absent (null), that null is the answer. Replaces the `list[length(list) - 1]` index arithmetic and its off-by-one. Never errors on an empty list, so it pairs with `if_absent`.",edgeCases:["last([1, 2, 3]) = 3","last([]) = null               // empty \u21D2 null, not an error",'last(["a", null]) = null      // structural: the last position IS absent',"last([0]) = 0                 // zero is a real value","last(sort(scores)) is the largest score"]},conformance:[{args:[[1,2,3]],expect:3},{args:[["a"]],expect:"a"},{args:[[]],expect:null},{args:[["a",null]],expect:null},{args:[[0]],expect:0},{args:[[!1]],expect:!1},{args:[[""]],expect:""},{args:[[{id:"a"},{id:"b"}]],expect:{id:"b"}},{args:[[[1],[2,3]]],expect:[2,3]}],js:["function last(list) {",...Z("list","last"),"  if (list.length === 0) return null;","  var v = list[list.length - 1];","  return v === undefined ? null : v;","}"].join(`
-`),python:e=>`(lambda _l: (lambda _g: _g[-1] if len(_g) > 0 else None)(${V("_l","last")}))(${e[0]})`},xp={name:"reverse",signature:"reverse(list) -> list",summary:"Return a new list with the items in the opposite order; the input list is left unchanged.",arity:{min:1,max:1},behavior:{description:"Return a NEW list holding the elements of `list` in the opposite order. The input list is NOT mutated \u2014 unlike the host `.reverse()`, which reverses in place and would corrupt every other reference to the same list. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`. This is not the same as sorting descending: the existing order is reversed, whatever it was.",edgeCases:["reverse([1, 2, 3]) = [3, 2, 1]","reverse([]) = []","reverse([5]) = [5]","reverse([3, 1, 2]) = [2, 1, 3] // NOT sorted \u2014 the order is reversed","the input list is not mutated"]},conformance:[{args:[[1,2,3]],expect:[3,2,1]},{args:[[]],expect:[]},{args:[[5]],expect:[5]},{args:[[1,1,2]],expect:[2,1,1]},{args:[["a","b"]],expect:["b","a"]},{args:[[3,1,2]],expect:[2,1,3]},{args:[[1,null,2]],expect:[2,null,1]},{args:[[{id:"a"},{id:"b"}]],expect:[{id:"b"},{id:"a"}]}],js:["function reverse(list) {",...Z("list","reverse"),"  return list.slice().reverse();","}"].join(`
-`),python:e=>`(lambda _l: ${V("_l","reverse")}[::-1])(${e[0]})`},_p={name:"distinct_values",signature:"distinct_values(list) -> list",summary:"Return a new list with repeats removed, keeping the first occurrence of each value in order.",arity:{min:1,max:1},behavior:{description:'Return a NEW list holding each distinct element of `list` once, in the order of its FIRST occurrence. The input list is not mutated. Equality is strict and mirrors `contains`: no coercion (0 is not false, "1" is not 1), text is case-sensitive, and repeated absent (null) entries collapse to one. Elements must be primitives (text, number, boolean) or null: a record or a nested list is an ERROR, because JS compares records by reference and Python by value and no single answer could be pinned. To dedupe records, extract the key first with `values_of`.',edgeCases:["distinct_values([1, 2, 2, 3]) = [1, 2, 3]","distinct_values([3, 1, 3, 1]) = [3, 1]     // FIRST occurrence order, not sorted","distinct_values([]) = []",'distinct_values(["A", "a"]) = ["A", "a"]   // case-sensitive',"distinct_values([0, false]) = [0, false]   // no coercion","distinct_values([null, null, 1]) = [null, 1]",'distinct_values([{ id: "a" }]) \u2192 error     // records: dedupe values_of(l, "id")']},conformance:[{args:[[1,2,2,3]],expect:[1,2,3]},{args:[[]],expect:[]},{args:[[5]],expect:[5]},{args:[[1,2,3]],expect:[1,2,3]},{args:[[3,1,3,1]],expect:[3,1]},{args:[[7,7,7]],expect:[7]},{args:[["a","a","b"]],expect:["a","b"]},{args:[["A","a"]],expect:["A","a"]},{args:[[0,!1]],expect:[0,!1]},{args:[[1,!0]],expect:[1,!0]},{args:[["1",1]],expect:["1",1]},{args:[[!1,!1]],expect:[!1]},{args:[[null,null,1]],expect:[null,1]},{args:[[-1,-1,2]],expect:[-1,2]},{args:[[1.5,1.5,1.05]],expect:[1.5,1.05]}],js:["function distinct_values(list) {",...Z("list","distinct_values"),"  var result = [];","  for (var i = 0; i < list.length; i = i + 1) {","    var v = list[i];","    if (v !== null && v !== undefined && typeof v === 'object') {","      throw new Error('distinct_values() needs a list of primitive values \u2014 to dedupe records, extract a key first with values_of()');","    }","    var seen = false;","    for (var j = 0; j < result.length; j = j + 1) {","      if (result[j] === v) { seen = true; break; }","    }","    if (!seen) result.push(v);","  }","  return result;","}"].join(`
-`),python:e=>`(lambda _l: (lambda _g: [_v for _i, _v in enumerate(_g) if not any(isinstance(_g[_j], bool) == isinstance(_v, bool) and _g[_j] == _v for _j in range(_i))] if all(_v is None or isinstance(_v, (str, int, float, bool)) for _v in _g) else ${ce("distinct_values() needs a list of primitive values \u2014 to dedupe records, extract a key first with values_of()")})(${V("_l","distinct_values")}))(${e[0]})`},$p={name:"values_of",signature:"values_of(list, field) -> list",summary:"Return the value of the named field from every record in a list, in order.",arity:{min:2,max:2},behavior:{description:"Return a NEW list holding `field` read from each element of `list`, in the same order and with the same number of entries. An element that is absent (null), or that has no such field, contributes null \u2014 the output stays positionally aligned with the input rather than silently shrinking. Elements must be records; a number or a text element is an error, because reading a field off one means nothing. An ABSENT list is not an empty one: it faults (spec \xA710.1.4) \u2014 supply it with `if_absent(list, [])`.",edgeCases:['values_of([{ id: "a" }, { id: "b" }], "id") = ["a", "b"]','values_of([], "id") = []','values_of([{ a: 1 }, { b: 2 }], "a") = [1, null]  // missing field \u21D2 null','values_of([null, { id: "x" }], "id") = [null, "x"] // aligned, not shortened','sum(values_of(items, "amount")) totals a field across a list','values_of([1, 2], "id") \u2192 error            // elements must be records']},conformance:[{args:[[{id:"a"},{id:"b"}],"id"],expect:["a","b"]},{args:[[],"id"],expect:[]},{args:[[{id:"a"}],"id"],expect:["a"]},{args:[[{a:1},{b:2}],"a"],expect:[1,null]},{args:[[null,{id:"x"}],"id"],expect:[null,"x"]},{args:[[{n:0}],"n"],expect:[0]},{args:[[{f:!1}],"f"],expect:[!1]},{args:[[{v:null}],"v"],expect:[null]},{args:[[{id:"a",x:1},{id:"b",x:2}],"x"],expect:[1,2]},{args:[[{amount:10},{amount:5}],"amount"],expect:[10,5]},{args:[[{tags:["a"]}],"tags"],expect:[["a"]]}],js:["function values_of(list, field) {",...Z("list","values_of"),"  var result = [];","  for (var i = 0; i < list.length; i = i + 1) {","    var item = list[i];","    if (item === null || item === undefined) { result.push(null); continue; }","    if (Object.prototype.toString.call(item) !== '[object Object]') {","      throw new Error('values_of() needs a list of records');","    }","    var v = item[field];","    result.push(v === undefined ? null : v);","  }","  return result;","}"].join(`
-`),python:e=>`(lambda _l: [(None if _v is None else (_v.get(${e[1]}) if isinstance(_v, dict) else ${ce("values_of() needs a list of records")})) for _v in ${V("_l","values_of")}])(${e[0]})`,fieldArgs:[{fieldArgIndex:1,listArgIndex:0}]},Tp={name:"average",signature:"average(list: list of number, fallback?: number) -> number",summary:"Mean of a list of numbers (absent entries skipped). Empty list returns the fallback, or errors if none is given.",arity:{min:1,max:2},behavior:{description:"Return the mean of the numbers in `list` \u2014 their total divided by HOW MANY WERE COUNTED. Absent (null) entries are skipped and are not counted in the divisor, so average([1, null, 3]) is 2, not 1.33. If the list holds no numbers at all, return `fallback` when supplied, otherwise raise an error \u2014 never NaN and never null, because NaN would propagate silently through every downstream comparison. A non-number element is an error.",edgeCases:["average([1, 2, 3]) = 2","average([1, 2]) = 1.5","average([1, null, 3]) = 2   // absent skipped AND not counted (not 1.33)","average([], 0) = 0          // fallback","average([]) \u2192 error         // no fallback \u2014 never NaN"]},conformance:[{args:[[1,2,3]],expect:2},{args:[[2,4]],expect:3},{args:[[5]],expect:5},{args:[[1,2]],expect:1.5},{args:[[7,7,7]],expect:7},{args:[[-1,1]],expect:0},{args:[[-5,-1,-3]],expect:-3},{args:[[1.5,2.5]],expect:2},{args:[[0,0]],expect:0},{args:[[1,null,3]],expect:2},{args:[[null,4,null]],expect:4},{args:[[],0],expect:0},{args:[[null,null],-1],expect:-1}],js:["function average(list) {",...Z("list","average"),"  var total = 0;","  var counted = 0;","  for (var i = 0; i < list.length; i = i + 1) {","    var v = list[i];","    if (v === null || v === undefined) continue;","    if (typeof v !== 'number') {","      throw new Error('average() needs a list of numbers \u2014 got ' + typeof v);","    }","    total = total + v;","    counted = counted + 1;","  }","  if (counted > 0) return total / counted;","  if (arguments.length > 1) return arguments[1];","  throw new Error('average() of an empty list \u2014 pass a fallback: average(list, fallback)');","}"].join(`
-`),python:e=>{let t=e[1]!==void 0?e[1]:ce("average() of an empty list \u2014 pass a fallback"),r=`[_v for _v in ${V("_l","average")} if _v is not None]`;return`(lambda _l: (lambda _n: (${`(sum(_n) / len(_n)) if all(isinstance(_x, (int, float)) and not isinstance(_x, bool) for _x in _n) else ${ce("average() needs a list of numbers")}`}) if _n else (${t}))(${r}))(${e[0]})`}},Pe=e=>`  if (${e.map(t=>`${t} === null || ${t} === undefined`).join(" || ")}) return null;`,je=["  function toIso(x) {",'    if (x === null || x === undefined || typeof x === "string") return x;',"    var yy = x.getUTCFullYear(), mm = x.getUTCMonth() + 1, dd = x.getUTCDate();",'    return ("000" + yy).slice(-4) + "-" + ("0" + mm).slice(-2) + "-" + ("0" + dd).slice(-2);',"  }"],Rp=["  function toDays(s) {","    var yy = +s.slice(0, 4), mm = +s.slice(5, 7), dd = +s.slice(8, 10);","    yy = yy - (mm <= 2 ? 1 : 0);","    var era = Math.floor(yy / 400);","    var yoe = yy - era * 400;","    var doy = Math.floor((153 * (mm + (mm > 2 ? -3 : 9)) + 2) / 5) + dd - 1;","    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;","    return era * 146097 + doe - 719468;","  }"],Gh=['  function pad2(n) { return ("0" + n).slice(-2); }','  function pad4(n) { return ("000" + n).slice(-4); }',"  function fromDays(z) {","    z = z + 719468;","    var era = Math.floor(z / 146097);","    var doe = z - era * 146097;","    var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);","    var yy = yoe + era * 400;","    var doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));","    var mp = Math.floor((5 * doy + 2) / 153);","    var dd = doy - Math.floor((153 * mp + 2) / 5) + 1;","    var mm = mp + (mp < 10 ? 3 : -9);","    yy = yy + (mm <= 2 ? 1 : 0);",'    return pad4(yy) + "-" + pad2(mm) + "-" + pad2(dd);',"  }"],Kh=["  function daysInMonth(yy, mm) {","    var leap = (yy % 4 === 0 && yy % 100 !== 0) || yy % 400 === 0;","    return [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mm - 1];","  }"],Op=(e,t)=>[`function ${e}(d, iso) {`,...je,"  d = toIso(d);",Pe(["d","iso"]),"  var m = /^P(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)W)?(?:(\\d+)D)?$/.exec(iso);","  if (!m || (!m[1] && !m[2] && !m[3] && !m[4])) return null;","  var years = +(m[1] || 0), months = +(m[2] || 0), weeks = +(m[3] || 0), days = +(m[4] || 0);",...Rp,...Gh,...Kh,"  var y = +d.slice(0, 4), mo = +d.slice(5, 7), dd = +d.slice(8, 10);",`  var absMonth = (mo - 1) + ${t} * (years * 12 + months);`,"  var ny = y + Math.floor(absMonth / 12);","  var nm0 = absMonth - Math.floor(absMonth / 12) * 12;","  var nd = Math.min(dd, daysInMonth(ny, nm0 + 1));",'  var base = pad4(ny) + "-" + pad2(nm0 + 1) + "-" + pad2(nd);',`  return fromDays(toDays(base) + ${t} * (weeks * 7 + days));`,"}"].join(`
-`),Ap=(e,t)=>{let r=t===1?"1":"(-1)";return`(lambda _d,_iso: None if _d is None or _iso is None else (lambda _m: None if _m is None or not any(_m.groups()) else (lambda _y,_dd,_abs: (lambda _ny,_nm0: (__import__('datetime').date(_ny,_nm0+1,min(_dd,[31,(29 if (_ny%4==0 and _ny%100!=0) or _ny%400==0 else 28),31,30,31,30,31,31,30,31,30,31][_nm0]))+__import__('datetime').timedelta(days=${r}*(int(_m.group(3) or 0)*7+int(_m.group(4) or 0)))).isoformat())(_y+(_abs//12),_abs-(_abs//12)*12))(int(_d[0:4]),int(_d[8:10]),(int(_d[5:7])-1)+${r}*(int(_m.group(1) or 0)*12+int(_m.group(2) or 0))))(__import__('re').fullmatch(r'P(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)W)?(?:(\\d+)D)?',_iso)))(${e[0]}, ${e[1]})`},wp={name:"is_before",signature:"is_before(a: date, b: date) -> boolean",summary:"True if date `a` is strictly before date `b`; null if either is absent.",arity:{min:2,max:2},behavior:{description:'Return true if `a` is a strictly earlier calendar day than `b`. Dates are zoneless ISO "YYYY-MM-DD" values, so same-format comparison is chronological. If EITHER operand is absent (null), return null (FEEL null-propagation) \u2014 not false.',edgeCases:['is_before("2020-01-01", "2020-01-02") = true','is_before("2020-01-01", "2020-01-01") = false   // strict','is_before("1999-12-31", "2000-01-01") = true','is_before(null, "2020-01-01") = null            // absent propagates']},conformance:[{args:["2020-01-01","2020-01-02"],expect:!0},{args:["2020-01-02","2020-01-01"],expect:!1},{args:["2020-01-01","2020-01-01"],expect:!1},{args:["1999-12-31","2000-01-01"],expect:!0},{args:[null,"2020-01-01"],expect:null},{args:["2020-01-01",null],expect:null}],js:["function is_before(a, b) {",...je,"  a = toIso(a);","  b = toIso(b);",Pe(["a","b"]),"  return a < b;","}"].join(`
-`),python:e=>`(lambda _a,_b: None if _a is None or _b is None else _a < _b)(${e[0]}, ${e[1]})`},Sp={name:"is_after",signature:"is_after(a: date, b: date) -> boolean",summary:"True if date `a` is strictly after date `b`; null if either is absent.",arity:{min:2,max:2},behavior:{description:"Return true if `a` is a strictly later calendar day than `b`. If EITHER operand is absent (null), return null (FEEL null-propagation) \u2014 not false.",edgeCases:['is_after("2020-01-02", "2020-01-01") = true','is_after("2020-01-01", "2020-01-01") = false   // strict','is_after("2000-01-01", "1999-12-31") = true','is_after(null, "2020-01-01") = null']},conformance:[{args:["2020-01-02","2020-01-01"],expect:!0},{args:["2020-01-01","2020-01-02"],expect:!1},{args:["2020-01-01","2020-01-01"],expect:!1},{args:["2000-01-01","1999-12-31"],expect:!0},{args:[null,"2020-01-01"],expect:null}],js:["function is_after(a, b) {",...je,"  a = toIso(a);","  b = toIso(b);",Pe(["a","b"]),"  return a > b;","}"].join(`
-`),python:e=>`(lambda _a,_b: None if _a is None or _b is None else _a > _b)(${e[0]}, ${e[1]})`},Ip={name:"is_same_date",signature:"is_same_date(a: date, b: date) -> boolean",summary:"True if `a` and `b` are the same calendar day; null if either is absent.",arity:{min:2,max:2},behavior:{description:"Return true if `a` and `b` are the same calendar day. Normalized ISO strings, so this is exact string equality. If EITHER operand is absent (null), return null.",edgeCases:['is_same_date("2020-06-15", "2020-06-15") = true','is_same_date("2020-06-15", "2020-06-16") = false','is_same_date(null, "2020-01-01") = null']},conformance:[{args:["2020-06-15","2020-06-15"],expect:!0},{args:["2020-06-15","2020-06-16"],expect:!1},{args:[null,"2020-01-01"],expect:null},{args:["2020-01-01",null],expect:null}],js:["function is_same_date(a, b) {",...je,"  a = toIso(a);","  b = toIso(b);",Pe(["a","b"]),"  return a === b;","}"].join(`
-`),python:e=>`(lambda _a,_b: None if _a is None or _b is None else _a == _b)(${e[0]}, ${e[1]})`},zp={name:"days_between",signature:"days_between(a: date, b: date) -> number",summary:"Signed whole days from `a` to `b` (positive when `b` is later); null if either is absent.",arity:{min:2,max:2},behavior:{description:"Return the signed number of whole calendar days from `a` to `b`: positive when `b` is later, negative when earlier, 0 when equal. If EITHER operand is absent (null), return null.",edgeCases:['days_between("2020-01-01", "2020-01-11") = 10','days_between("2020-01-11", "2020-01-01") = -10   // signed','days_between("2000-02-28", "2000-03-01") = 2     // 2000 IS a leap year','days_between("1900-02-28", "1900-03-01") = 1     // 1900 is NOT','days_between(null, "2020-01-01") = null']},conformance:[{args:["2020-01-01","2020-01-11"],expect:10},{args:["2020-01-11","2020-01-01"],expect:-10},{args:["2020-01-01","2020-01-01"],expect:0},{args:["2000-02-28","2000-03-01"],expect:2},{args:["1900-02-28","1900-03-01"],expect:1},{args:["2019-01-01","2020-01-01"],expect:365},{args:["2020-01-01","2021-01-01"],expect:366},{args:["1969-12-01","1970-01-15"],expect:45},{args:[null,"2020-01-01"],expect:null},{args:["2020-01-01",null],expect:null}],js:["function days_between(a, b) {",...je,"  a = toIso(a);","  b = toIso(b);",Pe(["a","b"]),...Rp,"  return toDays(b) - toDays(a);","}"].join(`
-`),python:e=>`(lambda _a,_b: None if _a is None or _b is None else (__import__('datetime').date.fromisoformat(_b) - __import__('datetime').date.fromisoformat(_a)).days)(${e[0]}, ${e[1]})`},kp={name:"add_duration",signature:"add_duration(d: date, iso: duration) -> date",summary:"Date `d` shifted forward by an ISO-8601 date-part duration (PnYnMnWnD); null on absent or malformed input.",arity:{min:2,max:2},behavior:{description:'Return `d` shifted forward by an ISO-8601 duration. Only the DATE portion is accepted (P[n]Y[n]M[n]W[n]D); any time component (a "T\u2026"), or an empty "P", returns null. Years/months are applied first and clamped to the end of the target month, THEN whole days (weeks expand x7) \u2014 FEEL/ISO order of operations. Absent (null) `d` or `iso` returns null.',edgeCases:['add_duration("2020-01-15", "P10D") = "2020-01-25"','add_duration("2020-01-31", "P1M") = "2020-02-29"    // clamp to end-of-month (leap)','add_duration("2020-01-31", "P1M1D") = "2020-03-01"  // Y/M first (\u219202-29), then +1 day','add_duration("2020-02-29", "P1Y") = "2021-02-28"    // leap day clamps','add_duration("2020-01-01", "P1DT12H") = null        // time component rejected']},conformance:[{args:["2020-01-15","P10D"],expect:"2020-01-25"},{args:["2020-01-31","P1M"],expect:"2020-02-29"},{args:["2021-01-31","P1M"],expect:"2021-02-28"},{args:["2020-01-31","P1M1D"],expect:"2020-03-01"},{args:["2020-02-28","P1D"],expect:"2020-02-29"},{args:["2021-02-28","P1D"],expect:"2021-03-01"},{args:["2026-01-01","P2W"],expect:"2026-01-15"},{args:["2020-02-29","P1Y"],expect:"2021-02-28"},{args:["2020-01-01","P1Y2M10D"],expect:"2021-03-11"},{args:["2020-01-01","P1DT12H"],expect:null},{args:["2020-01-01","P"],expect:null},{args:[null,"P1D"],expect:null},{args:["2020-01-01",null],expect:null}],js:Op("add_duration",1),python:e=>Ap(e,1)},Ep={name:"subtract_duration",signature:"subtract_duration(d: date, iso: duration) -> date",summary:"Date `d` shifted backward by an ISO-8601 date-part duration (PnYnMnWnD); null on absent or malformed input.",arity:{min:2,max:2},behavior:{description:'Return `d` shifted backward by an ISO-8601 duration. Same rules as add_duration: date-portion only (a time "T\u2026", or empty "P", returns null); years/months first with end-of-month clamp, then whole days. Absent (null) `d` or `iso` returns null.',edgeCases:['subtract_duration("2020-01-25", "P10D") = "2020-01-15"','subtract_duration("2021-02-28", "P1Y") = "2020-02-28"','subtract_duration("2020-03-31", "P1M") = "2020-02-29"  // clamp to end-of-month','subtract_duration("1970-01-10", "P20D") = "1969-12-21" // crosses the epoch cleanly']},conformance:[{args:["2020-01-25","P10D"],expect:"2020-01-15"},{args:["2021-02-28","P1Y"],expect:"2020-02-28"},{args:["2020-03-31","P1M"],expect:"2020-02-29"},{args:["1970-01-10","P20D"],expect:"1969-12-21"},{args:["2020-01-01","P1DT12H"],expect:null},{args:[null,"P1D"],expect:null},{args:["2020-01-01",null],expect:null}],js:Op("subtract_duration",-1),python:e=>Ap(e,-1)},Np={name:"year_of",signature:"year_of(d: date) -> number",summary:"Calendar year of a date; null if absent.",arity:{min:1,max:1},behavior:{description:"Return the calendar year of `d` as a number. Absent (null) returns null.",edgeCases:['year_of("2026-03-09") = 2026',"year_of(null) = null"]},conformance:[{args:["2026-03-09"],expect:2026},{args:["0001-01-01"],expect:1},{args:[null],expect:null}],js:["function year_of(d) {",...je,"  d = toIso(d);",Pe(["d"]),"  return +d.slice(0, 4);","}"].join(`
-`),python:e=>`(lambda _d: None if _d is None else int(_d[0:4]))(${e[0]})`},Dp={name:"month_of",signature:"month_of(d: date) -> number",summary:"Month of a date, 1-12 (January is 1); null if absent.",arity:{min:1,max:1},behavior:{description:"Return the month of `d` as a number in 1-12 \u2014 1-based (January is 1), following FEEL, NOT JavaScript `getMonth()` which is 0-based. Absent (null) returns null.",edgeCases:['month_of("2026-03-09") = 3    // 1-based: March is 3, not 2','month_of("2026-12-31") = 12',"month_of(null) = null"]},conformance:[{args:["2026-03-09"],expect:3},{args:["2026-12-31"],expect:12},{args:[null],expect:null}],js:["function month_of(d) {",...je,"  d = toIso(d);",Pe(["d"]),"  return +d.slice(5, 7);","}"].join(`
-`),python:e=>`(lambda _d: None if _d is None else int(_d[5:7]))(${e[0]})`},Cp={name:"day_of",signature:"day_of(d: date) -> number",summary:"Day-of-month of a date, 1-31; null if absent.",arity:{min:1,max:1},behavior:{description:"Return the day-of-month of `d` as a number in 1-31. Absent (null) returns null.",edgeCases:['day_of("2026-03-09") = 9','day_of("2026-03-31") = 31',"day_of(null) = null"]},conformance:[{args:["2026-03-09"],expect:9},{args:["2026-03-31"],expect:31},{args:[null],expect:null}],js:["function day_of(d) {",...je,"  d = toIso(d);",Pe(["d"]),"  return +d.slice(8, 10);","}"].join(`
-`),python:e=>`(lambda _d: None if _d is None else int(_d[8:10]))(${e[0]})`},Va=new Map([[Bd.name,Bd],[Jd.name,Jd],[qd.name,qd],[Wd.name,Wd],[Gd.name,Gd],[Kd.name,Kd],[Yd.name,Yd],[Hd.name,Hd],[Xd.name,Xd],[Qd.name,Qd],[ep.name,ep],[tp.name,tp],[rp.name,rp],[np.name,np],[ip.name,ip],[op.name,op],[ap.name,ap],[sp.name,sp],[cp.name,cp],[lp.name,lp],[up.name,up],[dp.name,dp],[pp.name,pp],[mp.name,mp],[fp.name,fp],[gp.name,gp],[hp.name,hp],[yp.name,yp],[vp.name,vp],[bp.name,bp],[xp.name,xp],[_p.name,_p],[$p.name,$p],[Tp.name,Tp],[wp.name,wp],[Sp.name,Sp],[Ip.name,Ip],[zp.name,zp],[kp.name,kp],[Ep.name,Ep],[Np.name,Np],[Dp.name,Dp],[Cp.name,Cp]]),Bw=[...Va.keys()],Jw=[...Va.values()].map(e=>e.js).join(`
+      `);
+      } else zo ? (T.write(`
+        if (${R}.issues.length) {${J(R, oe)}
+        }
+      `), yn === "defaulted" ? T.write(`newResult[${oe}] = ${R}.value;`) : T.write(`
+        if (${R}.value !== undefined || ${gn}) {
+          newResult[${oe}] = ${R}.value;
+        }
+      `)) : T.write(`
+        const ${R}_present = ${gn};
+        if (${R}.issues.length) {${J(R, oe)}
+        }
+        if (!${R}_present && !${R}.issues.length) {
+          payload.issues.push({
+            code: "invalid_type",
+            expected: "nonoptional",
+            input: undefined,
+            path: [${oe}]
+          });
+          if (ctx && ctx.abortEarly) {
+            payload.value = newResult;
+            return payload;
+          }
+        }
 
-`),Yh=[...Va.values()].map(e=>[e,new RegExp(`(^|[^\\w$.])${e.name}\\s*\\(`)]);function Fa(e){return Yh.filter(([,r])=>r.test(e)).map(([r])=>r.js).join(`
+        if (${R}_present) {
+          newResult[${oe}] = ${R}.value;
+        }
 
-`)}var Hh=Object.create(null,{and:{value:"&&",enumerable:!0},or:{value:"||",enumerable:!0},not:{value:"!",enumerable:!0},is:{value:"===",enumerable:!0},isnt:{value:"!==",enumerable:!0},absent:{value:"null",enumerable:!0}}),Xh=new Set(["!"]);function Ba(e){if(!e)return e;let t=[],r=0;for(;r<e.length;){let n=e[r];if(n==='"'||n==="'"||n==="`"){let i=Qh(e,r);t.push(i.value),r=i.end;continue}if(n==="/"&&ty(e,r)){let i=ry(e,r);t.push(i.value),r=i.end;continue}if(/[a-zA-Z]/.test(n)){let i=ey(e,r),o=i.value,a=i.start===0||!_n(e[i.start-1]),s=i.end>=e.length||!_n(e[i.end]);if(a&&s){let c=Hh[o];if(c!==void 0){if(t.push(c),r=i.end,Xh.has(c))for(;r<e.length&&/\s/.test(e[r]);)r++;continue}}t.push(o),r=i.end;continue}t.push(n),r++}return t.join("")}function _n(e){return e?/[a-zA-Z0-9_$]/.test(e):!1}function Qh(e,t){let r=e[t],n=r,i=t+1;for(;i<e.length;){let o=e[i];if(o==="\\"&&i+1<e.length){n+=o+e[i+1],i+=2;continue}if(o===r){n+=o,i++;break}if(r==="`"&&o==="$"&&e[i+1]==="{"){n+=o,i++;let a=0;for(;i<e.length;){let s=e[i];if(n+=s,s==="{"&&a++,s==="}"&&(a--,a===0)){i++;break}i++}continue}n+=o,i++}return{value:n,end:i}}function ey(e,t){let r="",n=t;for(;n<e.length&&_n(e[n]);)r+=e[n],n++;return{value:r,start:t,end:n}}function ty(e,t){let r=t-1;for(;r>=0&&/\s/.test(e[r]);)r--;if(r<0)return!0;let n=e[r];return!(_n(n)||n===")"||n==="]")}function ry(e,t){let r="/",n=t+1;for(;n<e.length;){let i=e[n];if(i==="\\"&&n+1<e.length){r+=i+e[n+1],n+=2;continue}if(i==="/"){for(r+=i,n++;n<e.length&&/[gimsuy]/.test(e[n]);)r+=e[n],n++;break}r+=i,n++}return{value:r,end:n}}import{getQuickJS as ny}from"quickjs-emscripten";var iy=10,He=null,ht=null;async function Pp(e){return ht||(ht=(async()=>{He=(await(e??ny())).newRuntime(),He.setMemoryLimit(1024*1024*64),He.setMaxStackSize(1024*1024)})(),ht.catch(()=>{ht=null}),ht)}var Lp=new Map;function oy(e,t){if(!e.includes(t))return!1;let r=Lp.get(t);if(!r){let n=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");r=new RegExp(`(?<![\\w$])${n}(?![\\w$])`),Lp.set(t,r)}return r.test(e)}var $n=class{config;constructor(t={}){this.config={strictTypeChecking:!1,maxSteps:1e4,marshalReferencedOnly:!1,...t}}fromHandle(t,r,n=0){if(n>iy)return t.dump(r);let i=t.typeof(r);if(i==="number"||i==="string"||i==="boolean"||i==="undefined")return t.dump(r);t.setProp(t.global,"__fromHandle_val__",r);try{let o=t.evalCode("Object.prototype.toString.call(__fromHandle_val__)");if(o.error)return o.error.dispose(),t.dump(r);let a=t.dump(o.value);if(o.value.dispose(),a==="[object Date]"){let s=t.evalCode("__fromHandle_val__.getTime()");if(!s.error){let c=t.dump(s.value);return s.value.dispose(),new Date(c)}return s.error.dispose(),t.dump(r)}if(a==="[object RegExp]"){let s=t.evalCode("__fromHandle_val__.source"),c=t.evalCode("__fromHandle_val__.flags");if(!s.error&&!c.error){let l=t.dump(s.value),d=t.dump(c.value);return s.value.dispose(),c.value.dispose(),new RegExp(l,d)}return s.error&&s.error.dispose(),c.error&&c.error.dispose(),t.dump(r)}if(a==="[object Array]"){let s=t.evalCode("__fromHandle_val__.length");if(s.error)return s.error.dispose(),t.dump(r);let c=t.dump(s.value);s.value.dispose();let l=[];for(let d=0;d<c;d++){let f=t.getProp(r,d);l.push(this.fromHandle(t,f,n+1)),f.dispose()}return l}if(a==="[object Object]"){let s=t.evalCode("Object.keys(__fromHandle_val__)");if(s.error)return s.error.dispose(),t.dump(r);let c=t.dump(s.value);s.value.dispose();let l={};for(let d of c){let f=t.getProp(r,d);l[d]=this.fromHandle(t,f,n+1),f.dispose()}return l}return t.dump(r)}finally{t.evalCode("delete __fromHandle_val__")}}toHandle(t,r){if(r===null)return t.null;if(r===void 0)return t.undefined;switch(typeof r){case"number":return t.newNumber(r);case"string":return t.newString(r);case"boolean":return r?t.true:t.false;case"object":{if(r instanceof Date){let i=r.getTime(),o=t.evalCode(`new Date(${i})`);if(o.error){let a=t.dump(o.error);throw o.error.dispose(),new Error(`Failed to create Date in QuickJS: ${JSON.stringify(a)}`)}return o.value}if(r instanceof RegExp){let i=r.source.replace(/\\/g,"\\\\").replace(/"/g,'\\"'),o=r.flags,a=o?`new RegExp("${i}", "${o}")`:`new RegExp("${i}")`,s=t.evalCode(a);if(s.error){let c=t.dump(s.error);throw s.error.dispose(),new Error(`Failed to create RegExp in QuickJS: ${JSON.stringify(c)}`)}return s.value}if(Array.isArray(r)){let i=t.newArray();for(let o=0;o<r.length;o++){let a=this.toHandle(t,r[o]);t.setProp(i,String(o),a),a.dispose()}return i}let n=t.newObject();for(let[i,o]of Object.entries(r)){let a=this.toHandle(t,o);t.setProp(n,i,a),a.dispose()}return n}default:return t.undefined}}evaluate(t,r){if(!He)throw new Error(`QuickJS not initialized. Please call await initializeQuickJS() at application startup.
-For browser apps: Initialize in your root component (e.g., ClientInit)
-For server apps: Initialize in your main entry point before processing requests`);if(!t||t.trim()==="")return null;let n=Ba(t);this.validateType(n,r);let i=He.newContext(),o=!1;try{let a=this.config.marshalReferencedOnly?Object.keys(r).filter(m=>oy(n,m)):Object.keys(r);for(let m of a){let x=this.toHandle(i,r[m]);i.setProp(i.global,m,x),x.dispose()}let s=Fa(n);if(s){let m=i.evalCode(s);m.error?m.error.dispose():m.value.dispose()}let c=0,l=Date.now(),d=5e3;He.setInterruptHandler(()=>{c++;let m=Date.now()-l;return c>this.config.maxSteps||m>d}),o=!0;let f=i.evalCode(n);if(f.error){let m=i.dump(f.error);(typeof m=="string"?m:m?.message||"").includes("expecting ';'")&&n.trim().startsWith("{")&&(f.error.dispose(),f=i.evalCode(`(${n})`))}if(f.error){let m=i.dump(f.error);f.error.dispose();let x;throw typeof m=="string"?x=m:m&&typeof m=="object"?x=m.message||m.toString()||JSON.stringify(m):x=String(m),c>this.config.maxSteps?new Error(`Expression execution exceeded maximum steps (${this.config.maxSteps}). This may indicate an infinite loop or overly complex expression.`):new Error(x)}let h=this.fromHandle(i,f.value);f.value.dispose();for(let m of a){let x=r[m];if(x!==null&&typeof x=="object"){let k=i.getProp(i.global,m),H=this.fromHandle(i,k);k.dispose(),r[m]=H}}return h}catch(a){throw a.message?.includes("maximum steps")||a.message?.includes("Security restriction")?a:a.message?.includes("SyntaxError")||a.message?.includes("Unexpected")?new Error(`Invalid expression syntax: ${a.message}`):new Error(`Error evaluating expression: ${a instanceof Error?a.message:String(a)}`)}finally{o&&He.setInterruptHandler(()=>!1),i.dispose()}}getArrayIndexBase(){return 0}validateType(t,r){if(!this.config.strictTypeChecking)return;let n=/(\w+)\s*\[/,i=t.match(n);if(i&&i[1]){let f=i[1],h=r[f];if(h!==void 0&&!Array.isArray(h))throw this.createTypeError("arrayAccess",`Cannot use array access on non-array object '${f}' of type '${this.getTypeName(h)}'. Expected an array.`)}let o=/(\w+)\s*\.\s*(\w+)/,a=t.match(o);if(a&&a[1]){let f=a[1],h=r[f];if(h!==void 0&&typeof h!="object")throw this.createTypeError("propertyAccess",`Cannot access properties on non-object '${f}' of type '${this.getTypeName(h)}'. Expected an object.`)}let s=/(\w+)\s*[+\-*/%]\s*(\w+)/,c=t.match(s);if(c&&c[1]&&c[2]){let f=c[1],h=c[2],m=r[f],x=r[h];if(m!==void 0&&!this.isNumericType(m))throw this.createTypeError("arithmetic",`Cannot perform arithmetic operation on non-numeric value '${f}' of type '${this.getTypeName(m)}'. Expected a number.`);if(x!==void 0&&!this.isNumericType(x))throw this.createTypeError("arithmetic",`Cannot perform arithmetic operation on non-numeric value '${h}' of type '${this.getTypeName(x)}'. Expected a number.`)}let l=/(\w+)\s*[<>]=?\s*(\w+)/,d=t.match(l);if(d&&d[1]&&d[2]){let f=d[1],h=d[2],m=r[f],x=r[h];if(m!==void 0&&!this.isComparableType(m))throw this.createTypeError("comparison",`Cannot perform comparison on value '${f}' of type '${this.getTypeName(m)}'. Expected a comparable type.`);if(x!==void 0&&!this.isComparableType(x))throw this.createTypeError("comparison",`Cannot perform comparison on value '${h}' of type '${this.getTypeName(x)}'. Expected a comparable type.`)}}getTypeName(t){return t?.constructor?.name||typeof t}isNumericType(t){return typeof t=="number"&&!isNaN(t)}isComparableType(t){return typeof t=="number"||typeof t=="string"||t instanceof Date}createTypeError(t,r){return new Error(`Type Error (${t}): ${r}`)}};var Tn=class{visitNode(t,r,n){let i=t.node;switch(i.type){case"start":this.visitStartNode(i,t,r,n);break;case"assign":this.visitAssignmentNode(i,t,r,n);break;case"decision":this.visitDecisionNode(i,t,r,n);break;case"decision-table":this.visitDecisionTableNode(i,t,r,n);break;case"condition":this.visitConditionNode(i,t,r,n);break;case"else":this.visitElseNode(i,t,r,n);break;case"for-each-loop":this.visitForEachLoopNode(i,t,r,n);break;case"for-loop":this.visitForLoopNode(i,t,r,n);break;case"while-loop":this.visitWhileLoopNode(i,t,r,n);break;case"return":this.visitReturnNode(i,t,r,n);break;case"exit-loop":this.visitExitLoopNode(i,t,r,n);break;case"continue-loop":this.visitContinueLoopNode(i,t,r,n);break;case"call":this.visitCallLogicNode(i,t,r,n);break;case"error":this.visitErrorNode(i,t,r,n);break;case"box":this.visitBoxNode(i,t,r,n);break;case"catch":this.visitCatchClauseNode(i,t,r,n);break;default:throw new Error(`Unsupported node type: ${i.type}`)}}};var tr=class e extends Tn{static INVALID_MODEL="INVALID MODEL";static INVALID_TYPE="INVALID TYPE";static DEFAULT_MAX_ITERATIONS=1e3;static DEFAULT_MAX_CALL_DEPTH=10;static DEFAULT_MAX_NODE_VISITS=1e4;static DEFAULT_MAX_TOTAL_CALLS=Number.POSITIVE_INFINITY;expressionEval;arrayIndexBase;options;blueprintResolver;callBudget;constructor(t,r,n,i){if(super(),!t)throw new Error("ExpressionEvaluator cannot be null");this.expressionEval=t,this.blueprintResolver=n,this.arrayIndexBase=t.getArrayIndexBase(),this.callBudget=i??{used:0,reported:!1},this.options={maxIterations:r?.maxIterations??e.DEFAULT_MAX_ITERATIONS,maxCallDepth:r?.maxCallDepth??e.DEFAULT_MAX_CALL_DEPTH,maxNodeVisits:r?.maxNodeVisits??e.DEFAULT_MAX_NODE_VISITS,maxTotalCalls:r?.maxTotalCalls??e.DEFAULT_MAX_TOTAL_CALLS,marshalReferencedVariablesOnly:r?.marshalReferencedVariablesOnly??!1}}visitStartNode(t,r,n,i){n.getLogger().log(0,`[${t.type}]`);try{let o=new Le(t.variables,{},n.getData2());n.setVariableScope(o)}catch(o){let a=o instanceof Error?o.message:String(o),s={nodeRef:this.toNodeRef(t,n.getModelRef()),causingNode:t,detail:a,title:"INVALID DEFAULT VALUE"};n.modeledError(s);return}i.proceed(t.children)}visitAssignmentNode(t,r,n,i){if(t.compartments){for(let o of t.compartments)if(!this.applyAssignment(t,n,o))return}}applyAssignment(t,r,n){if(this.logAssignment(t,r,n),n.target&&(n.target.indexOf(".")>0||n.target.indexOf("[")>0)){let o=`${n.target} = ${n.expression}`;return this.evalExpression(r,t,o,!0).isSuccess()?(this.logAssignmentExpression(r,n),!0):!1}let i=this.evalExpression(r,t,n.expression,!0);if(n.target&&i.isSuccess()){let o=i.result;return this.setVariableValueToScope(t,r,n.target,o,n.expression),this.logAssignmentResult(r,o,n),!0}return!1}setVariableValueToScope(t,r,n,i,o){try{if(o&&/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(o.trim())){let s=o.trim(),c=r.getVariableScope().getTypeDef(s);c?r.getVariableScope().setWithTypeDef(n,i,c):r.getVariableScope().set(n,i)}else r.getVariableScope().set(n,i)}catch(a){let s={title:"VARIABLE ERROR",detail:a?.message,modelRef:r.getModelRef(),causingNode:t};r.traceModelRuntimeError(s,t)}}visitDecisionNode(t,r,n,i){let o=t.expression,a=t.matchType;if(!this.isFirstMatchType(a)){this.logUnsupportedMatchType(n,t,a);return}this.logDecisionNode(n,t);let s=[];for(let c of this.validConditions(t)){let l=this.evaluateCondition(n,c,o);if(l===!0){if(s.push(c),this.isFirstMatchType(a))break}else if(l===null)return}s.length>0?i.proceed(s):this.handleDefaultCondition(n,t,i)}visitDecisionTableNode(t,r,n,i){if(t.policy!=="first"){let a={title:e.INVALID_MODEL,detail:`Decision table policy "${t.policy}" is not supported. Only "first" is supported.`,modelRef:n.getModelRef(),causingNode:t};n.traceModelRuntimeError(a,t);return}n.getLogger().log(0,`[${t.type}] ${t.label??""}`);let o=t.rows??[];for(let a=0;a<o.length;a++){let s=o[a],c=this.evaluateDecisionTableRow(n,t,s);if(c===null)return;if(c===!0){let l=this.assignDecisionTableRow(n,t,s);this.recordDecisionTableMatch(n,t,this.buildFiredRowDetail(t,s,a,l));return}}this.recordDecisionTableMatch(n,t,{policy:t.policy,firedRows:[]})}recordDecisionTableMatch(t,r,n){t.recordDecisionTableMatch?.(r.id,n)}buildFiredRowDetail(t,r,n,i){let o=t.inputs??[],a=[];for(let s=0;s<o.length;s++){let c=r.cells[s];c&&!c.wildcard&&a.push(s)}return{policy:t.policy,firedRows:[{rowIndex:n,matchedInputCols:a,firedOutputCols:i}]}}evaluateDecisionTableRow(t,r,n){let i=this.buildDecisionTableRowCondition(r,n);if(i===void 0)return!0;let o=this.evalExpression(t,r,i,!1);if(o.isSuccess()){let a=o.result===!0;return t.getLogger().log(0,`  [${r.type}] ${i} = ${a}`),a}return null}buildDecisionTableRowCondition(t,r){let n=t.inputs??[],i=[];for(let o=0;o<n.length;o++){let a=r.cells[o];!a||a.wildcard||i.push(`(${n[o]}) === ${a.value}`)}return i.length>0?i.join(" && "):void 0}assignDecisionTableRow(t,r,n){let i=r.inputs?.length??0,o=r.outputs??[],a=[];for(let s=0;s<o.length;s++){let c=o[s],l=n.cells[i+s];if(!c||!l?.value)continue;if(!this.applyAssignment(r,t,Kr.of({target:c.target,expression:l.value})))return a;a.push(i+s)}return a}validConditions(t){return t.children.filter(r=>r.type==="condition"&&r.when).map(r=>r)}defaultCondition(t){return t.children.find(r=>r.type==="else"||r.type==="condition"&&!r.when)}visitConditionNode(t,r,n,i){this.evaluateCondition(n,t,null)===!0&&i.proceed(t.children)}visitElseNode(t,r,n,i){n.getLogger().log(0,`[${t.type}] ${t.label||"Else"}`),i.proceed(t.children)}visitForEachLoopNode(t,r,n,i){let o=t.label||t.expression;n.getLogger().log(0,`[${t.type}] ${o}`),this.handleForEachLoop(t,n,i)}visitForLoopNode(t,r,n,i){let o=t.label||"";n.getLogger().log(0,`[${t.type}] ${o}`),this.handleForLoop(t,n,i)}visitWhileLoopNode(t,r,n,i){let o=t.label||t.condition;n.getLogger().log(0,`[${t.type}] ${o}`),this.handleWhileLoop(t,n,i)}iterationMustStop(t,r){return t.getRuntimeErrors()?.length>0||t.getPendingException()!==null||r.isStopped()}handleForEachLoop(t,r,n){let o=this.evalExpression(r,t,t.expression,!1).result;if(o==null)return;if(!this.isIterable(o)){this.handleLoopTypeError(r,t,o);return}let a=this.arrayIndexBase,s=t.counterVariable,c=0;for(let l of o){if(n.isStopped())return;if(c++,c>this.options.maxIterations){let d={title:"EXECUTION SAFETY LIMIT",detail:`Loop exceeded the maximum number of iterations (${this.options.maxIterations}). This may indicate an infinite loop.`,modelRef:r.getModelRef(),causingNode:t};r.traceModelRuntimeError(d,t);return}try{if(s&&r.getVariableScope().setLoopVariable(s,a),t.itemVariable&&r.getVariableScope().setLoopVariable(t.itemVariable,l),"traceIteration"in r&&r.traceIteration(t,a),r.getLogger().log(0,`[${t.type}] index ${a}`),n.proceed(t.children,!0),this.iterationMustStop(r,n))return;a++}catch(d){if(d instanceof we){r.getLogger().log(0,`[${t.type}] Loop exited at index ${a}`);break}else if(d instanceof Se){r.getLogger().log(0,`[${t.type}] Continue to next iteration at index ${a}`),a++;continue}throw d}}}handleForLoop(t,r,n){let i=t.initialization.target;if(!i){let s={title:e.INVALID_MODEL,detail:"For loop requires a counter variable name in initialization",modelRef:r.getModelRef(),causingNode:t};r.traceModelRuntimeError(s,t);return}let o=this.evalExpression(r,t,t.initialization.expression,!1);if(!o.isSuccess())return;if(isNaN(Number(o.result))){let s={nodeRef:this.toNodeRef(t,r.getModelRef()),causingNode:t,detail:`Loop counter initialization expression '${t.initialization.expression}' evaluated to '${o.result}', which is not a valid number`,title:e.INVALID_TYPE};r.traceModelRuntimeError(s,t);return}r.getVariableScope().setLoopVariable(i,o.result);let a=0;for(;;){if(n.isStopped())return;if(a++,a>this.options.maxIterations){let c={title:"EXECUTION SAFETY LIMIT",detail:`Loop exceeded the maximum number of iterations (${this.options.maxIterations}). This may indicate an infinite loop.`,modelRef:r.getModelRef(),causingNode:t};r.traceModelRuntimeError(c,t);return}let s=this.evalExpression(r,t,t.condition,!1);if(!s.isSuccess())return;if(!s.result)break;try{if("traceIteration"in r&&r.traceIteration(t,a-1),r.getLogger().log(0,`[${t.type}] iteration ${a}`),n.proceed(t.children,!0),this.iterationMustStop(r,n))return;let c=this.evalExpression(r,t,t.iteration.expression,!1);if(!c.isSuccess())return;r.getVariableScope().setLoopVariable(i,c.result)}catch(c){if(c instanceof we){let l=i?r.getVariableScope().get(i):void 0;r.getLogger().log(0,`[${t.type}] Loop exited at index ${l}`);break}else if(c instanceof Se){let l=i?r.getVariableScope().get(i):void 0;if(r.getLogger().log(0,`[${t.type}] Continue to next iteration at index ${l}`),i&&t.iteration&&t.iteration.target===i){let d=this.evalExpression(r,t,t.iteration.expression,!1);if(!d.isSuccess())return;r.getVariableScope().setLoopVariable(i,d.result)}continue}throw c}}}handleWhileLoop(t,r,n){let i=0;for(;;){if(n.isStopped())return;if(i++,i>this.options.maxIterations){let a={title:"EXECUTION SAFETY LIMIT",detail:`Loop exceeded the maximum number of iterations (${this.options.maxIterations}). This may indicate an infinite loop.`,modelRef:r.getModelRef(),causingNode:t};r.traceModelRuntimeError(a,t);return}let o=this.evalExpression(r,t,t.condition,!1);if(!o.isSuccess())return;if(!o.result)break;try{if("traceIteration"in r&&r.traceIteration(t,i-1),r.getLogger().log(0,`[${t.type}] iteration ${i}`),n.proceed(t.children,!0),this.iterationMustStop(r,n))return}catch(a){if(a instanceof we){r.getLogger().log(0,`[${t.type}] Loop exited at iteration ${i}`);break}else if(a instanceof Se){r.getLogger().log(0,`[${t.type}] Continue to next iteration at iteration ${i}`);continue}throw a}}}visitCallLogicNode(t,r,n,i){let o=t.modelRef?.modelName,a=t.label||o||"unknown";if(n.getLogger().log(0,`[${t.type}] ${a}`),!o){this.recordCallError(n,t,"CALL_ERROR","No target model specified"),i.stopTraversal();return}if(!Fd(n)){this.recordCallError(n,t,"CONTEXT_ERROR","Context does not support model-to-model calls"),i.stopTraversal();return}if(n.getCallDepth()>=this.options.maxCallDepth){this.recordCallError(n,t,"CALL_DEPTH_EXCEEDED",`Maximum call depth (${this.options.maxCallDepth}) exceeded`),i.stopTraversal();return}if(this.callBudget.used>=this.options.maxTotalCalls){this.callBudget.reported||(this.callBudget.reported=!0,this.recordCallError(n,t,"CALL_BUDGET_EXCEEDED",`Maximum total blueprint calls (${this.options.maxTotalCalls}) exceeded \u2014 the call chain is not terminating`)),i.stopTraversal();return}if(this.callBudget.used++,!this.blueprintResolver){this.recordCallError(n,t,"RESOLVER_NOT_CONFIGURED","Model resolver not configured"),i.stopTraversal();return}let s;try{s=this.blueprintResolver.resolve(t.modelRef)}catch(H){let yt=H instanceof Error?H.message:"Unknown error";this.recordCallError(n,t,"MODEL_NOT_FOUND",`Failed to resolve model: ${o} - ${yt}`),i.stopTraversal();return}let c={appId:n.getModelRef().appId,modelId:s.id},l=this.mapCallInputs(t,n);if(l===null){i.stopTraversal();return}let d=n.createChildContext(c,l,n.getLogger());if(!s.logicFlow){this.recordCallError(n,t,"INVALID_MODEL",`Resolved model ${o} has no logicFlow`),i.stopTraversal();return}let f=new e(this.expressionEval,this.options,this.blueprintResolver,this.callBudget);new Ye(new Ke(f),this.options.maxNodeVisits).traverse(s.logicFlow,d);let m=d.getRuntimeErrors(),x=d.getModelReturnedErrors(),k=d.takePendingException();for(let H of m){let yt={title:H.title,detail:`[from ${o}] ${H.detail}`,modelRef:n.getModelRef(),causingNode:t};n.traceModelRuntimeError(yt,t)}for(let H of x)n.modeledError(H);if(n.getTraceCapture().mergeChildTrace(d.getTraceData(),d.getTraceCapture().getEventCounter(),d.getTraceCapture().getPendingThrowOrigin()),m.length>0||x.length>0){k&&n.modeledError(k),i.stopTraversal();return}if(k){n.raiseException(k);return}this.mapCallOutputs(t,n,d),i.proceed(t.children)}recordCallError(t,r,n,i){let o={title:n,detail:i,modelRef:t.getModelRef(),causingNode:r};t.traceModelRuntimeError(o,r)}mapCallInputs(t,r){let n={};if(t.inputs)for(let[i,o]of Object.entries(t.inputs)){let a=this.evalExpression(r,t,o,!0);if(!a.isSuccess())return null;n[i]=this.deepCloneValue(a.result)}return n}mapCallOutputs(t,r,n){if(!t.resultVariable)return;let i=n.getVariableScope().getOutputData(),o=r.getVariableScope();r.getLogger().log(0,`[call] Mapping result: ${t.resultVariable} = ${this.safeStringify(i)}`);let a=this.deepCloneValue(i);o.set(t.resultVariable,a)}deepCloneValue(t){if(t==null||typeof t!="object")return t;try{return structuredClone(t)}catch{return JSON.parse(JSON.stringify(t))}}safeStringify(t){try{return JSON.stringify(t)??"[Unserializable]"}catch{return"[Unserializable]"}}visitErrorNode(t,r,n,i){let o=Ku(t)?this.typedThrow(t,n):this.expressionThrow(t,n);n.getLogger().log(0,`[${t.type}] ${t.errorCode} ${o.type} (${o.detail})`),n.raiseException(o),n.traceThrow?.(t,o)}typedThrow(t,r){let n=t.exceptionType??un,i=Object.create(null);for(let[a,s]of Object.entries(t.fields??{})){let c=this.evalExpression(r,t,s,a!==Ae);i[a]=c.isSuccess()?c.result:null}let o=i[Ae];return{nodeRef:this.toNodeRef(t,r.getModelRef()),causingNode:t,detail:o==null?t.label:String(o),title:n,type:n,fields:i}}expressionThrow(t,r){let n=t.label;if(t.errorMessage){let s=this.evalExpression(r,t,t.errorMessage,!1);n=s.isSuccess()?s.result:t.errorMessage}let o=typeof n=="object"&&n!==null&&!Array.isArray(n)?{...n}:{[Ae]:String(n??"")},a=o[Ae];return{nodeRef:this.toNodeRef(t,r.getModelRef()),causingNode:t,detail:a==null?String(n??""):String(a),title:t.errorCode,type:un,fields:o}}visitReturnNode(t,r,n,i){n.getLogger().log(0,`[${t.type}] ${t.label||""}`),i.stopTraversal()}visitExitLoopNode(t,r,n,i){throw n.getLogger().log(0,`[${t.type}] ${t.label||"Exit loop"}`),new we}visitContinueLoopNode(t,r,n,i){throw n.getLogger().log(0,`[${t.type}] ${t.label||"Continue loop"}`),new Se}visitBoxNode(t,r,n,i){n.getLogger().log(0,`[${t.type}] ${t.description||"Box"}`),i.proceed(t.children,!0);let o=n.getPendingException();if(!o||i.isStopped())return;let a=this.matchingClause(t,o);if(!a)return;n.takePendingException();let s=a.variable||qu;n.getLogger().log(0,`[${a.type}] ${o.type??""} -> ${s}`),this.bindException(a,s,o,n)&&(n.traceCatch?.(a,o),i.proceed(a.children,!0))}matchingClause(t,r){return t.catches?.find(n=>!n.disable&&(n.exceptionType===Ju||n.exceptionType===r.type))}bindException(t,r,n,i){let o=n.fields??{[Ae]:n.detail},a=i.getRuntimeErrors().length;return this.setVariableValueToScope(t,i,r,o),i.getRuntimeErrors().length===a}visitCatchClauseNode(t,r,n,i){n.getLogger().log(0,`[${t.type}] ${t.label||"Catch"}`),i.proceed(t.children)}toNodeRef(t,r){return{appId:r.appId,modelId:r.modelId,nodeId:t.id}}handleLoopTypeError(t,r,n){let o=`Loop expression must return an Iterable to iterate over. Got: ${n===null?"null":n.constructor.name}`,a={title:e.INVALID_MODEL,detail:o,nodeRef:this.toNodeRef(r,t.getModelRef()),causingNode:r};t.traceModelRuntimeError(a,r)}handleNullExpression(t,r){let i={title:e.INVALID_MODEL,detail:"Expression is null.",nodeRef:this.toNodeRef(r,t.getModelRef()),causingNode:r};t.traceModelRuntimeError(i,r)}evalExpression(t,r,n,i,o){try{let a=n?n.trim():null,s=t.getVariableScope().getDataContext(),c=er.of(this.expressionEval.evaluate(a,o??s));if(t.getVariableScope().syncDataContextChanges(),!i&&c.result===null){let l={nodeRef:this.toNodeRef(r,t.getModelRef()),causingNode:r,detail:`Expression '${a}' resulted in a null value, which is not allowed in this context`,title:"UNEXPECTED EXPRESSION NULL"};return t.traceModelRuntimeError(l,r),er.error(l)}else return c}catch(a){return this.handleExpressionEvaluationError(t,r,n,a)}}handleExpressionEvaluationError(t,r,n,i){let o={title:"INVALID EXPRESSION",detail:`Error evaluating ${n}: ${i.message}`,modelRef:t.getModelRef(),causingNode:r};return t.traceModelRuntimeError(o,r),t.getLogger().log(0,`!runtime_error! ${i.message}`),er.error(o)}logConditionResult(t,r,n,i){t.getLogger().log(0,`  [${r.type}] ${n} = ${i}`)}logDefaultCondition(t,r){let n=Wu(r)?r.label:"";t.getLogger().log(0,`  [${r.type}] Using default condition: ${n}`)}logDecisionNode(t,r){let n=r.label??"";t.getLogger().log(0,`[${r.type}] ${n}`)}logAssignment(t,r,n){r.getLogger().log(0,`[${t.type}] ${n.target} = ${n.expression}`)}logAssignmentExpression(t,r){t.getLogger().log(0,`'${r.expression}' assigned to '${r.target}'`)}logAssignmentResult(t,r,n){t.getLogger().log(0,`'${r}' assigned to '${n.target}'`)}isFirstMatchType(t){return!t||t.trim()===""||t.toLowerCase()==="first"}logUnsupportedMatchType(t,r,n){let i=`Match type '${n}' is not supported.`,o={title:e.INVALID_MODEL,detail:i,modelRef:t.getModelRef(),causingNode:r};t.traceModelRuntimeError(o,r)}handleDefaultCondition(t,r,n){let i=this.defaultCondition(r);i&&(this.logDefaultCondition(t,i),n.proceed([i]))}evaluateCondition(t,r,n){if(!r.when||r.when===""){let a={title:e.INVALID_MODEL,detail:"Invalid condition: ConditionNode requires a 'when' expression. Use ElseNode for default branches.",modelRef:t.getModelRef(),causingNode:r};return t.traceModelRuntimeError(a,r),null}let i=this.buildDecisionExpression(n,r.when);if(i===null)return this.handleNullExpression(t,r),null;let o=this.evalExpression(t,r,i,!1);if(o.isSuccess()){let a=o.result===!0;return this.logConditionResult(t,r,i,a),a}return null}buildDecisionExpression(t,r){return t?`${t} ${r}`:r||null}isIterable(t){return Array.isArray(t)||typeof t=="string"||t!==null&&typeof t=="object"&&typeof t[Symbol.iterator]=="function"}},er=class e{result;error;constructor(t,r){this.result=t,this.error=r}static of(t){return new e(t,null)}static error(t){return new e(null,t)}isSuccess(){return this.error===null}};var rr=class e{static BROWSER_DEFAULTS={maxNodeVisits:1e4};static SERVER_DEFAULTS={maxNodeVisits:1e4};runtimeLogger=new ft;expressionEvaluator;interpreterOptions;blueprintResolver;typeResolver;constructor(t,r,n,i){this.interpreterOptions={maxIterations:t?.maxIterations||1e5,maxCallDepth:t?.maxCallDepth||10,maxNodeVisits:t?.maxNodeVisits,maxTotalCalls:t?.maxTotalCalls},this.expressionEvaluator=new $n({marshalReferencedOnly:t?.marshalReferencedVariablesOnly??!1}),this.blueprintResolver=r,this.typeResolver=i,n&&(this.runtimeLogger=n)}execute(t,r,n){if(this.blueprintResolver&&!n)throw new Error("appId is required when blueprintResolver is configured for model-to-model calls");let i=new tr(this.expressionEvaluator,this.interpreterOptions,this.blueprintResolver),o=new Yt({appId:n??"",modelId:t.id},r,this.runtimeLogger);return new Ye(new Ke(i),this.interpreterOptions.maxNodeVisits).traverse(t.logicFlow,o),o.settlePendingException(),e.toResponse(o,this.typeResolver)}executeSubtree(t,r,n){if(this.blueprintResolver&&!n)throw new Error("appId is required when blueprintResolver is configured for model-to-model calls");let i=new tr(this.expressionEvaluator,this.interpreterOptions,this.blueprintResolver),o=new Yt({appId:n??"",modelId:t.id},null,this.runtimeLogger),a=r.subtreeDataContract??t.logicFlow.variables,s=Le.createForSubtree(a,r.seedVariables);return o.setVariableScope(s),new Ye(new Ke(i),this.interpreterOptions.maxNodeVisits).traverse(r.subtreeRootNode,o),o.settlePendingException(),e.toSubtreeResponse(o,s,this.typeResolver)}static toSubtreeResponse(t,r,n){let i=t.getModelReturnedErrors(),o=t.getRuntimeErrors(),a=Ma(r.getDataContext(),s=>r.getTypeDef(s),n);return{runId:t.getRunId(),outputData:a,traceData:t.getTraceData(),errorOutput:i,runtimeErrors:o}}static toResponse(t,r){let n=t.getModelReturnedErrors(),i=t.getRuntimeErrors(),o=t.getVariableScope(),a=Ma(o.getOutputData(),s=>o.getTypeDef(s),r);return{runId:t.getRunId(),outputData:a,traceData:t.getTraceData(),errorOutput:n,runtimeErrors:i}}};async function fI(e,t,r,n={}){let i=Up(e,t),o=ay(e);return await Pp(),new rr(rr.BROWSER_DEFAULTS,new gn(o),n.logger??{log:()=>{}},Dd(e.typeModel??null)).execute(i,r,e.manifest.project.id)}function gI(e,t){let r=Up(e,t).logicFlow.variables;return{input:mn(pn(r,!1),"openApi3"),output:mn(pn(r,!0),"openApi3")}}function Up(e,t){let r=e.models[t];if(r)return r;let n=Object.keys(e.models).sort().join(", ")||"(none)";throw new Error(`Blueprint "${t}" not found in project. Known slugs: ${n}`)}function ay(e){let t=new Map;for(let[r,n]of Object.entries(e.models))jp(t,n,`Blueprint "${r}"`);for(let r of e.helpers??[])jp(t,r,`Helper blueprint "${r.id||"unknown"}"`);return t}function jp(e,t,r){if(!t.label)throw new Error(`${r} has no label \u2014 cannot wire cross-blueprint resolver.`);if(e.has(t.label))throw new Error(`Two blueprints share the label "${t.label}". Labels must be unique within a project.`);e.set(t.label,t)}export{gI as describeBlueprint,fI as runBlueprint};
+      `);
+    }
+    return T.write("payload.value = newResult;"), T.write("return payload;"), T.compile();
+  }, s, a = Te, c = !W.jitless, u = c && An.value, d = t.catchall, m;
+  e._zod.parse = (g, y) => {
+    m ?? (m = r.value);
+    let x = g.value;
+    return a(x) ? c && u && y?.async === !1 && y.jitless !== !0 ? (s || (s = i(t.shape)), g = s(g, y), d ? Rs([], x, g, y, m, e, y?.abortEarly === !0) : g) : n(g, y) : (g.issues.push({
+      expected: "object",
+      code: "invalid_type",
+      input: x,
+      inst: e
+    }), g);
+  };
+});
+function Bi(e, t, n, r) {
+  for (let i of e)
+    if (i.issues.length === 0)
+      return t.value = i.value, t;
+  let o = e.filter((i) => !te(i));
+  return o.length === 1 ? (t.value = o[0].value, o[0]) : (t.issues.push({
+    code: "invalid_union",
+    input: t.value,
+    inst: n,
+    errors: e.map((i) => i.issues.map((s) => ne(s, r, H())))
+  }), t);
+}
+var Hn = /* @__PURE__ */ f("$ZodUnion", (e, t) => {
+  k.init(e, t), S(e, "optin", (r) => r.def.options.some((o) => o._zod.optin === "defaulted") ? "defaulted" : r.def.options.some((o) => o._zod.optin !== void 0) ? "optional" : void 0), S(e, "optout", (r) => r.def.options.some((o) => o._zod.optout === "optional") ? "optional" : void 0), S(e, "values", (r) => {
+    if (r.def.options.every((o) => o._zod.values))
+      return new Set(r.def.options.flatMap((o) => Array.from(o._zod.values)));
+  }), S(e, "pattern", (r) => {
+    if (r.def.options.every((o) => o._zod.pattern)) {
+      let o = r.def.options.map((i) => i._zod.pattern);
+      return new RegExp(`^(${o.map((i) => Ze(i.source)).join("|")})$`);
+    }
+  });
+  let n = t.options.length === 1 ? t.options[0]._zod.run : null;
+  e._zod.parse = (r, o) => {
+    if (n)
+      return n(r, o);
+    let i = !1, s = [];
+    for (let a of t.options) {
+      let c = a._zod.run({
+        value: r.value,
+        issues: []
+      }, o);
+      if (c instanceof Promise)
+        s.push(c), i = !0;
+      else {
+        if (c.issues.length === 0)
+          return c;
+        s.push(c);
+      }
+    }
+    return i ? Promise.all(s).then((a) => Bi(a, r, e, o)) : Bi(s, r, e, o);
+  };
+});
+function sp(e) {
+  let t = /* @__PURE__ */ new Map();
+  for (let n of e.options) {
+    let r = n._zod.propValues?.[e.discriminator];
+    if (!r || r.size === 0)
+      throw new Error(`Invalid discriminated union option at index "${e.options.indexOf(n)}"`);
+    for (let o of r)
+      if (t.has(o)) {
+        if (o !== void 0)
+          throw new Error(`Duplicate discriminator value "${String(o)}"`);
+        t.set(o, null);
+      } else
+        t.set(o, n);
+  }
+  return t;
+}
+var Ns = /* @__PURE__ */ f("$ZodDiscriminatedUnion", (e, t) => {
+  t.inclusive = !1, Hn.init(e, t);
+  let n = e._zod.parse;
+  S(e, "propValues", (o) => {
+    let i = {}, s = 0;
+    for (let a of o.def.options) {
+      let c = a._zod.propValues;
+      if (!c || Object.keys(c).length === 0)
+        throw new Error(`Invalid discriminated union option at index "${o.def.options.indexOf(a)}"`);
+      c[o.def.discriminator]?.has(void 0) && s++;
+      for (let [l, u] of Object.entries(c)) {
+        Object.prototype.hasOwnProperty.call(i, l) || K(i, l, /* @__PURE__ */ new Set());
+        for (let d of u)
+          i[l].add(d);
+      }
+    }
+    return !o.def.unionFallback && s > 1 && i[o.def.discriminator]?.delete(void 0), i;
+  }), t.options.forEach((o, i) => {
+    let s = Ce(o._zod.def);
+    if (s && !Object.prototype.hasOwnProperty.call(s, t.discriminator))
+      throw new Error(`Invalid discriminated union option at index "${i}"`);
+  });
+  let r = ke(() => sp(t));
+  e._zod.parse = (o, i) => {
+    let s = o.value;
+    if (!Te(s))
+      return o.issues.push({
+        code: "invalid_type",
+        expected: "object",
+        input: s,
+        inst: e
+      }), o;
+    let a = s?.[t.discriminator], c = r.value.get(a);
+    return c && (a !== void 0 || i.direction !== "backward") ? c._zod.run(o, i) : t.unionFallback || i.direction === "backward" ? n(o, i) : (o.issues.push({
+      code: "invalid_union",
+      errors: [],
+      note: "No matching discriminator",
+      discriminator: t.discriminator,
+      options: Array.from(r.value.keys()).filter((l) => r.value.get(l) !== null),
+      input: s,
+      path: [t.discriminator],
+      inst: e
+    }), o);
+  };
+}), Ps = /* @__PURE__ */ f("$ZodIntersection", (e, t) => {
+  k.init(e, t), e._zod.parse = (n, r) => {
+    let o = n.value, i = t.left._zod.run({ value: o, issues: [] }, r), s = t.right._zod.run({ value: o, issues: [] }, r);
+    return i instanceof Promise || s instanceof Promise ? Promise.all([i, s]).then(([c, l]) => Vi(n, c, l)) : Vi(n, i, s);
+  };
+});
+function Kn(e, t) {
+  if (e === t)
+    return { valid: !0, data: e };
+  if (e instanceof Date && t instanceof Date && +e == +t)
+    return { valid: !0, data: e };
+  if (he(e) && he(t)) {
+    let n = Object.keys(t), r = Object.keys(e).filter((i) => n.indexOf(i) !== -1), o = { ...e, ...t };
+    Object.prototype.hasOwnProperty.call(o, "__proto__") && delete o.__proto__;
+    for (let i of r) {
+      if (i === "__proto__")
+        continue;
+      let s = Kn(e[i], t[i]);
+      if (!s.valid)
+        return {
+          valid: !1,
+          mergeErrorPath: [i, ...s.mergeErrorPath]
+        };
+      o[i] = s.data;
+    }
+    return { valid: !0, data: o };
+  }
+  if (Array.isArray(e) && Array.isArray(t)) {
+    if (e.length !== t.length)
+      return { valid: !1, mergeErrorPath: [] };
+    let n = [];
+    for (let r = 0; r < e.length; r++) {
+      let o = e[r], i = t[r], s = Kn(o, i);
+      if (!s.valid)
+        return {
+          valid: !1,
+          mergeErrorPath: [r, ...s.mergeErrorPath]
+        };
+      n.push(s.data);
+    }
+    return { valid: !0, data: n };
+  }
+  return { valid: !1, mergeErrorPath: [] };
+}
+function Vi(e, t, n) {
+  let r = /* @__PURE__ */ new Map(), o, i = /* @__PURE__ */ new Map(), s = (l, u) => {
+    let d;
+    if (l.code === "unrecognized_keys" && !l.path?.length)
+      o ?? (o = l), d = l.keys;
+    else if (l.code === "invalid_key" && l.origin === "record" && l.path?.length === 1) {
+      let m = String(l.path[0]);
+      i.has(m) || i.set(m, l), d = [m];
+    } else
+      return !1;
+    for (let m of d)
+      r.has(m) || r.set(m, {}), r.get(m)[u] = !0;
+    return !0;
+  };
+  for (let l of t.issues)
+    s(l, "l") || e.issues.push(l);
+  for (let l of n.issues)
+    s(l, "r") || e.issues.push(l);
+  let a = [...r].filter(([, l]) => l.l && l.r).map(([l]) => l);
+  if (a.length) {
+    let l = o ? a.filter((u) => o.keys.includes(u)) : [];
+    l.length && e.issues.push({ ...o, keys: l });
+    for (let u of a)
+      !l.includes(u) && i.has(u) && e.issues.push(i.get(u));
+  }
+  let c = Kn(t.value, n.value);
+  if (!c.valid) {
+    if (te(e))
+      return e;
+    throw new Error(`Unmergable intersection. Error path: ${JSON.stringify(c.mergeErrorPath)}`);
+  }
+  return e.value = c.data, e;
+}
+var Ls = /* @__PURE__ */ f("$ZodRecord", (e, t) => {
+  k.init(e, t);
+  let n = W.memoizer;
+  n?.attach(e), e._zod.parse = (r, o) => {
+    let i = r.value;
+    if (!he(i))
+      return r.issues.push({
+        expected: "record",
+        code: "invalid_type",
+        input: i,
+        inst: e
+      }), r;
+    let s = [], a = t.keyType._zod.values;
+    if (a && !t.partial) {
+      r.value = n ? n.alloc(e, r, {}, o) : {};
+      let c = /* @__PURE__ */ new Set();
+      for (let u of a)
+        if (typeof u == "string" || typeof u == "number" || typeof u == "symbol") {
+          if (c.add(typeof u == "number" ? u.toString() : u), u === "__proto__")
+            continue;
+          let d = t.keyType._zod.run({ value: u, issues: [] }, o);
+          if (d instanceof Promise)
+            throw new Error("Async schemas not supported in object keys currently");
+          if (d.issues.length) {
+            r.issues.push({
+              code: "invalid_key",
+              origin: "record",
+              issues: d.issues.map((y) => ne(y, o, H())),
+              input: u,
+              path: [u],
+              inst: e
+            });
+            continue;
+          }
+          let m = d.value;
+          if (m === "__proto__")
+            continue;
+          let g = t.valueType._zod.run({ value: i[u], issues: [] }, o);
+          g instanceof Promise ? s.push(g.then((y) => {
+            y.issues.length && r.issues.push(...le(u, y.issues)), r.value[m] = y.value;
+          })) : (g.issues.length && r.issues.push(...le(u, g.issues)), r.value[m] = g.value);
+        }
+      let l;
+      for (let u in i)
+        if (!c.has(u))
+          if (t.mode === "loose") {
+            if (u === "__proto__")
+              continue;
+            r.value[u] = i[u];
+          } else
+            l = l ?? [], l.push(u);
+      l && l.length > 0 && r.issues.push({
+        code: "unrecognized_keys",
+        input: i,
+        inst: e,
+        keys: l,
+        continue: !0
+      });
+    } else {
+      r.value = n ? n.alloc(e, r, {}, o) : {};
+      let c;
+      for (let l of Reflect.ownKeys(i)) {
+        if (l === "__proto__" || !Object.prototype.propertyIsEnumerable.call(i, l))
+          continue;
+        let u = t.keyType._zod.run({ value: l, issues: [] }, o);
+        if (u instanceof Promise)
+          throw new Error("Async schemas not supported in object keys currently");
+        if (typeof l == "string" && Ue.test(l) && u.issues.length) {
+          let y = t.keyType._zod.run({ value: Number(l), issues: [] }, o);
+          if (y instanceof Promise)
+            throw new Error("Async schemas not supported in object keys currently");
+          y.issues.length === 0 && (u = y);
+        }
+        if (u.issues.length) {
+          t.mode === "loose" ? r.value[l] = i[l] : a ? (c = c ?? [], c.push(l)) : r.issues.push({
+            code: "invalid_key",
+            origin: "record",
+            issues: u.issues.map((y) => ne(y, o, H())),
+            input: l,
+            path: [l],
+            inst: e
+          });
+          continue;
+        }
+        let m = u.value;
+        if (m === "__proto__")
+          continue;
+        let g = t.valueType._zod.run({ value: i[l], issues: [] }, o);
+        g instanceof Promise ? s.push(g.then((y) => {
+          y.issues.length && r.issues.push(...le(l, y.issues)), r.value[m] = y.value;
+        })) : (g.issues.length && r.issues.push(...le(l, g.issues)), r.value[m] = g.value);
+      }
+      c && c.length > 0 && r.issues.push({
+        code: "unrecognized_keys",
+        input: i,
+        inst: e,
+        keys: c,
+        continue: !0
+      });
+    }
+    return s.length ? Promise.all(s).then(() => r) : r;
+  };
+});
+var Ds = /* @__PURE__ */ f("$ZodEnum", (e, t) => {
+  k.init(e, t);
+  let n = Ee(t.entries), r = new Set(n);
+  e._zod.values = r, S(e, "pattern", (o) => {
+    let i = Ee(o.def.entries).filter((s) => On.has(typeof s));
+    return new RegExp(i.length ? `^(${i.map((s) => ue(s.toString())).join("|")})$` : "^[^\\s\\S]$");
+  }), e._zod.parse = (o, i) => {
+    let s = o.value;
+    return r.has(s) || o.issues.push({
+      code: "invalid_value",
+      values: n,
+      input: s,
+      inst: e
+    }), o;
+  };
+}), Ms = /* @__PURE__ */ f("$ZodLiteral", (e, t) => {
+  k.init(e, t);
+  let n = new Set(t.values);
+  e._zod.values = n, S(e, "pattern", (r) => {
+    let o = r.def.values;
+    return new RegExp(o.length ? `^(${o.map((i) => typeof i == "string" ? ue(i) : i ? ue(i.toString()) : String(i)).join("|")})$` : "^[^\\s\\S]$");
+  }), e._zod.parse = (r, o) => {
+    let i = r.value;
+    return n.has(i) || r.issues.push({
+      code: "invalid_value",
+      values: t.values,
+      input: i,
+      inst: e
+    }), r;
+  };
+});
+var Zs = /* @__PURE__ */ f("$ZodTransform", (e, t) => {
+  k.init(e, t), e._zod.optin = "optional", W.memoizer?.guard(e), e._zod.parse = (n, r) => {
+    if (r.direction === "backward")
+      throw new Oe(e.constructor.name);
+    let o = t.transform(n.value, n);
+    if (r.async)
+      return (o instanceof Promise ? o : Promise.resolve(o)).then((s) => (n.value = s, n));
+    if (o instanceof Promise)
+      throw new re();
+    return n.value = o, n;
+  };
+});
+function Ui(e, t) {
+  return e.value = t.issues.length ? void 0 : t.value, e;
+}
+var Xn = /* @__PURE__ */ f("$ZodOptional", (e, t) => {
+  k.init(e, t), S(e, "optin", (n) => n.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional"), e._zod.optout = "optional", S(e, "values", (n) => {
+    let r = n.def.innerType._zod.values;
+    return r ? /* @__PURE__ */ new Set([...r, void 0]) : void 0;
+  }), S(e, "pattern", (n) => {
+    let r = n.def.innerType._zod.pattern;
+    return r ? new RegExp(`^(${Ze(r.source)})?$`) : void 0;
+  }), e._zod.parse = (n, r) => {
+    if (n.value === void 0) {
+      if (t.innerType._zod.optin !== "defaulted")
+        return n;
+      let o = t.innerType._zod.run({ value: n.value, issues: [] }, r);
+      return o instanceof Promise ? o.then((i) => Ui(n, i)) : Ui(n, o);
+    }
+    return t.innerType._zod.run(n, r);
+  };
+}), js = /* @__PURE__ */ f("$ZodExactOptional", (e, t) => {
+  Xn.init(e, t), S(e, "values", (n) => n.def.innerType._zod.values), S(e, "pattern", (n) => n.def.innerType._zod.pattern), e._zod.parse = (n, r) => t.innerType._zod.run(n, r);
+}), Fs = /* @__PURE__ */ f("$ZodNullable", (e, t) => {
+  k.init(e, t), S(e, "optin", (n) => n.def.innerType._zod.optin), S(e, "optout", (n) => n.def.innerType._zod.optout), S(e, "pattern", (n) => {
+    let r = n.def.innerType._zod.pattern;
+    return r ? new RegExp(`^(${Ze(r.source)}|null)$`) : void 0;
+  }), S(e, "values", (n) => n.def.innerType._zod.values ? /* @__PURE__ */ new Set([...n.def.innerType._zod.values, null]) : void 0), e._zod.parse = (n, r) => n.value === null ? n : t.innerType._zod.run(n, r);
+}), Bs = /* @__PURE__ */ f("$ZodDefault", (e, t) => {
+  k.init(e, t), e._zod.optin = "defaulted", S(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => {
+    if (r.direction === "backward")
+      return t.innerType._zod.run(n, r);
+    if (n.value === void 0)
+      return n.value = t.defaultValue, n;
+    let o = t.innerType._zod.run(n, r);
+    return o instanceof Promise ? o.then((i) => Ji(i, t)) : Ji(o, t);
+  };
+});
+function Ji(e, t) {
+  return e.value === void 0 && (e.value = t.defaultValue), e;
+}
+var Vs = /* @__PURE__ */ f("$ZodPrefault", (e, t) => {
+  k.init(e, t), e._zod.optin = "defaulted", S(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => (r.direction === "backward" || n.value === void 0 && (n.value = t.defaultValue), t.innerType._zod.run(n, r));
+}), Us = /* @__PURE__ */ f("$ZodNonOptional", (e, t) => {
+  k.init(e, t), S(e, "values", (n) => {
+    let r = n.def.innerType._zod.values;
+    return r ? new Set([...r].filter((o) => o !== void 0)) : void 0;
+  }), e._zod.parse = (n, r) => {
+    let o = t.innerType._zod.run(n, r);
+    return o instanceof Promise ? o.then((i) => Gi(i, e)) : Gi(o, e);
+  };
+});
+function Gi(e, t) {
+  return !e.issues.length && e.value === void 0 && e.issues.push({
+    code: "invalid_type",
+    expected: "nonoptional",
+    input: e.value,
+    inst: t
+  }), e;
+}
+function Ki(e, t, n, r) {
+  return t.issues.length ? (e.value = n.catchValue({
+    ...t,
+    value: e.value,
+    error: {
+      issues: t.issues.map((o) => ne(o, r, H()))
+    },
+    input: e.value
+  }), e) : (e.value = t.value, t.memo && (e.memo = !0), e);
+}
+var Js = /* @__PURE__ */ f("$ZodCatch", (e, t) => {
+  k.init(e, t), S(e, "optin", (n) => n.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional"), S(e, "optout", (n) => n.def.innerType._zod.optout), S(e, "values", (n) => n.def.innerType._zod.values), e._zod.parse = (n, r) => {
+    if (r.direction === "backward")
+      return t.innerType._zod.run(n, r);
+    let o = t.innerType._zod.run({ value: n.value, issues: [] }, r);
+    return o instanceof Promise ? o.then((i) => Ki(n, i, t, r)) : Ki(n, o, t, r);
+  };
+});
+var Gs = /* @__PURE__ */ f("$ZodPipe", (e, t) => {
+  k.init(e, t), S(e, "values", (n) => n.def.in._zod.values), S(e, "optin", (n) => n.def.in._zod.optin), S(e, "optout", (n) => n.def.out._zod.optout), S(e, "propValues", (n) => n.def.in._zod.propValues), e._zod.parse = (n, r) => {
+    if (r.direction === "backward") {
+      let i = t.out._zod.run(n, r);
+      return i instanceof Promise ? i.then((s) => vt(s, t.in, r)) : vt(i, t.in, r);
+    }
+    let o = t.in._zod.run(n, r);
+    return o instanceof Promise ? o.then((i) => vt(i, t.out, r)) : vt(o, t.out, r);
+  };
+});
+function vt(e, t, n) {
+  return e.issues.some((r) => r.code !== "unrecognized_keys") ? (e.aborted = !0, e) : t._zod.run({ value: e.value, issues: e.issues }, n);
+}
+var Ks = /* @__PURE__ */ f("$ZodReadonly", (e, t) => {
+  k.init(e, t), S(e, "propValues", (n) => n.def.innerType._zod.propValues), S(e, "values", (n) => n.def.innerType._zod.values), S(e, "optin", (n) => n.def.innerType?._zod?.optin), S(e, "optout", (n) => n.def.innerType?._zod?.optout), e._zod.parse = (n, r) => {
+    if (r.direction === "backward")
+      return t.innerType._zod.run(n, r);
+    let o = t.innerType._zod.run(n, r);
+    return o instanceof Promise ? o.then(Wi) : Wi(o);
+  };
+});
+function Wi(e) {
+  return e.memo || (e.value = Object.freeze(e.value)), e;
+}
+var Ws = /* @__PURE__ */ f("$ZodLazy", (e, t) => {
+  k.init(e, t), In(e._zod, "innerType", () => {
+    let n = t;
+    return n._cachedInner || (n._cachedInner = t.getter()), n._cachedInner;
+  }), S(e, "pattern", (n) => n.innerType?._zod?.pattern), S(e, "propValues", (n) => n.innerType?._zod?.propValues), S(e, "optin", (n) => n.innerType?._zod?.optin ?? void 0), S(e, "optout", (n) => n.innerType?._zod?.optout ?? void 0), e._zod.parse = (n, r) => e._zod.innerType._zod.run(n, r);
+}), Ys = /* @__PURE__ */ f("$ZodCustom", (e, t) => {
+  V.init(e, t), k.init(e, t), e._zod.parse = (n, r) => n, e._zod.check = (n) => {
+    let r = n.value, o = t.fn(r);
+    if (o instanceof Promise)
+      return o.then((i) => Yi(i, n, r, e));
+    Yi(o, n, r, e);
+  };
+});
+function Yi(e, t, n, r) {
+  if (!e) {
+    let o = {
+      code: "custom",
+      input: n,
+      inst: r,
+      // incorporates params.error into issue reporting
+      path: [...r._zod.def.path ?? []],
+      // incorporates params.error into issue reporting
+      continue: !r._zod.def.abort
+      // params: inst._zod.def.params,
+    };
+    r._zod.def.params && (o.params = r._zod.def.params), t.issues.push(Ae(o));
+  }
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/memoizer.js
+var er = class extends Error {
+  constructor() {
+    super("Cannot parse a reference cycle that closes through a transform"), this.name = "ZodCyclicError";
+  }
+}, tr = "~memo", qs = [];
+function Hs(e) {
+  return e !== null && typeof e == "object";
+}
+function Qn(e) {
+  return e.map((t) => t.path ? { ...t, path: t.path.slice() } : { ...t });
+}
+var Xs = /* @__PURE__ */ new WeakMap(), Ke = 0, Ot = 1, We = 2;
+function Rt(e, t, n) {
+  let r = Xs.get(e);
+  if (r !== void 0)
+    return r ? We : Ke;
+  if (t.has(e))
+    return We;
+  t.add(e);
+  let o = Ke, i = (u) => {
+    if (o !== We && u?._zod) {
+      let d = Rt(u, t, n);
+      d > o && (o = d);
+    }
+  }, s = (u, d) => {
+    let m = Ke;
+    for (let g of Reflect.ownKeys(u)) {
+      let y = Object.getOwnPropertyDescriptor(u, g);
+      if (d && !y.enumerable)
+        continue;
+      let x = y.get ? Ot : y.value?._zod ? Rt(y.value, t, n) : Ke;
+      x > m && (m = x);
+    }
+    return m;
+  }, a = (u) => {
+    u > o && (o = u);
+  }, c = e._zod.def, l = c.type;
+  switch (l) {
+    case "object": {
+      let u = Ce(c);
+      a(u ? s(u, !0) : Ot), i(c.catchall);
+      break;
+    }
+    case "array":
+      i(c.element);
+      break;
+    case "tuple":
+      for (let u of c.items)
+        i(u);
+      i(c.rest);
+      break;
+    case "record":
+    case "map":
+      i(c.keyType), i(c.valueType);
+      break;
+    case "set":
+      i(c.valueType);
+      break;
+    case "union":
+      for (let u of c.options)
+        i(u);
+      break;
+    case "intersection":
+      i(c.left), i(c.right);
+      break;
+    case "optional":
+    case "nullable":
+    case "default":
+    case "prefault":
+    case "catch":
+    case "readonly":
+    case "nonoptional":
+    case "promise":
+    case "success":
+      i(c.innerType);
+      break;
+    case "pipe":
+      i(c.in), i(c.out);
+      break;
+    case "function":
+      i(c.input), i(c.output);
+      break;
+    // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
+    case "lazy": {
+      let u = c._cachedInner ?? (n ? e._zod.innerType : void 0);
+      a(u ? Rt(u, t, !1) : Ot);
+      break;
+    }
+    // a leaf by choice: `parts` are regex fragments, not data positions
+    case "template_literal":
+    // leaves
+    case "string":
+    case "number":
+    case "int":
+    case "boolean":
+    case "bigint":
+    case "symbol":
+    case "undefined":
+    case "null":
+    case "void":
+    case "never":
+    case "any":
+    case "unknown":
+    case "date":
+    case "nan":
+    case "enum":
+    case "literal":
+    case "file":
+    case "transform":
+    case "custom":
+      break;
+    default:
+      for (let u in c) {
+        let d = Object.getOwnPropertyDescriptor(c, u);
+        if (!d || d.get)
+          continue;
+        let m = d.value;
+        if (!(!m || typeof m != "object")) {
+          if (m._zod)
+            i(m);
+          else if (Array.isArray(m))
+            for (let g of m)
+              i(g);
+        }
+      }
+  }
+  return t.delete(e), ap(e, o);
+}
+function ap(e, t) {
+  return t !== Ot && Xs.set(e, t === We), t;
+}
+function cp(e, t) {
+  let n = e.buckets.get(t);
+  return n || (n = /* @__PURE__ */ new WeakMap(), e.buckets.set(t, n)), n;
+}
+var Ct, At = [], up = {
+  alloc(e, t, n) {
+    let r = Ct;
+    if (!r)
+      return n;
+    Ct = void 0;
+    let o = { value: n, issues: null };
+    return r.set(t.value, o), At.push(o), n;
+  },
+  guard(e) {
+    var t;
+    (t = e._zod).deferred ?? (t.deferred = []), e._zod.deferred.push(() => {
+      let n = e._zod.parse, r = (o, i) => {
+        if (i.direction !== "backward" && lp(i, o.value))
+          throw new er();
+        return n(o, i);
+      };
+      e._zod.parse = r, e._zod.run === n && (e._zod.run = r);
+    });
+  },
+  attach(e) {
+    var t;
+    let n, r = !1, o, i;
+    (t = e._zod).deferred ?? (t.deferred = []), e._zod.deferred.push(() => {
+      let s = e._zod.parse, a = (c, l) => {
+        if (n === void 0) {
+          let I = Rt(e, /* @__PURE__ */ new Set(), !1);
+          if (I === Ke)
+            return e._zod.parse = s, e._zod.run === a && (e._zod.run = s), s(c, l);
+          I === We || r ? n = !0 : r = !0;
+        }
+        let u = c.value;
+        if (!Hs(u))
+          return s(c, l);
+        let d = l[tr];
+        d || (d = { buckets: /* @__PURE__ */ new WeakMap(), backEdges: void 0 }, l[tr] = d);
+        let m;
+        o === l ? m = i : (m = cp(d, e), o = l, i = m);
+        let g = m.get(u);
+        if (g)
+          return c.value = g.value, g.issues ? g.issues.length && c.issues.push(...Qn(g.issues)) : (c.memo = !0, d.backEdges ?? (d.backEdges = /* @__PURE__ */ new WeakSet()), d.backEdges.add(g.value)), c;
+        Ct = m;
+        let y = At.length, x = s(c, l);
+        Ct = void 0;
+        let T = At.length > y ? At.pop() : void 0;
+        return x instanceof Promise ? x.then((I) => (T && (T.issues = I.issues.length ? Qn(I.issues) : qs), I)) : (T && (T.issues = x.issues.length ? Qn(x.issues) : qs), x);
+      };
+      e._zod.parse = a, e._zod.run === s && (e._zod.run = a);
+    });
+  }
+};
+function Qs() {
+  return up;
+}
+function lp(e, t) {
+  let n = e[tr]?.backEdges;
+  return n !== void 0 && Hs(t) && n.has(t);
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/en.js
+var pp = () => {
+  let e = {
+    string: { unit: "characters", verb: "to have" },
+    file: { unit: "bytes", verb: "to have" },
+    array: { unit: "items", verb: "to have" },
+    set: { unit: "items", verb: "to have" },
+    map: { unit: "entries", verb: "to have" }
+  };
+  function t(i) {
+    return e[i] ?? null;
+  }
+  let n = {
+    regex: "input",
+    email: "email address",
+    url: "URL",
+    emoji: "emoji",
+    uuid: "UUID",
+    uuidv4: "UUIDv4",
+    uuidv6: "UUIDv6",
+    nanoid: "nanoid",
+    guid: "GUID",
+    cuid: "cuid",
+    cuid2: "cuid2",
+    ulid: "ULID",
+    xid: "XID",
+    ksuid: "KSUID",
+    datetime: "ISO datetime",
+    date: "ISO date",
+    time: "ISO time",
+    duration: "ISO duration",
+    ipv4: "IPv4 address",
+    ipv6: "IPv6 address",
+    mac: "MAC address",
+    cidrv4: "IPv4 range",
+    cidrv6: "IPv6 range",
+    base64: "base64-encoded string",
+    base64url: "base64url-encoded string",
+    json_string: "JSON string",
+    e164: "E.164 number",
+    currency_code: "currency code",
+    credit_card: "credit card number",
+    iban: "IBAN",
+    jwt: "JWT",
+    template_literal: "input"
+  }, r = {
+    // Compatibility: "nan" -> "NaN" for display
+    nan: "NaN"
+    // All other type names omitted - they fall back to raw values via ?? operator
+  };
+  function o(i, s) {
+    return i === "number" && typeof s == "number" && !Number.isFinite(s) ? String(s) : r[i] ?? i;
+  }
+  return (i) => {
+    switch (i.code) {
+      case "invalid_type": {
+        let s = o(i.expected), a = Nn(i.input), c = o(a, i.input);
+        return `Invalid input: expected ${s}, received ${c}`;
+      }
+      case "invalid_value":
+        return i.values.length === 1 ? `Invalid input: expected ${dt(i.values[0])}` : `Invalid option: expected one of ${lt(i.values, "|")}`;
+      case "too_big": {
+        let s = i.exact ? "exactly " : i.inclusive ? "<=" : "<", a = t(i.origin);
+        return a ? `Too big: expected ${i.origin ?? "value"} to have ${s}${i.maximum.toString()} ${a.unit ?? "elements"}` : `Too big: expected ${i.origin ?? "value"} to be ${s}${i.maximum.toString()}`;
+      }
+      case "too_small": {
+        let s = i.exact ? "exactly " : i.inclusive ? ">=" : ">", a = t(i.origin);
+        return a ? `Too small: expected ${i.origin} to have ${s}${i.minimum.toString()} ${a.unit}` : `Too small: expected ${i.origin} to be ${s}${i.minimum.toString()}`;
+      }
+      case "invalid_format": {
+        let s = i;
+        return s.format === "starts_with" ? `Invalid string: must start with "${s.prefix}"` : s.format === "ends_with" ? `Invalid string: must end with "${s.suffix}"` : s.format === "includes" ? `Invalid string: must include "${s.includes}"` : s.format === "regex" ? `Invalid string: must match pattern ${s.pattern}` : `Invalid ${n[s.format] ?? i.format}`;
+      }
+      case "not_multiple_of":
+        return `Invalid number: must be a multiple of ${i.divisor}`;
+      case "unrecognized_keys":
+        return `Unrecognized key${i.keys.length > 1 ? "s" : ""}: ${lt(i.keys, ", ")}`;
+      case "invalid_key":
+        return `Invalid key in ${i.origin}`;
+      case "invalid_union":
+        return i.options && Array.isArray(i.options) && i.options.length > 0 ? `Invalid discriminator value. Expected ${i.options.map((a) => `'${a}'`).join(" | ")}` : i.inclusive === !1 ? "Invalid input: more than one option matched" : "Invalid input";
+      case "invalid_element":
+        return `Invalid value in ${i.origin}`;
+      default:
+        return "Invalid input";
+    }
+  };
+};
+function ea() {
+  return {
+    localeError: pp()
+  };
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/registries.js
+var ta;
+var nr = class {
+  constructor() {
+    this._map = /* @__PURE__ */ new WeakMap(), this._idmap = /* @__PURE__ */ new Map();
+  }
+  add(t, ...n) {
+    let r = n[0];
+    return this._map.set(t, r), r && typeof r == "object" && "id" in r && this._idmap.set(r.id, t), this;
+  }
+  clear() {
+    return this._map = /* @__PURE__ */ new WeakMap(), this._idmap = /* @__PURE__ */ new Map(), this;
+  }
+  remove(t) {
+    let n = this._map.get(t);
+    return n && typeof n == "object" && "id" in n && this._idmap.delete(n.id), this._map.delete(t), this;
+  }
+  get(t) {
+    let n = t._zod.parent;
+    if (n) {
+      let r = { ...this.get(n) ?? {} };
+      delete r.id;
+      let o = { ...r, ...this._map.get(t) };
+      return Object.keys(o).length ? o : void 0;
+    }
+    return this._map.get(t);
+  }
+  has(t) {
+    return this._map.has(t);
+  }
+};
+function dp() {
+  return new nr();
+}
+(ta = globalThis).__zod_globalRegistry ?? (ta.__zod_globalRegistry = dp());
+var _e = globalThis.__zod_globalRegistry;
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/api.js
+function na(e) {
+  return e.checks && (e.checks = [...e.checks]), e;
+}
+// @__NO_SIDE_EFFECTS__
+function ra(e, t) {
+  return new e(na({ type: "string", ..._(t) }));
+}
+// @__NO_SIDE_EFFECTS__
+function oa(e, t) {
+  return new e({
+    type: "string",
+    format: "email",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ia(e, t) {
+  return new e({
+    type: "string",
+    format: "guid",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function sa(e, t) {
+  return new e({
+    type: "string",
+    format: "uuid",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function aa(e, t) {
+  return new e({
+    type: "string",
+    format: "uuid",
+    check: "string_format",
+    abort: !1,
+    version: "v4",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ca(e, t) {
+  return new e({
+    type: "string",
+    format: "uuid",
+    check: "string_format",
+    abort: !1,
+    version: "v6",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ua(e, t) {
+  return new e({
+    type: "string",
+    format: "uuid",
+    check: "string_format",
+    abort: !1,
+    version: "v7",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function la(e, t) {
+  return new e({
+    type: "string",
+    format: "url",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function pa(e, t) {
+  return new e({
+    type: "string",
+    format: "emoji",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function da(e, t) {
+  return new e({
+    type: "string",
+    format: "nanoid",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function fa(e, t) {
+  return new e({
+    type: "string",
+    format: "cuid",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ma(e, t) {
+  return new e({
+    type: "string",
+    format: "cuid2",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ga(e, t) {
+  return new e({
+    type: "string",
+    format: "ulid",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ya(e, t) {
+  return new e({
+    type: "string",
+    format: "xid",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ha(e, t) {
+  return new e({
+    type: "string",
+    format: "ksuid",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ba(e, t) {
+  return new e({
+    type: "string",
+    format: "ipv4",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function xa(e, t) {
+  return new e({
+    type: "string",
+    format: "ipv6",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Ta(e, t) {
+  return new e({
+    type: "string",
+    format: "cidrv4",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function _a(e, t) {
+  return new e({
+    type: "string",
+    format: "cidrv6",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function wa(e, t) {
+  return new e({
+    type: "string",
+    format: "base64",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function za(e, t) {
+  return new e({
+    type: "string",
+    format: "base64url",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function va(e, t) {
+  return new e({
+    type: "string",
+    format: "e164",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Sa(e, t) {
+  return new e({
+    type: "string",
+    format: "jwt",
+    check: "string_format",
+    abort: !1,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Ea(e, t) {
+  return new e({
+    type: "string",
+    format: "datetime",
+    check: "string_format",
+    offset: !1,
+    local: !1,
+    precision: null,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Ia(e, t) {
+  return new e({
+    type: "string",
+    format: "date",
+    check: "string_format",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ka(e, t) {
+  return new e({
+    type: "string",
+    format: "time",
+    check: "string_format",
+    precision: null,
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Ca(e, t) {
+  return new e({
+    type: "string",
+    format: "duration",
+    check: "string_format",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Aa(e, t) {
+  return new e(na({ type: "number", checks: [], ..._(t) }));
+}
+// @__NO_SIDE_EFFECTS__
+function Oa(e, t) {
+  return new e({
+    type: "number",
+    check: "number_format",
+    abort: !1,
+    format: "safeint",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Ra(e, t) {
+  return new e({
+    type: "boolean",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function $a(e, t) {
+  return new e({
+    type: "null",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Na(e) {
+  return new e({
+    type: "any"
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Pa(e) {
+  return new e({
+    type: "unknown"
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function La(e, t) {
+  return new e({
+    type: "never",
+    ..._(t)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function $t(e, t) {
+  return new Jn({
+    check: "less_than",
+    ..._(t),
+    value: e,
+    inclusive: !1
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Ye(e, t) {
+  return new Jn({
+    check: "less_than",
+    ..._(t),
+    value: e,
+    inclusive: !0
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Nt(e, t) {
+  return new Gn({
+    check: "greater_than",
+    ..._(t),
+    value: e,
+    inclusive: !1
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function qe(e, t) {
+  return new Gn({
+    check: "greater_than",
+    ..._(t),
+    value: e,
+    inclusive: !0
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Pt(e, t) {
+  return new Ei({
+    check: "multiple_of",
+    ..._(t),
+    value: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Lt(e, t) {
+  return new ki({
+    check: "max_length",
+    ..._(t),
+    maximum: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Re(e, t) {
+  return new Ci({
+    check: "min_length",
+    ..._(t),
+    minimum: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Dt(e, t) {
+  return new Ai({
+    check: "length_equals",
+    ..._(t),
+    length: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function rr(e, t) {
+  return new Oi({
+    check: "string_format",
+    format: "regex",
+    ..._(t),
+    pattern: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function or(e) {
+  return new Ri({
+    check: "string_format",
+    format: "lowercase",
+    ..._(e)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ir(e) {
+  return new $i({
+    check: "string_format",
+    format: "uppercase",
+    ..._(e)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function sr(e, t) {
+  return new Ni({
+    check: "string_format",
+    format: "includes",
+    ..._(t),
+    includes: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ar(e, t) {
+  return new Pi({
+    check: "string_format",
+    format: "starts_with",
+    ..._(t),
+    prefix: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function cr(e, t) {
+  return new Li({
+    check: "string_format",
+    format: "ends_with",
+    ..._(t),
+    suffix: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function be(e) {
+  return new Di({
+    check: "overwrite",
+    tx: e
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function ur(e) {
+  return /* @__PURE__ */ be((t) => t.normalize(e));
+}
+// @__NO_SIDE_EFFECTS__
+function lr() {
+  return /* @__PURE__ */ be((e) => e.trim());
+}
+// @__NO_SIDE_EFFECTS__
+function pr() {
+  return /* @__PURE__ */ be((e) => e.toLowerCase());
+}
+// @__NO_SIDE_EFFECTS__
+function dr() {
+  return /* @__PURE__ */ be((e) => e.toUpperCase());
+}
+// @__NO_SIDE_EFFECTS__
+function fr() {
+  return /* @__PURE__ */ be((e) => Cn(e));
+}
+// @__NO_SIDE_EFFECTS__
+function Da(e, t, n) {
+  return new e({
+    type: "array",
+    element: t,
+    // get element() {
+    //   return element;
+    // },
+    ..._(n)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Ma(e, t, n) {
+  return new e({
+    type: "custom",
+    check: "custom",
+    fn: t,
+    ..._(n)
+  });
+}
+// @__NO_SIDE_EFFECTS__
+function Za(e, t) {
+  let n = /* @__PURE__ */ fp((r) => (r.addIssue = (o) => {
+    if (typeof o == "string")
+      r.issues.push(Ae(o, r.value, n._zod.def));
+    else {
+      let i = o;
+      i.fatal && (i.continue = !1), i.code ?? (i.code = "custom"), "input" in i || (i.input = r.value), i.inst ?? (i.inst = n), i.continue ?? (i.continue = !n._zod.def.abort), r.issues.push(Ae(i));
+    }
+  }, e(r.value, r)), t);
+  return n;
+}
+// @__NO_SIDE_EFFECTS__
+function fp(e, t) {
+  let n = new V({
+    check: "custom",
+    ..._(t)
+  });
+  return n._zod.check = e, n;
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/to-json-schema.js
+function He(e, ...t) {
+  for (let n of t)
+    for (let r of Reflect.ownKeys(n))
+      Object.prototype.propertyIsEnumerable.call(n, r) && K(e, r, n[r]);
+  return e;
+}
+function Qe(e) {
+  let t = e?.target ?? "draft-2020-12";
+  return t === "draft-4" && (t = "draft-04"), t === "draft-7" && (t = "draft-07"), {
+    processors: e.processors ?? {},
+    metadataRegistry: e?.metadata ?? _e,
+    target: t,
+    unrepresentable: e?.unrepresentable ?? "throw",
+    override: e?.override ?? (() => {
+    }),
+    io: e?.io ?? "output",
+    counter: 0,
+    seen: /* @__PURE__ */ new Map(),
+    sharedDefsExtractedFor: void 0,
+    sharedEmitDoneFor: void 0,
+    cycles: e?.cycles ?? "ref",
+    reused: e?.reused ?? "inline",
+    intersections: [],
+    deferred: [],
+    external: e?.external ?? void 0
+  };
+}
+function F(e, t, n, r, o) {
+  let i = typeof t.unrepresentable == "function" ? t.unrepresentable({ zodSchema: e, path: r.path, message: o }) : t.unrepresentable;
+  if (i === "any")
+    return !1;
+  if (i === void 0 || i === "throw")
+    throw new Error(o);
+  return Object.assign(n, i), !0;
+}
+function C(e, t, n = { path: [], schemaPath: [] }) {
+  var r;
+  let o = e._zod.def, i = t.seen.get(e);
+  if (i)
+    return i.count++, n.schemaPath.includes(e) && (i.cycle = n.path), i.schema;
+  let s = { schema: {}, count: 1, cycle: void 0, path: n.path };
+  t.seen.set(e, s), t.sharedDefsExtractedFor = void 0, t.sharedEmitDoneFor = void 0;
+  let a = e._zod.toJSONSchema?.();
+  if (a)
+    s.schema = a;
+  else {
+    let u = {
+      ...n,
+      schemaPath: [...n.schemaPath, e],
+      path: n.path
+    };
+    if (e._zod.processJSONSchema)
+      e._zod.processJSONSchema(t, s.schema, u);
+    else {
+      let m = s.schema, g = t.processors[o.type];
+      if (!g)
+        throw new Error(`[toJSONSchema]: Non-representable type encountered: ${o.type}`);
+      g(e, t, m, u);
+    }
+    let d = e._zod.parent;
+    d && (s.ref || (s.ref = d), C(d, t, u), t.seen.get(d).isParent = !0);
+  }
+  let c = t.metadataRegistry.get(e);
+  return c && He(s.schema, c), t.io === "input" && G(e) && (delete s.schema.examples, delete s.schema.default), t.io === "input" && "_prefault" in s.schema && ((r = s.schema).default ?? (r.default = s.schema._prefault)), delete s.schema._prefault, t.seen.get(e).schema;
+}
+function ja(e) {
+  return e.replace(/~/g, "~0").replace(/\//g, "~1");
+}
+function et(e, t) {
+  let n = e.seen.get(t);
+  if (!n)
+    throw new Error("Unprocessed schema. This is a bug in Zod.");
+  if (e.external && e.sharedDefsExtractedFor === e.external)
+    return;
+  let r = /* @__PURE__ */ new Map();
+  for (let s of e.seen.entries()) {
+    let a = e.metadataRegistry.get(s[0])?.id;
+    if (a) {
+      let c = r.get(a);
+      if (c && c !== s[0])
+        throw new Error(`Duplicate schema id "${a}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
+      r.set(a, s[0]);
+    }
+  }
+  let o = (s) => {
+    let a = e.target === "draft-2020-12" ? "$defs" : "definitions";
+    if (e.external) {
+      let d = e.external.registry.get(s[0])?.id, m = e.external.uri ?? ((y) => y);
+      if (d)
+        return { ref: m(d) };
+      let g = s[1].defId ?? s[1].schema.id ?? `schema${e.counter++}`;
+      return s[1].defId = g, { defId: g, ref: `${m("__shared")}#/${a}/${ja(g)}` };
+    }
+    let c = "#", l = `${c}/${a}/`;
+    if (s[1] === n && !s[1].schema.id)
+      return { ref: c };
+    let u = s[1].schema.id ?? `__schema${e.counter++}`;
+    return { defId: u, ref: l + ja(u) };
+  }, i = (s) => {
+    if (s[1].schema.$ref)
+      return;
+    let a = s[1], { ref: c, defId: l } = o(s);
+    a.def = { ...a.schema }, l && (a.defId = l);
+    let u = a.schema;
+    for (let d in u)
+      delete u[d];
+    u.$ref = c;
+  };
+  if (e.cycles === "throw")
+    for (let s of e.seen.entries()) {
+      let a = s[1];
+      if (a.cycle)
+        throw new Error(`Cycle detected: #/${a.cycle?.join("/")}/<root>
+
+Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.`);
+    }
+  for (let s of e.seen.entries()) {
+    let a = s[1];
+    if (t === s[0]) {
+      i(s);
+      continue;
+    }
+    if (e.external) {
+      let l = e.external.registry.get(s[0])?.id;
+      if (t !== s[0] && l) {
+        i(s);
+        continue;
+      }
+    }
+    if (e.metadataRegistry.get(s[0])?.id) {
+      i(s);
+      continue;
+    }
+    if (a.cycle) {
+      i(s);
+      continue;
+    }
+    a.count > 1 && e.reused === "ref" && i(s);
+  }
+  e.external && (e.sharedDefsExtractedFor = e.external);
+}
+function Va(e) {
+  let t = e.anyOf;
+  if (!Array.isArray(t) || t.length === 0 || e.type !== void 0)
+    return;
+  let n = [];
+  for (let r of t) {
+    if (!r || typeof r != "object")
+      return;
+    Va(r);
+    let o = Object.keys(r);
+    if (o.length !== 1 || o[0] !== "type")
+      return;
+    let i = r.type;
+    for (let s of Array.isArray(i) ? i : [i]) {
+      if (typeof s != "string")
+        return;
+      n.includes(s) || n.push(s);
+    }
+  }
+  delete e.anyOf, e.type = n.length === 1 ? n[0] : n;
+}
+var Ua = /* @__PURE__ */ new Set(["type", "properties", "required", "additionalProperties"]), Fa = ["oneOf", "anyOf"];
+function Ba(e) {
+  let t = e.additionalProperties;
+  return t === void 0 || t === !1 || typeof t != "object" || t === null ? null : Object.keys(t).length ? t : null;
+}
+function mr(e) {
+  let t = [];
+  for (let i of e) {
+    if (typeof i != "object" || i.type !== "object")
+      return null;
+    for (let s in i)
+      if (!Ua.has(s))
+        return null;
+    t.push(i);
+  }
+  let n = {}, r = /* @__PURE__ */ new Set();
+  for (let i of t) {
+    for (let s in i.properties) {
+      if (Object.prototype.hasOwnProperty.call(n, s))
+        continue;
+      let a = [];
+      for (let l of t) {
+        let u = l.properties?.[s] ?? Ba(l);
+        u != null && (a.some((d) => JSON.stringify(d) === JSON.stringify(u)) || a.push(u));
+      }
+      let c = a.length === 1 ? a[0] : mr(a) ?? { allOf: a };
+      K(n, s, c);
+    }
+    for (let s of i.required ?? [])
+      r.add(s);
+  }
+  let o = { type: "object", properties: n };
+  if (r.size && (o.required = [...r]), t.every((i) => i.additionalProperties === !1))
+    o.additionalProperties = !1;
+  else {
+    let i = [];
+    for (let s of t) {
+      let a = Ba(s);
+      a && !i.some((c) => JSON.stringify(c) === JSON.stringify(a)) && i.push(a);
+    }
+    i.length === 1 ? o.additionalProperties = i[0] : i.length > 1 && (o.additionalProperties = { allOf: i });
+  }
+  return o;
+}
+function mp(e) {
+  let t = e.allOf;
+  if (!Array.isArray(t) || t.length < 2)
+    return;
+  for (let o of Ua)
+    if (o in e)
+      return;
+  let n = t.filter((o) => Fa.some((i) => Array.isArray(o[i]))), r = null;
+  if (!n.length)
+    r = mr(t);
+  else {
+    let o = n[0], i = Fa.find((c) => Array.isArray(o[c]));
+    if (Object.keys(o).length !== 1)
+      return;
+    let s = t.filter((c) => c !== o), a = o[i].map((c) => mr([...s, c]));
+    if (a.some((c) => !c))
+      return;
+    r = { [i]: a };
+  }
+  r && (delete e.allOf, He(e, r));
+}
+function tt(e, t) {
+  let n = e.seen.get(t);
+  if (!n)
+    throw new Error("Unprocessed schema. This is a bug in Zod.");
+  let r = (a) => {
+    let c = e.seen.get(a);
+    if (c.ref === null)
+      return;
+    let l = c.def ?? c.schema, u = { ...l }, d = c.ref;
+    if (c.ref = null, d) {
+      r(d);
+      let g = e.seen.get(d), y = g.schema;
+      if (y.$ref && (e.target === "draft-07" || e.target === "draft-04" || e.target === "openapi-3.0") ? (l.allOf = l.allOf ?? [], l.allOf.push(y)) : He(l, y), He(l, u), a._zod.parent === d)
+        for (let T in l)
+          T === "$ref" || T === "allOf" || T in u || delete l[T];
+      if (y.$ref && g.def)
+        for (let T in l)
+          T === "$ref" || T === "allOf" || T in g.def && JSON.stringify(l[T]) === JSON.stringify(g.def[T]) && delete l[T];
+    }
+    let m = a._zod.parent;
+    if (m && m !== d) {
+      r(m);
+      let g = e.seen.get(m);
+      if (g?.schema.$ref && (l.$ref = g.schema.$ref, g.def))
+        for (let y in l)
+          y === "$ref" || y === "allOf" || y in g.def && JSON.stringify(l[y]) === JSON.stringify(g.def[y]) && delete l[y];
+    }
+    e.override({
+      zodSchema: a,
+      jsonSchema: l,
+      path: c.path ?? []
+    });
+  };
+  if (!e.external || e.sharedEmitDoneFor !== e.external) {
+    for (let a of [...e.seen.entries()].reverse())
+      r(a[0]);
+    if (e.target !== "openapi-3.0")
+      for (let a of e.seen.entries())
+        Va(a[1].def ?? a[1].schema);
+    for (let a of e.deferred)
+      a();
+    if (e.intersections.length) {
+      let a = /* @__PURE__ */ new Map();
+      for (let c of e.seen.values())
+        for (let l of [c.schema, c.def]) {
+          let u = l?.allOf;
+          if (!Array.isArray(u))
+            continue;
+          let d = a.get(u);
+          d ? d.push(l) : a.set(u, [l]);
+        }
+      for (let c of e.intersections)
+        for (let l of a.get(c) ?? [])
+          mp(l);
+    }
+  }
+  let o = {};
+  if (e.target === "draft-2020-12" ? o.$schema = "https://json-schema.org/draft/2020-12/schema" : e.target === "draft-07" ? o.$schema = "http://json-schema.org/draft-07/schema#" : e.target === "draft-04" ? o.$schema = "http://json-schema.org/draft-04/schema#" : e.target, e.external?.uri) {
+    let a = e.external.registry.get(t)?.id;
+    if (!a)
+      throw new Error("Schema is missing an `id` property");
+    o.$id = e.external.uri(a);
+  }
+  He(o, n.defId ? n.schema : n.def ?? n.schema);
+  let i = e.metadataRegistry.get(t)?.id;
+  i !== void 0 && o.id === i && delete o.id;
+  let s = e.external?.defs ?? {};
+  if (!e.external || e.sharedEmitDoneFor !== e.external)
+    for (let a of e.seen.entries()) {
+      let c = a[1];
+      c.def && c.defId && (c.def.id === c.defId && delete c.def.id, K(s, c.defId, c.def));
+    }
+  e.external && (e.sharedEmitDoneFor = e.external), e.external || Object.keys(s).length > 0 && (e.target === "draft-2020-12" ? o.$defs = s : o.definitions = s);
+  try {
+    let a = JSON.parse(JSON.stringify(o));
+    return Object.defineProperty(a, "~standard", {
+      value: {
+        ...t["~standard"],
+        jsonSchema: {
+          input: Xe(t, "input", e.processors),
+          output: Xe(t, "output", e.processors)
+        }
+      },
+      enumerable: !1,
+      writable: !1
+    }), a;
+  } catch {
+    throw new Error("Error converting schema to JSON.");
+  }
+}
+function G(e, t) {
+  let n = t ?? { seen: /* @__PURE__ */ new Set() };
+  if (n.seen.has(e))
+    return !1;
+  n.seen.add(e);
+  let r = e._zod.def;
+  if (r.type === "transform")
+    return !0;
+  if (r.type === "array")
+    return G(r.element, n);
+  if (r.type === "set")
+    return G(r.valueType, n);
+  if (r.type === "lazy")
+    return G(r.getter(), n);
+  if (r.type === "promise" || r.type === "optional" || r.type === "nonoptional" || r.type === "nullable" || r.type === "readonly" || r.type === "default" || r.type === "prefault" || r.type === "catch")
+    return G(r.innerType, n);
+  if (r.type === "intersection")
+    return G(r.left, n) || G(r.right, n);
+  if (r.type === "record" || r.type === "map")
+    return G(r.keyType, n) || G(r.valueType, n);
+  if (r.type === "pipe")
+    return e._zod.traits.has("$ZodCodec") ? !0 : G(r.in, n) || G(r.out, n);
+  if (r.type === "object") {
+    for (let o in r.shape)
+      if (G(r.shape[o], n))
+        return !0;
+    return !1;
+  }
+  if (r.type === "union") {
+    for (let o of r.options)
+      if (G(o, n))
+        return !0;
+    return !1;
+  }
+  if (r.type === "tuple") {
+    for (let o of r.items)
+      if (G(o, n))
+        return !0;
+    return !!(r.rest && G(r.rest, n));
+  }
+  return !1;
+}
+var Ja = (e, t = {}) => (n) => {
+  let r = Qe({ ...n, processors: t });
+  return C(e, r), et(r, e), tt(r, e);
+}, Xe = (e, t, n = {}) => (r) => {
+  let { libraryOptions: o, target: i } = r ?? {}, s = Qe({ ...o ?? {}, target: i, io: t, processors: n });
+  return C(e, s), et(s, e), tt(s, e);
+};
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/json-schema-processors.js
+var $e = (e, t, n) => {
+  (e[t] === void 0 || n > e[t]) && (e[t] = n);
+}, Ne = (e, t, n) => {
+  (e[t] === void 0 || n < e[t]) && (e[t] = n);
+}, Ga = (e, t) => {
+  $e(e, "minimum", t), Ne(e, "maximum", t);
+}, Ha = (e, t) => {
+  e.multipleOf ?? (e.multipleOf = []), e.multipleOf.includes(t) || e.multipleOf.push(t);
+}, Xa = (e, t) => {
+  e.patterns ?? (e.patterns = /* @__PURE__ */ new Set()), e.patterns.add(t);
+}, Qa = (e, t) => {
+  e.mime = e.mime ? e.mime.filter((n) => t.includes(n)) : [...t];
+}, ec = (e, t) => {
+  e.format = t, t.includes("int") && (e.isInt = !0);
+}, Ka = (e, t) => $e(e, "minimum", t.minimum), Wa = (e, t) => Ne(e, "maximum", t.maximum), Ya = (e) => (t, n) => {
+  ec(t, n.format);
+  let [r, o] = e[n.format];
+  $e(t, "minimum", r), Ne(t, "maximum", o);
+}, gp = {
+  greater_than: (e, t) => $e(e, t.inclusive ? "minimum" : "exclusiveMinimum", t.value),
+  less_than: (e, t) => Ne(e, t.inclusive ? "maximum" : "exclusiveMaximum", t.value),
+  multiple_of: (e, t) => Ha(e, t.value),
+  number_format: Ya(je),
+  bigint_format: Ya(ft),
+  min_length: Ka,
+  max_length: Wa,
+  length_equals: (e, t) => Ga(e, t.length),
+  min_size: Ka,
+  max_size: Wa,
+  size_equals: (e, t) => Ga(e, t.size),
+  string_format: (e, t) => {
+    ec(e, t.format), t.pattern && Xa(e, t.pattern), (t.format === "base64" || t.format === "base64url") && (e.contentEncoding = t.format), (t.local || t.precision === -1) && (e.laxFormat = !0);
+  },
+  mime_type: (e, t) => Qa(e, t.mime)
+};
+function Y(e) {
+  let t = {}, n = e._zod.def, r = e._zod.traits.has("$ZodCheck") ? [e, ...n.checks ?? []] : n.checks ?? [];
+  for (let i of r)
+    gp[i._zod.def.check]?.(t, i._zod.def);
+  let o = e._zod.bag;
+  o.minimum !== void 0 && $e(t, "minimum", o.minimum), o.exclusiveMinimum !== void 0 && $e(t, "exclusiveMinimum", o.exclusiveMinimum), o.maximum !== void 0 && Ne(t, "maximum", o.maximum), o.exclusiveMaximum !== void 0 && Ne(t, "exclusiveMaximum", o.exclusiveMaximum), o.multipleOf !== void 0 && Ha(t, o.multipleOf), o.format !== void 0 && (t.format ?? (t.format = o.format), o.format.includes("int") && (t.isInt = !0)), o.mime && Qa(t, o.mime);
+  for (let i of o.patterns ?? [])
+    Xa(t, i);
+  return t;
+}
+var yp = {
+  guid: "uuid",
+  url: "uri",
+  datetime: "date-time",
+  json_string: "json-string",
+  regex: ""
+  // do not set
+}, hp = /* @__PURE__ */ new Map([
+  [Yn, fi],
+  [kt, mi]
+]), tc = (e) => hp.get(e) ?? e, hr = (e, t, n, r) => {
+  let o = n;
+  o.type = "string";
+  let { minimum: i, maximum: s, format: a, patterns: c, contentEncoding: l, laxFormat: u } = Y(e);
+  if (typeof i == "number" && (o.minLength = i), typeof s == "number" && (o.maxLength = s), a && (o.format = yp[a] ?? a, o.format === "" && delete o.format, (a === "time" || u) && delete o.format), l && (o.contentEncoding = l), c && c.size > 0) {
+    let d = [...c].map(tc);
+    d.length === 1 ? o.pattern = d[0].source : d.length > 1 && (o.allOf = [
+      ...d.map((m) => ({
+        ...t.target === "draft-07" || t.target === "draft-04" || t.target === "openapi-3.0" ? { type: "string" } : {},
+        pattern: m.source
+      }))
+    ]);
+  }
+}, br = (e, t, n, r) => {
+  let o = n, { minimum: i, maximum: s, multipleOf: a, exclusiveMaximum: c, exclusiveMinimum: l, isInt: u } = Y(e);
+  o.type = u ? "integer" : "number";
+  let d = typeof l == "number" && l >= (i ?? Number.NEGATIVE_INFINITY), m = typeof c == "number" && c <= (s ?? Number.POSITIVE_INFINITY), g = t.target === "draft-04" || t.target === "openapi-3.0";
+  if (d ? g ? (o.minimum = l, o.exclusiveMinimum = !0) : o.exclusiveMinimum = l : typeof i == "number" && (o.minimum = i), m ? g ? (o.maximum = c, o.exclusiveMaximum = !0) : o.exclusiveMaximum = c : typeof s == "number" && (o.maximum = s), a) {
+    let y = /* @__PURE__ */ new Set();
+    for (let I of a)
+      Number.isFinite(I) && I !== 0 ? y.add(Math.abs(I)) : F(e, t, o, r, `A multipleOf divisor of ${I} cannot be represented in JSON Schema`);
+    let [x, ...T] = y;
+    x !== void 0 && (o.multipleOf = x), T.length && (o.allOf = [...o.allOf ?? [], ...T.map((I) => ({ multipleOf: I }))]);
+  }
+}, xr = (e, t, n, r) => {
+  n.type = "boolean";
+}, nc = (e, t, n, r) => {
+  F(e, t, n, r, "BigInt cannot be represented in JSON Schema");
+}, rc = (e, t, n, r) => {
+  F(e, t, n, r, "Symbols cannot be represented in JSON Schema");
+}, Tr = (e, t, n, r) => {
+  t.target === "openapi-3.0" ? (n.type = "string", n.nullable = !0, n.enum = [null]) : n.type = "null";
+}, oc = (e, t, n, r) => {
+  F(e, t, n, r, "Undefined cannot be represented in JSON Schema");
+}, ic = (e, t, n, r) => {
+  F(e, t, n, r, "Void cannot be represented in JSON Schema");
+}, _r = (e, t, n, r) => {
+  n.not = {};
+}, wr = (e, t, n, r) => {
+}, zr = (e, t, n, r) => {
+}, sc = (e, t, n, r) => {
+  F(e, t, n, r, "Date cannot be represented in JSON Schema");
+}, vr = (e, t, n, r) => {
+  let o = e._zod.def, i = Ee(o.entries);
+  if (i.length === 0) {
+    n.not = {};
+    return;
+  }
+  i.every((s) => typeof s == "number") && (n.type = "number"), i.every((s) => typeof s == "string") && (n.type = "string"), n.enum = i;
+}, Sr = (e, t, n, r) => {
+  let o = e._zod.def;
+  if (o.values.length === 0) {
+    n.not = {};
+    return;
+  }
+  let i = [];
+  for (let s of o.values)
+    if (s === void 0) {
+      if (F(e, t, n, r, "Literal `undefined` cannot be represented in JSON Schema"))
+        return;
+    } else if (typeof s == "bigint") {
+      if (F(e, t, n, r, "BigInt literals cannot be represented in JSON Schema"))
+        return;
+      i.push(Number(s));
+    } else
+      i.push(s);
+  if (i.length !== 0)
+    if (i.length === 1) {
+      let s = i[0];
+      n.type = s === null ? "null" : typeof s, t.target === "draft-04" || t.target === "openapi-3.0" ? n.enum = [s] : n.const = s;
+    } else
+      i.every((s) => typeof s == "number") && (n.type = "number"), i.every((s) => typeof s == "string") && (n.type = "string"), i.every((s) => typeof s == "boolean") && (n.type = "boolean"), i.every((s) => s === null) && (n.type = "null"), n.enum = i;
+}, ac = (e, t, n, r) => {
+  F(e, t, n, r, "NaN cannot be represented in JSON Schema");
+}, cc = (e, t, n, r) => {
+  let o = n, i = e._zod.pattern;
+  if (!i)
+    throw new Error("Pattern not found in template literal");
+  o.type = "string", o.pattern = i.source;
+}, uc = (e, t, n, r) => {
+  let o = n;
+  o.type = "string", o.format = "binary", o.contentEncoding = "binary";
+  let { minimum: i, maximum: s, mime: a } = Y(e);
+  i !== void 0 && (o.minLength = i), s !== void 0 && (o.maxLength = s), a && (a.length === 0 ? o.not = {} : a.length === 1 ? o.contentMediaType = a[0] : o.anyOf = a.map((c) => ({ contentMediaType: c })));
+}, lc = (e, t, n, r) => {
+  n.type = "boolean";
+}, Er = (e, t, n, r) => {
+  F(e, t, n, r, "Custom types cannot be represented in JSON Schema");
+}, pc = (e, t, n, r) => {
+  F(e, t, n, r, "Function types cannot be represented in JSON Schema");
+}, Ir = (e, t, n, r) => {
+  F(e, t, n, r, "Transforms cannot be represented in JSON Schema");
+}, dc = (e, t, n, r) => {
+  F(e, t, n, r, "Map cannot be represented in JSON Schema");
+}, fc = (e, t, n, r) => {
+  F(e, t, n, r, "Set cannot be represented in JSON Schema");
+}, kr = (e, t, n, r) => {
+  let o = n, i = e._zod.def, { minimum: s, maximum: a } = Y(e);
+  typeof s == "number" && (o.minItems = s), typeof a == "number" && (o.maxItems = a), o.type = "array", o.items = C(i.element, t, {
+    ...r,
+    path: [...r.path, "items"]
+  });
+};
+function nt(e) {
+  let t = e._zod.def;
+  return t.type === "pipe" && t.in._zod.traits.has("$ZodTransform") ? nt(t.out) : t.type === "catch" ? nt(t.innerType) : e._zod.optin;
+}
+var Cr = (e, t, n, r) => {
+  let o = n, i = e._zod.def, s = i.shape;
+  if (Object.getOwnPropertySymbols(s).length && F(e, t, o, r, "Symbol keys cannot be represented in JSON Schema"))
+    return;
+  o.type = "object", o.properties = {};
+  for (let l in s)
+    K(o.properties, l, C(s[l], t, {
+      ...r,
+      path: [...r.path, "properties", l]
+    }));
+  let c = [];
+  for (let l of Object.keys(s)) {
+    let u = i.shape[l];
+    (t.io === "input" ? nt(u) === void 0 : u._zod.optout === void 0) && c.push(l);
+  }
+  c.length > 0 && (o.required = c), i.catchall?._zod.def.type === "never" ? o.additionalProperties = !1 : i.catchall ? i.catchall && (o.additionalProperties = C(i.catchall, t, {
+    ...r,
+    path: [...r.path, "additionalProperties"]
+  })) : t.io === "output" && (o.additionalProperties = !1);
+}, Ar = (e, t, n, r) => {
+  let o = e._zod.def, i = o.inclusive === !1, s = o.options.map((a, c) => C(a, t, {
+    ...r,
+    path: [...r.path, i ? "oneOf" : "anyOf", c]
+  }));
+  i ? n.oneOf = s : n.anyOf = s;
+}, Or = (e, t, n, r) => {
+  let o = e._zod.def, i = C(o.left, t, {
+    ...r,
+    path: [...r.path, "allOf", 0]
+  }), s = C(o.right, t, {
+    ...r,
+    path: [...r.path, "allOf", 1]
+  }), a = (l) => "allOf" in l && Object.keys(l).length === 1, c = [
+    ...a(i) ? i.allOf : [i],
+    ...a(s) ? s.allOf : [s]
+  ];
+  n.allOf = c, t.intersections.push(c);
+}, mc = (e, t, n, r) => {
+  let o = n, i = e._zod.def;
+  o.type = "array";
+  let s = t.target === "draft-2020-12" ? "prefixItems" : "items", a = t.target === "draft-2020-12" || t.target === "openapi-3.0" ? "items" : "additionalItems", c = i.items.map((x, T) => C(x, t, {
+    ...r,
+    path: [...r.path, s, T]
+  })), l = i.rest ? C(i.rest, t, {
+    ...r,
+    path: [...r.path, a, ...t.target === "openapi-3.0" ? [i.items.length] : []]
+  }) : null, u = i.items.length;
+  for (; u > 0; ) {
+    let x = i.items[u - 1];
+    if (!(t.io === "input" ? nt(x) !== void 0 : x._zod.optout === "optional"))
+      break;
+    u--;
+  }
+  let d = i.items.length, m = !i.rest;
+  t.target === "draft-2020-12" ? (o.prefixItems = c, m ? o.items = !1 : l && (o.items = l), u > 0 && (o.minItems = u), m && (o.maxItems = d)) : t.target === "openapi-3.0" ? (o.items = {
+    anyOf: c
+  }, l && o.items.anyOf.push(l), u > 0 && (o.minItems = u), m && (o.maxItems = d)) : (o.items = c, m ? o.additionalItems = !1 : l && (o.additionalItems = l), u > 0 && (o.minItems = u), m && (o.maxItems = d));
+  let { minimum: g, maximum: y } = Y(e);
+  typeof g == "number" && (o.minItems = g), typeof y == "number" && (o.maxItems = y);
+};
+function gr(e, t, n) {
+  if (t.$ref) {
+    if (n.has(t))
+      return t;
+    n.add(t);
+    let y = e.get(t)?.def;
+    if (!y)
+      return t;
+    let x = gr(e, y, n);
+    return x === y ? t : x;
+  }
+  for (let y of ["anyOf", "oneOf"]) {
+    let x = t[y];
+    if (!Array.isArray(x))
+      continue;
+    let T = x.map((I) => gr(e, I, n));
+    T.some((I, J) => I !== x[J]) && (t = { ...t, [y]: T });
+  }
+  let r = Array.isArray(t.type) ? t.type : [t.type], o = !r.includes("string") && r.some((y) => y === "number" || y === "integer"), i = t.enum ?? (t.const !== void 0 ? [t.const] : void 0);
+  if (!o && !i?.some((y) => typeof y == "number"))
+    return t;
+  let { minimum: s, maximum: a, exclusiveMinimum: c, exclusiveMaximum: l, multipleOf: u, format: d, id: m, ...g } = t;
+  return g.enum ? g.enum = g.enum.map((y) => typeof y == "number" ? String(y) : y) : typeof g.const == "number" && (g.const = String(g.const)), o && (g.type = "string", i || (g.pattern = (r.includes("number") ? Ue : Vn).source)), g;
+}
+var yr = /* @__PURE__ */ new WeakMap();
+function bp(e) {
+  let t = /* @__PURE__ */ new Map();
+  for (let r of e.seen.values())
+    r.def && !t.has(r.schema) && t.set(r.schema, r);
+  let n = /* @__PURE__ */ new Map();
+  for (let r of yr.get(e) ?? []) {
+    let o = e.seen.get(r), i = (o?.def ?? o?.schema)?.propertyNames;
+    if (!i || i === !0 || n.has(i))
+      continue;
+    let s = gr(t, i, /* @__PURE__ */ new Set());
+    s !== i && n.set(i, s);
+  }
+  if (n.size)
+    for (let r of e.seen.values())
+      for (let o of [r.schema, r.def]) {
+        let i = o && n.get(o.propertyNames);
+        i && (o.propertyNames = i);
+      }
+}
+var Rr = (e, t, n, r) => {
+  let o = n, i = e._zod.def;
+  o.type = "object";
+  let s = i.keyType, a = Y(s).patterns;
+  if (i.mode === "loose" && a && a.size > 0) {
+    let u = C(i.valueType, t, {
+      ...r,
+      path: [...r.path, "patternProperties", "*"]
+    });
+    o.patternProperties = {};
+    for (let d of a)
+      K(o.patternProperties, tc(d).source, u);
+  } else {
+    if (t.target === "draft-07" || t.target === "draft-2020-12") {
+      o.propertyNames = C(i.keyType, t, {
+        ...r,
+        path: [...r.path, "propertyNames"]
+      });
+      let u = yr.get(t);
+      u || (u = [], yr.set(t, u), t.deferred.push(() => bp(t))), u.push(e);
+    }
+    o.additionalProperties = C(i.valueType, t, {
+      ...r,
+      path: [...r.path, "additionalProperties"]
+    });
+  }
+  let c = s._zod.values, l = t.io === "input" && nt(i.valueType) !== void 0;
+  if (c && !i.partial && !l) {
+    let u = [...c].filter((d) => typeof d == "string" || typeof d == "number");
+    u.length > 0 && (o.required = u.map(String));
+  }
+}, $r = (e, t, n, r) => {
+  let o = e._zod.def, i = C(o.innerType, t, r), s = t.seen.get(e);
+  t.target === "openapi-3.0" ? (s.ref = o.innerType, n.nullable = !0) : n.anyOf = [i, { type: "null" }];
+}, Nr = (e, t, n, r) => {
+  let o = e._zod.def;
+  C(o.innerType, t, r);
+  let i = t.seen.get(e);
+  i.ref = o.innerType;
+}, Pr = Symbol();
+function gc(e, t, n, r, o) {
+  let i = !1, s = JSON.stringify(e, (a, c) => typeof c != "bigint" ? c : (i = !0, null));
+  return i ? (F(t, n, r, o, "BigInt defaults cannot be represented in JSON Schema"), Pr) : JSON.parse(s);
+}
+var Lr = (e, t, n, r) => {
+  let o = e._zod.def;
+  C(o.innerType, t, r);
+  let i = t.seen.get(e);
+  i.ref = o.innerType;
+  let s = gc(o.defaultValue, e, t, n, r);
+  s !== Pr && (n.default = s);
+}, Dr = (e, t, n, r) => {
+  let o = e._zod.def;
+  C(o.innerType, t, r);
+  let i = t.seen.get(e);
+  if (i.ref = o.innerType, t.io !== "input")
+    return;
+  let s = gc(o.defaultValue, e, t, n, r);
+  s !== Pr && (n._prefault = s);
+}, Mr = (e, t, n, r) => {
+  let o = e._zod.def;
+  C(o.innerType, t, r);
+  let i = t.seen.get(e);
+  i.ref = o.innerType;
+  let s;
+  try {
+    s = o.catchValue(void 0);
+  } catch {
+    F(e, t, n, r, "Dynamic catch values are not supported in JSON Schema");
+    return;
+  }
+  n.default = s;
+}, Zr = (e, t, n, r) => {
+  let o = e._zod.def, i = o.in._zod.traits.has("$ZodTransform"), s = t.io === "input" ? i ? o.out : o.in : o.out;
+  C(s, t, r);
+  let a = t.seen.get(e);
+  a.ref = s;
+}, jr = (e, t, n, r) => {
+  let o = e._zod.def;
+  C(o.innerType, t, r);
+  let i = t.seen.get(e);
+  i.ref = o.innerType, n.readOnly = !0;
+}, yc = (e, t, n, r) => {
+  let o = e._zod.def;
+  C(o.innerType, t, r);
+  let i = t.seen.get(e);
+  i.ref = o.innerType;
+}, Mt = (e, t, n, r) => {
+  let o = e._zod.def;
+  C(o.innerType, t, r);
+  let i = t.seen.get(e);
+  i.ref = o.innerType;
+}, Fr = (e, t, n, r) => {
+  let o = e._zod.innerType;
+  C(o, t, r);
+  let i = t.seen.get(e);
+  i.ref = o;
+}, qa = {
+  string: hr,
+  number: br,
+  boolean: xr,
+  bigint: nc,
+  symbol: rc,
+  null: Tr,
+  undefined: oc,
+  void: ic,
+  never: _r,
+  any: wr,
+  unknown: zr,
+  date: sc,
+  enum: vr,
+  literal: Sr,
+  nan: ac,
+  template_literal: cc,
+  file: uc,
+  success: lc,
+  custom: Er,
+  function: pc,
+  transform: Ir,
+  map: dc,
+  set: fc,
+  array: kr,
+  object: Cr,
+  union: Ar,
+  intersection: Or,
+  tuple: mc,
+  record: Rr,
+  nullable: $r,
+  nonoptional: Nr,
+  default: Lr,
+  prefault: Dr,
+  catch: Mr,
+  pipe: Zr,
+  readonly: jr,
+  promise: yc,
+  optional: Mt,
+  lazy: Fr
+};
+function Br(e, t) {
+  if ("_idmap" in e) {
+    let r = e, o = Qe({ ...t, processors: qa }), i = {};
+    for (let c of r._idmap.entries()) {
+      let [l, u] = c;
+      C(u, o);
+    }
+    let s = {}, a = {
+      registry: r,
+      uri: t?.uri,
+      defs: i
+    };
+    o.external = a;
+    for (let c of r._idmap.entries()) {
+      let [l, u] = c;
+      et(o, u), K(s, l, tt(o, u));
+    }
+    if (Object.keys(i).length > 0) {
+      let c = o.target === "draft-2020-12" ? "$defs" : "definitions";
+      s.__shared = {
+        [c]: i
+      };
+    }
+    return { schemas: s };
+  }
+  let n = Qe({ ...t, processors: qa });
+  return C(e, n), et(n, e), tt(n, e);
+}
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/errors.js
+var hc = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
+function jt(e, t, n) {
+  Object.defineProperty(e, t, {
+    configurable: !0,
+    enumerable: !1,
+    get() {
+      let r = n(this);
+      return Object.defineProperty(this, t, { value: r, configurable: !0, writable: !0 }), r;
+    },
+    set(r) {
+      Object.defineProperty(this, t, { value: r, configurable: !0, writable: !0 });
+    }
+  });
+}
+var Ip = (e, t) => {
+  jo.init(e, t), e.name = "ZodError";
+  let n = Object.getPrototypeOf(e);
+  hc.has(n) || (hc.add(n), jt(n, "format", (r) => (o) => Bo(r, o)), jt(n, "flatten", (r) => (o) => Fo(r, o)), jt(n, "addIssue", (r) => (o) => {
+    r.issues.push(o), r.message = JSON.stringify(r.issues, Ie, 2);
+  }), jt(n, "addIssues", (r) => (o) => {
+    r.issues.push(...o), r.message = JSON.stringify(r.issues, Ie, 2);
+  }), Object.defineProperty(n, "isEmpty", {
+    configurable: !0,
+    enumerable: !1,
+    get() {
+      return this.issues.length === 0;
+    }
+  }));
+};
+var X = /* @__PURE__ */ f("ZodError", Ip, void 0, {
+  Parent: Error
+});
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/parse.js
+var bc = /* @__PURE__ */ bt(X), xc = /* @__PURE__ */ xt(X), Tc = /* @__PURE__ */ Tt(X), _c = /* @__PURE__ */ _t(X), wc = /* @__PURE__ */ Uo(X), zc = /* @__PURE__ */ Jo(X), vc = /* @__PURE__ */ Go(X), Sc = /* @__PURE__ */ Ko(X), Ec = /* @__PURE__ */ Wo(X), Ic = /* @__PURE__ */ Yo(X), kc = /* @__PURE__ */ qo(X), Cc = /* @__PURE__ */ Ho(X);
+
+// ../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/schemas.js
+function Cp() {
+  W.localeError || H(ea());
+}
+function Vt() {
+  W.memoizer || H({ memoizer: Qs() });
+}
+var O = /* @__PURE__ */ f("ZodType", (e, t) => (Cp(), k.init(e, t), e.def = t, e.type = t.type, e), {
+  check(...e) {
+    let t = this.def;
+    return this.clone(w.mergeDefs(t, {
+      checks: [
+        ...t.checks ?? [],
+        ...e.map((n) => typeof n == "function" ? { _zod: { check: n, def: { check: "custom" }, onattach: [] } } : n)
+      ]
+    }), { parent: !0 });
+  },
+  with(...e) {
+    return this.check(...e);
+  },
+  clone(e, t) {
+    return ee(this, e, t);
+  },
+  brand() {
+    return this;
+  },
+  register(e, t) {
+    return e.add(this, t), this;
+  },
+  refine(e, t) {
+    return this.check(Id(e, t));
+  },
+  superRefine(e, t) {
+    return this.check(kd(e, t));
+  },
+  overwrite(e) {
+    return this.check(be(e));
+  },
+  optional() {
+    return Rc(this);
+  },
+  exactOptional() {
+    return fd(this);
+  },
+  nullable() {
+    return $c(this);
+  },
+  nullish() {
+    return Rc($c(this));
+  },
+  nonoptional(e) {
+    return xd(this, e);
+  },
+  array() {
+    return b(this);
+  },
+  or(e) {
+    return q([this, e]);
+  },
+  and(e) {
+    return ud(this, e);
+  },
+  transform(e) {
+    return Nc(this, dd(e));
+  },
+  default(e) {
+    return yd(this, e);
+  },
+  prefault(e) {
+    return bd(this, e);
+  },
+  catch(e) {
+    return _d(this, e);
+  },
+  pipe(e) {
+    return Nc(this, e);
+  },
+  readonly() {
+    return vd(this);
+  },
+  describe(e) {
+    let t = this.clone();
+    return _e.add(t, { description: e }), t;
+  },
+  meta(...e) {
+    if (e.length === 0)
+      return _e.get(this);
+    let t = this.clone();
+    return _e.add(t, e[0]), t;
+  },
+  isOptional() {
+    return this.safeParse(void 0).success;
+  },
+  isNullable() {
+    return this.safeParse(null).success;
+  },
+  apply(e, ...t) {
+    return t.length === 0 ? e(this) : e(this, ...t);
+  },
+  // Overrides core's `~standard` to add `jsonSchema`. Must stay a prototype entry: redefining it per instance demotes instances to dictionary mode.
+  get "~standard"() {
+    return w.hide(this, "~standard", {
+      ...Wn(this),
+      jsonSchema: {
+        input: Xe(this, "input"),
+        output: Xe(this, "output")
+      }
+    });
+  },
+  set "~standard"(e) {
+    w.own(this, "~standard", e);
+  },
+  parse: function e(t, n) {
+    return bc(this, t, n, { callee: e });
+  },
+  parseAsync: async function e(t, n) {
+    return await xc(this, t, n, { callee: e });
+  },
+  safeParse(e, t) {
+    return Tc(this, e, t);
+  },
+  async safeParseAsync(e, t) {
+    return _c(this, e, t);
+  },
+  // `spa` is an alias: same function object as `safeParseAsync`, as before.
+  get spa() {
+    return this?.safeParseAsync;
+  },
+  set spa(e) {
+    w.own(this, "spa", e);
+  },
+  validate(e, t) {
+    return Zn(this, e, t);
+  },
+  validateAsync(e, t) {
+    return jn(this, e, t);
+  },
+  encode: function e(t, n) {
+    return wc(this, t, n, { callee: e });
+  },
+  decode: function e(t, n) {
+    return zc(this, t, n, { callee: e });
+  },
+  encodeAsync: async function e(t, n) {
+    return await vc(this, t, n, { callee: e });
+  },
+  decodeAsync: async function e(t, n) {
+    return await Sc(this, t, n, { callee: e });
+  },
+  safeEncode(e, t) {
+    return Ec(this, e, t);
+  },
+  safeDecode(e, t) {
+    return Ic(this, e, t);
+  },
+  async safeEncodeAsync(e, t) {
+    return kc(this, e, t);
+  },
+  async safeDecodeAsync(e, t) {
+    return Cc(this, e, t);
+  },
+  toJSONSchema(e) {
+    return Ja(this, {})(e);
+  },
+  // Reads through to the registry on every access, so it must not cache.
+  get description() {
+    return _e.get(this)?.description;
+  },
+  // No setter: `schema._def = x` throws, as it did when `_def` was a non-writable own property.
+  get _def() {
+    return this._zod.def;
+  }
+}), Pc = /* @__PURE__ */ f(
+  "_ZodString",
+  (e, t) => {
+    It.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => hr(e, n, r, o);
+  },
+  /* @__PURE__ */ w.derived({
+    format: (e) => Y(e).format ?? null,
+    minLength: (e) => Y(e).minimum ?? null,
+    maxLength: (e) => Y(e).maximum ?? null
+  }, {
+    regex(...e) {
+      return this.check(rr(...e));
+    },
+    includes(...e) {
+      return this.check(sr(...e));
+    },
+    startsWith(...e) {
+      return this.check(ar(...e));
+    },
+    endsWith(...e) {
+      return this.check(cr(...e));
+    },
+    min(...e) {
+      return this.check(Re(...e));
+    },
+    max(...e) {
+      return this.check(Lt(...e));
+    },
+    length(...e) {
+      return this.check(Dt(...e));
+    },
+    nonempty(...e) {
+      return this.check(Re(1, ...e));
+    },
+    lowercase(e) {
+      return this.check(or(e));
+    },
+    uppercase(e) {
+      return this.check(ir(e));
+    },
+    trim() {
+      return this.check(lr());
+    },
+    normalize(...e) {
+      return this.check(ur(...e));
+    },
+    toLowerCase() {
+      return this.check(pr());
+    },
+    toUpperCase() {
+      return this.check(dr());
+    },
+    slugify() {
+      return this.check(fr());
+    }
+  })
+), Ap = /* @__PURE__ */ f("ZodString", (e, t) => {
+  It.init(e, t), Pc.init(e, t);
+}, {
+  email(e) {
+    return this.check(oa(Pp, e));
+  },
+  url(e) {
+    return this.check(la(Dp, e));
+  },
+  jwt(e) {
+    return this.check(Sa(Xp, e));
+  },
+  emoji(e) {
+    return this.check(pa(Mp, e));
+  },
+  guid(e) {
+    return this.check(ia(Lp, e));
+  },
+  uuid(e) {
+    return this.check(sa(Ft, e));
+  },
+  uuidv4(e) {
+    return this.check(aa(Ft, e));
+  },
+  uuidv6(e) {
+    return this.check(ca(Ft, e));
+  },
+  uuidv7(e) {
+    return this.check(ua(Ft, e));
+  },
+  nanoid(e) {
+    return this.check(da(Zp, e));
+  },
+  cuid(e) {
+    return this.check(fa(jp, e));
+  },
+  cuid2(e) {
+    return this.check(ma(Fp, e));
+  },
+  ulid(e) {
+    return this.check(ga(Bp, e));
+  },
+  base64(e) {
+    return this.check(wa(Yp, e));
+  },
+  base64url(e) {
+    return this.check(za(qp, e));
+  },
+  xid(e) {
+    return this.check(ya(Vp, e));
+  },
+  ksuid(e) {
+    return this.check(ha(Up, e));
+  },
+  ipv4(e) {
+    return this.check(ba(Jp, e));
+  },
+  ipv6(e) {
+    return this.check(xa(Gp, e));
+  },
+  cidrv4(e) {
+    return this.check(Ta(Kp, e));
+  },
+  cidrv6(e) {
+    return this.check(_a(Wp, e));
+  },
+  e164(e) {
+    return this.check(va(Hp, e));
+  },
+  datetime(e) {
+    return this.check(Ea(Op, e));
+  },
+  date(e) {
+    return this.check(Ia(Rp, e));
+  },
+  time(e) {
+    return this.check(ka($p, e));
+  },
+  duration(e) {
+    return this.check(Ca(Np, e));
+  }
+});
+function p(e) {
+  return ra(Ap, e);
+}
+var P = /* @__PURE__ */ f("ZodStringFormat", (e, t) => {
+  $.init(e, t), Pc.init(e, t);
+}), Op = /* @__PURE__ */ f("ZodISODateTime", (e, t) => {
+  ls.init(e, t), P.init(e, t);
+}), Rp = /* @__PURE__ */ f("ZodISODate", (e, t) => {
+  ps.init(e, t), P.init(e, t);
+}), $p = /* @__PURE__ */ f("ZodISOTime", (e, t) => {
+  ds.init(e, t), P.init(e, t);
+}), Np = /* @__PURE__ */ f("ZodISODuration", (e, t) => {
+  fs.init(e, t), P.init(e, t);
+}), Pp = /* @__PURE__ */ f("ZodEmail", (e, t) => {
+  Qi.init(e, t), P.init(e, t);
+});
+var Lp = /* @__PURE__ */ f("ZodGUID", (e, t) => {
+  Hi.init(e, t), P.init(e, t);
+});
+var Ft = /* @__PURE__ */ f("ZodUUID", (e, t) => {
+  Xi.init(e, t), P.init(e, t);
+});
+var Dp = /* @__PURE__ */ f("ZodURL", (e, t) => {
+  ns.init(e, t), P.init(e, t);
+});
+var Mp = /* @__PURE__ */ f("ZodEmoji", (e, t) => {
+  rs.init(e, t), P.init(e, t);
+});
+var Zp = /* @__PURE__ */ f("ZodNanoID", (e, t) => {
+  os.init(e, t), P.init(e, t);
+});
+var jp = /* @__PURE__ */ f("ZodCUID", (e, t) => {
+  is.init(e, t), P.init(e, t);
+});
+var Fp = /* @__PURE__ */ f("ZodCUID2", (e, t) => {
+  ss.init(e, t), P.init(e, t);
+});
+var Bp = /* @__PURE__ */ f("ZodULID", (e, t) => {
+  as.init(e, t), P.init(e, t);
+});
+var Vp = /* @__PURE__ */ f("ZodXID", (e, t) => {
+  cs.init(e, t), P.init(e, t);
+});
+var Up = /* @__PURE__ */ f("ZodKSUID", (e, t) => {
+  us.init(e, t), P.init(e, t);
+});
+var Jp = /* @__PURE__ */ f("ZodIPv4", (e, t) => {
+  ms.init(e, t), P.init(e, t);
+});
+var Gp = /* @__PURE__ */ f("ZodIPv6", (e, t) => {
+  ys.init(e, t), P.init(e, t);
+});
+var Kp = /* @__PURE__ */ f("ZodCIDRv4", (e, t) => {
+  hs.init(e, t), P.init(e, t);
+});
+var Wp = /* @__PURE__ */ f("ZodCIDRv6", (e, t) => {
+  bs.init(e, t), P.init(e, t);
+});
+var Yp = /* @__PURE__ */ f("ZodBase64", (e, t) => {
+  Ts.init(e, t), P.init(e, t);
+});
+var qp = /* @__PURE__ */ f("ZodBase64URL", (e, t) => {
+  _s.init(e, t), P.init(e, t);
+});
+var Hp = /* @__PURE__ */ f("ZodE164", (e, t) => {
+  ws.init(e, t), P.init(e, t);
+});
+var Xp = /* @__PURE__ */ f("ZodJWT", (e, t) => {
+  zs.init(e, t), P.init(e, t);
+});
+var Lc = /* @__PURE__ */ f(
+  "ZodNumber",
+  (e, t) => {
+    qn.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => br(e, n, r, o), e.isFinite = !0;
+  },
+  /* @__PURE__ */ w.derived({
+    minValue: (e) => {
+      let { minimum: t, exclusiveMinimum: n } = Y(e);
+      return Math.max(t ?? Number.NEGATIVE_INFINITY, n ?? Number.NEGATIVE_INFINITY);
+    },
+    maxValue: (e) => {
+      let { maximum: t, exclusiveMaximum: n } = Y(e);
+      return Math.min(t ?? Number.POSITIVE_INFINITY, n ?? Number.POSITIVE_INFINITY);
+    },
+    isInt: (e) => {
+      let { isInt: t, multipleOf: n } = Y(e);
+      return !!t || !!n?.some(Number.isSafeInteger);
+    },
+    format: (e) => Y(e).format ?? null
+  }, {
+    gt(e, t) {
+      return this.check(Nt(e, t));
+    },
+    gte(e, t) {
+      return this.check(qe(e, t));
+    },
+    min(e, t) {
+      return this.check(qe(e, t));
+    },
+    lt(e, t) {
+      return this.check($t(e, t));
+    },
+    lte(e, t) {
+      return this.check(Ye(e, t));
+    },
+    max(e, t) {
+      return this.check(Ye(e, t));
+    },
+    int(e) {
+      return this.check(Ac(e));
+    },
+    safe(e) {
+      return this.check(Ac(e));
+    },
+    positive(e) {
+      return this.check(Nt(0, e));
+    },
+    nonnegative(e) {
+      return this.check(qe(0, e));
+    },
+    negative(e) {
+      return this.check($t(0, e));
+    },
+    nonpositive(e) {
+      return this.check(Ye(0, e));
+    },
+    multipleOf(e, t) {
+      return this.check(Pt(e, t));
+    },
+    step(e, t) {
+      return this.check(Pt(e, t));
+    },
+    finite() {
+      return this;
+    }
+  })
+);
+function v(e) {
+  return Aa(Lc, e);
+}
+var Qp = /* @__PURE__ */ f("ZodNumberFormat", (e, t) => {
+  vs.init(e, t), Lc.init(e, t);
+});
+function Ac(e) {
+  return Oa(Qp, e);
+}
+var ed = /* @__PURE__ */ f("ZodBoolean", (e, t) => {
+  Ss.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => xr(e, n, r, o);
+});
+function E(e) {
+  return Ra(ed, e);
+}
+var td = /* @__PURE__ */ f("ZodNull", (e, t) => {
+  Es.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Tr(e, n, r, o);
+});
+function Dc(e) {
+  return $a(td, e);
+}
+var nd = /* @__PURE__ */ f("ZodAny", (e, t) => {
+  Is.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => wr(e, n, r, o);
+});
+function Ut() {
+  return Na(nd);
+}
+var rd = /* @__PURE__ */ f("ZodUnknown", (e, t) => {
+  ks.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => zr(e, n, r, o);
+});
+function Z() {
+  return Pa(rd);
+}
+var od = /* @__PURE__ */ f("ZodNever", (e, t) => {
+  Cs.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => _r(e, n, r, o);
+});
+function Jt(e) {
+  return La(od, e);
+}
+var id = /* @__PURE__ */ f("ZodArray", (e, t) => {
+  Vt(), As.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => kr(e, n, r, o), e.element = t.element;
+}, {
+  min(e, t) {
+    return this.check(Re(e, t));
+  },
+  nonempty(e) {
+    return this.check(Re(1, e));
+  },
+  max(e, t) {
+    return this.check(Lt(e, t));
+  },
+  length(e, t) {
+    return this.check(Dt(e, t));
+  },
+  unwrap() {
+    return this.element;
+  }
+});
+function b(e, t) {
+  return Da(id, e, t);
+}
+var sd = /* @__PURE__ */ f("ZodObject", (e, t) => {
+  Vt(), $s.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Cr(e, n, r, o), w.installLazyProp(e, "shape", (n) => n._zod.def.shape, !1);
+}, {
+  keyof() {
+    return N(Object.keys(this._zod.def.shape));
+  },
+  catchall(e) {
+    return this.clone(w.mergeDefs(this._zod.def, { catchall: e }));
+  },
+  passthrough() {
+    return this.clone(w.mergeDefs(this._zod.def, { catchall: Z() }));
+  },
+  loose() {
+    return this.clone(w.mergeDefs(this._zod.def, { catchall: Z() }));
+  },
+  strict() {
+    return this.clone(w.mergeDefs(this._zod.def, { catchall: Jt() }));
+  },
+  strip() {
+    return this.clone(w.mergeDefs(this._zod.def, { catchall: void 0 }));
+  },
+  extend(e) {
+    return w.extend(this, e);
+  },
+  safeExtend(e) {
+    return w.safeExtend(this, e);
+  },
+  merge(e) {
+    return w.merge(this, e);
+  },
+  pick(e) {
+    return w.pick(this, e);
+  },
+  omit(e) {
+    return w.omit(this, e);
+  },
+  partial(...e) {
+    return w.partial(jc, this, e[0]);
+  },
+  exactPartial(...e) {
+    return w.partial(Fc, this, e[0], "exactPartial");
+  },
+  required(...e) {
+    return w.required(Bc, this, e[0]);
+  }
+});
+function h(e, t) {
+  let n = {
+    type: "object",
+    shape: e ?? {},
+    ...w.normalizeParams(t)
+  };
+  return new sd(n);
+}
+var Mc = /* @__PURE__ */ f("ZodUnion", (e, t) => {
+  Hn.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ar(e, n, r, o), e.options = t.options;
+});
+function q(e, t) {
+  return new Mc({
+    type: "union",
+    options: e,
+    ...w.normalizeParams(t)
+  });
+}
+var ad = /* @__PURE__ */ f("ZodDiscriminatedUnion", (e, t) => {
+  Mc.init(e, t), Ns.init(e, t);
+});
+function ie(e, t, n) {
+  return new ad({
+    type: "union",
+    options: t,
+    discriminator: e,
+    ...w.normalizeParams(n)
+  });
+}
+var cd = /* @__PURE__ */ f("ZodIntersection", (e, t) => {
+  Ps.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Or(e, n, r, o);
+});
+function ud(e, t) {
+  return new cd({
+    type: "intersection",
+    left: e,
+    right: t
+  });
+}
+var Oc = /* @__PURE__ */ f("ZodRecord", (e, t) => {
+  Vt(), Ls.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Rr(e, n, r, o), e.keyType = t.keyType, e.valueType = t.valueType;
+});
+function A(e, t, n) {
+  return !t || !t._zod ? new Oc({
+    type: "record",
+    keyType: p(),
+    valueType: e,
+    ...w.normalizeParams(t)
+  }) : new Oc({
+    type: "record",
+    keyType: e,
+    valueType: t,
+    ...w.normalizeParams(n)
+  });
+}
+var Bt = /* @__PURE__ */ f("ZodEnum", (e, t) => {
+  Ds.init(e, t), O.init(e, t), e._zod.processJSONSchema = (r, o, i) => vr(e, r, o, i), e.enum = t.entries, e.options = [...e._zod.values];
+  let n = new Set(Object.keys(t.entries));
+  e.extract = (r, o) => {
+    let i = {};
+    for (let s of r)
+      if (n.has(s))
+        i[s] = t.entries[s];
+      else
+        throw new Error(`Key ${s} not found in enum`);
+    return new Bt({
+      ...t,
+      checks: [],
+      ...w.normalizeParams(o),
+      entries: i
+    });
+  }, e.exclude = (r, o) => {
+    let i = { ...t.entries };
+    for (let s of r)
+      if (n.has(s))
+        delete i[s];
+      else
+        throw new Error(`Key ${s} not found in enum`);
+    return new Bt({
+      ...t,
+      checks: [],
+      ...w.normalizeParams(o),
+      entries: i
+    });
+  };
+});
+function N(e, t) {
+  let n = Array.isArray(e) ? Object.fromEntries(e.map((r) => [r, r])) : e;
+  return new Bt({
+    type: "enum",
+    entries: n,
+    ...w.normalizeParams(t)
+  });
+}
+function Zc(e, t) {
+  return new Bt({
+    type: "enum",
+    entries: e,
+    ...w.normalizeParams(t)
+  });
+}
+var ld = /* @__PURE__ */ f("ZodLiteral", (e, t) => {
+  Ms.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Sr(e, n, r, o), e.values = new Set(t.values), Object.defineProperty(e, "value", {
+    get() {
+      if (t.values.length > 1)
+        throw new Error("This schema contains multiple valid literal values. Use `.values` instead.");
+      return t.values[0];
+    }
+  });
+});
+function z(e, t) {
+  return new ld({
+    type: "literal",
+    values: Array.isArray(e) ? e : [e],
+    ...w.normalizeParams(t)
+  });
+}
+var pd = /* @__PURE__ */ f("ZodTransform", (e, t) => {
+  Vt(), Zs.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Ir(e, n, r, o), e._zod.parse = (n, r) => {
+    if (r.direction === "backward")
+      throw new Oe(e.constructor.name);
+    n.addIssue = (i) => {
+      if (typeof i == "string")
+        n.issues.push(w.issue(i, n.value, t));
+      else {
+        let s = i;
+        s.fatal && (s.continue = !1), s.code ?? (s.code = "custom"), "input" in s || (s.input = n.value), s.inst ?? (s.inst = e), n.issues.push(w.issue(s));
+      }
+    };
+    let o = t.transform(n.value, n);
+    return o instanceof Promise ? o.then((i) => (n.value = i, n)) : (n.value = o, n);
+  };
+});
+function dd(e) {
+  return new pd({
+    type: "transform",
+    transform: e
+  });
+}
+var jc = /* @__PURE__ */ f("ZodOptional", (e, t) => {
+  Xn.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Mt(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+});
+function Rc(e) {
+  return new jc({
+    type: "optional",
+    innerType: e
+  });
+}
+var Fc = /* @__PURE__ */ f("ZodExactOptional", (e, t) => {
+  js.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Mt(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+});
+function fd(e) {
+  return new Fc({
+    type: "optional",
+    innerType: e
+  });
+}
+var md = /* @__PURE__ */ f("ZodNullable", (e, t) => {
+  Fs.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => $r(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+});
+function $c(e) {
+  return new md({
+    type: "nullable",
+    innerType: e
+  });
+}
+var gd = /* @__PURE__ */ f("ZodDefault", (e, t) => {
+  Bs.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Lr(e, n, r, o), e.unwrap = () => e._zod.def.innerType, e.removeDefault = e.unwrap;
+});
+function yd(e, t) {
+  return new gd({
+    type: "default",
+    innerType: e,
+    get defaultValue() {
+      return typeof t == "function" ? t() : w.shallowClone(t);
+    }
+  });
+}
+var hd = /* @__PURE__ */ f("ZodPrefault", (e, t) => {
+  Vs.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Dr(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+});
+function bd(e, t) {
+  return new hd({
+    type: "prefault",
+    innerType: e,
+    get defaultValue() {
+      return typeof t == "function" ? t() : w.shallowClone(t);
+    }
+  });
+}
+var Bc = /* @__PURE__ */ f("ZodNonOptional", (e, t) => {
+  Us.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Nr(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+});
+function xd(e, t) {
+  return new Bc({
+    type: "nonoptional",
+    innerType: e,
+    ...w.normalizeParams(t)
+  });
+}
+var Td = /* @__PURE__ */ f("ZodCatch", (e, t) => {
+  Js.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Mr(e, n, r, o), e.unwrap = () => e._zod.def.innerType, e.removeCatch = e.unwrap;
+});
+function _d(e, t) {
+  return new Td({
+    type: "catch",
+    innerType: e,
+    catchValue: typeof t == "function" ? t : w.constantCatch(t)
+  });
+}
+var wd = /* @__PURE__ */ f("ZodPipe", (e, t) => {
+  Gs.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Zr(e, n, r, o), e.in = t.in, e.out = t.out;
+});
+function Nc(e, t) {
+  return new wd({
+    type: "pipe",
+    in: e,
+    out: t
+    // ...util.normalizeParams(params),
+  });
+}
+var zd = /* @__PURE__ */ f("ZodReadonly", (e, t) => {
+  Ks.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => jr(e, n, r, o), e.unwrap = () => e._zod.def.innerType;
+});
+function vd(e) {
+  return new zd({
+    type: "readonly",
+    innerType: e
+  });
+}
+var Sd = /* @__PURE__ */ f("ZodLazy", (e, t) => {
+  Ws.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Fr(e, n, r, o), e.unwrap = () => e._zod.def.getter();
+});
+function L(e) {
+  return new Sd({
+    type: "lazy",
+    getter: e
+  });
+}
+var Ed = /* @__PURE__ */ f("ZodCustom", (e, t) => {
+  Ys.init(e, t), O.init(e, t), e._zod.processJSONSchema = (n, r, o) => Er(e, n, r, o);
+});
+function Id(e, t = {}) {
+  return Ma(Ed, e, t);
+}
+function kd(e, t) {
+  return Za(e, t);
+}
+
+// ../core-model/src/models/BaseModel.ts
+var de = /* @__PURE__ */ ((o) => (o.APP = "app", o.LOGIC = "logic", o.DATA = "data", o.TEST_SUITE = "testSuite", o))(de || {}), Vr = p().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, {
+  message: "ID must be a valid slug (lowercase letters, numbers, hyphens only)"
+}), mh = h({
+  id: Vr.optional().default(() => _n()),
+  modelType: Zc(de),
+  label: p(),
+  description: p()
+});
+
+// ../core-model/src/models/Json.ts
+var Q = L(
+  () => q([
+    p(),
+    v(),
+    E(),
+    Dc(),
+    b(Q),
+    A(p(), Q.optional())
+  ])
+);
+
+// ../core-model/src/models/TestSuiteModel.ts
+var Cd = h({
+  type: p(),
+  code: p().optional(),
+  fields: A(p(), Z()).optional()
+}), Vc = h({
+  id: p(),
+  label: p(),
+  description: p().optional(),
+  group: p().optional(),
+  input: A(p(), Z()).optional(),
+  expectedOutput: A(p(), Z()).optional(),
+  expectsError: E().optional(),
+  expectedError: Cd.optional()
+});
+var Ad = h({
+  id: p(),
+  label: p(),
+  modelType: p().default("testSuite"),
+  description: p().optional(),
+  testCases: b(Vc)
+}), xh = h({
+  id: p(),
+  label: p(),
+  modelType: z("testSuite").default("testSuite"),
+  description: p().optional(),
+  testCases: b(Vc)
+}).refine(
+  (e) => {
+    let t = e.testCases.map((n) => n.id);
+    return new Set(t).size === t.length;
+  },
+  {
+    message: "Test case ids must be unique within a suite",
+    path: ["testCases"]
+  }
+), Th = Br(Ad, {
+  target: "draft-07"
+});
+
+// ../core-model/src/models/LogicModel.ts
+var Jc = "start";
+var Gc = "decision-table";
+function Kc(e) {
+  return e.type === Gc;
+}
+function rt(e, t) {
+  return { ...e, id: t, type: Jc };
+}
+var kh = Object.freeze([]);
+var Ch = Object.freeze([]);
+
+// ../core-model/src/models/TypeModelSchema.ts
+var Ur = N(["SINGLE", "LIST", "MAP"]), Wc = N(["ERROR", "WARN", "INFO"]), Nd = N(["options", "range", "length"]), Jr = h({
+  constraint: Nd,
+  severity: Wc,
+  message: p().min(1, "Message is required")
+}), Pd = Jr.extend({
+  constraint: z("options"),
+  options: b(p())
+}), Yc = Jr.extend({
+  constraint: z("range"),
+  min: v().optional(),
+  max: v().optional()
+}).refine((e) => e.min !== void 0 || e.max !== void 0, {
+  message: "RangeConstraint requires min and/or max"
+}).refine(
+  (e) => e.min === void 0 || e.max === void 0 || e.min <= e.max,
+  { message: "RangeConstraint min must be less than or equal to max" }
+), qc = Jr.extend({
+  constraint: z("length"),
+  min: v().int().nonnegative().optional(),
+  max: v().int().nonnegative().optional()
+}).refine((e) => e.min !== void 0 || e.max !== void 0, {
+  message: "LengthConstraint requires min and/or max"
+}).refine(
+  (e) => e.min === void 0 || e.max === void 0 || e.min <= e.max,
+  { message: "LengthConstraint min must be less than or equal to max" }
+), Gr = ie("constraint", [
+  Pd,
+  Yc,
+  qc
+]), Ld = ie("constraint", [
+  Yc,
+  qc
+]), Gt = A(p(), Q).optional(), Dd = N(["SINGLE", "MULTIPLE"]), ot = h({
+  kind: z("AnyType"),
+  name: p().min(1, "Name is required"),
+  description: p().default(""),
+  cardinality: Dd,
+  defaultValue: Q.optional(),
+  technicalDetails: p().optional(),
+  metadata: Gt
+}), Bh = N([
+  "SimpleType",
+  "Structure",
+  "TypeAlias",
+  "Choice",
+  "AnyType"
+]), Md = h({
+  kind: z("SimpleType"),
+  // Stable node ID (ENG-2384). Never minted for built-ins, but tolerated so a
+  // schema parse round-trip does not strip one that content carries.
+  id: p().optional(),
+  name: p().min(1, "Name is required"),
+  description: p().min(1, "Description is required"),
+  cardinality: Ur,
+  defaultValue: Q.optional(),
+  typeConstraints: b(Gr).optional(),
+  technicalDetails: p().optional(),
+  metadata: Gt
+}), Kr = h({
+  // Stable node ID (ENG-2384). Optional so legacy id-less content still parses.
+  id: p().optional(),
+  name: p().min(1, "Name is required"),
+  description: p().default(""),
+  // Description is optional for user-created types
+  cardinality: Ur,
+  typeRef: p().min(1, "TypeRef is required"),
+  defaultValue: Q.optional(),
+  technicalDetails: p().optional(),
+  metadata: Gt
+}), Hc = Kr.extend({
+  kind: z("TypeAlias"),
+  typeConstraints: b(Ld).optional()
+}), Wr = ["text", "number"], Xc = Kr.extend({
+  kind: z("Choice"),
+  typeRef: N(Wr),
+  options: b(p()),
+  severity: Wc.optional(),
+  message: p().optional()
+}), Zd = Kr.extend({
+  kind: z("TypeAlias"),
+  typeConstraints: b(Gr).optional()
+}), Kt = Hc.extend({
+  description: p()
+  // Override: empty string allowed for inline types
+}), Wt = Xc.extend({
+  description: p()
+  // Override: empty string allowed for inline types
+}), Qc = Zd.extend({
+  description: p()
+  // Override: empty string allowed for inline types
+}), jd = q([
+  p().min(1, "Type reference is required"),
+  Kt,
+  Wt,
+  ot
+]), Fd = h({
+  // Stable node ID (ENG-2384). Optional so legacy id-less content still parses.
+  id: p().optional(),
+  name: p().min(1, "Name is required"),
+  description: p().default(""),
+  // Description is optional for user-created fields
+  type: jd,
+  isOptional: E().optional(),
+  // Veritas 1.0's `T | null` (ENG-5538). Absent means the field cannot be null.
+  isNullable: E().optional(),
+  // Compliance/documentation metadata (TypeMetadata). Loosely typed here —
+  // the semantic shape lives on the TS interface; declaring it keeps schema
+  // round-trips from stripping it and makes it visible to schema-derived
+  // tooling (model-compare). ENG-1962.
+  metadata: A(p(), Q).optional()
+}), Bd = h({
+  kind: z("Structure"),
+  // Stable node ID (ENG-2384). Optional so legacy id-less content still parses.
+  id: p().optional(),
+  name: p().min(1, "Name is required"),
+  description: p().default(""),
+  // Description is optional for user-created types
+  cardinality: Ur,
+  fields: b(Fd),
+  typeConstraints: b(Gr).optional(),
+  technicalDetails: p().optional(),
+  metadata: Gt,
+  // Exception marker (`as Error`, ENG-2691). Optional so an absent flag
+  // reads as `false` on every existing structure.
+  isException: E().optional()
+}), Vd = ie("kind", [
+  Md,
+  Hc,
+  Xc,
+  Bd,
+  ot
+]), Vh = h({
+  id: Vr.optional(),
+  label: p().min(1, "Label is required"),
+  description: p().optional(),
+  modelType: z("data"),
+  types: b(Vd).refine((e) => e.every((t) => t.kind !== "AnyType"), {
+    message: "AnyType cannot be a top-level type. Use it inline only."
+  }),
+  x: v().optional().default(0),
+  y: v().optional().default(0)
+});
+
+// ../core-model/src/models/LogicModelSchema.ts
+var qr = h({
+  isList: E().optional().describe("Indicates if the type represents a list/array"),
+  type: p().describe(
+    "The data type (e.g., string, number, boolean, date, datetime, enum)"
+  ),
+  required: E().optional().describe("Whether this parameter is required"),
+  description: p().optional().describe("Human-readable description of the field"),
+  defaultValue: Q.optional().describe("Default value for the field"),
+  options: b(p()).optional().describe(
+    "Available options for enum-like types to restrict values to a limited set."
+  )
+}).describe("Schema definition for a type with optional metadata"), Ud = qr.omit({ required: !0 }), nu = h({
+  input: A(p(), qr),
+  output: A(p(), qr),
+  declarations: A(p(), Ud).optional().describe("Local variable declarations derived from the logic flow.")
+}), Jd = q([
+  p().min(1, "Type reference is required"),
+  Kt,
+  Wt,
+  ot
+]), ru = q([
+  p().min(1, "Type reference is required"),
+  Kt,
+  Wt,
+  ot,
+  Qc
+]), Yt = h({
+  /** Stable identity that survives roundtrip conversions */
+  id: p().optional(),
+  /** Element identifier (variable name) */
+  name: p().min(1, "Name is required"),
+  /** Human-readable explanation of what this element represents */
+  description: p(),
+  /** Type reference: either a type name (string) OR an inline TypeAlias (object) */
+  type: Jd,
+  /**
+   * Whether the element can be omitted (defaults to false = required). On an
+   * output it is Veritas 1.0's `name?: T` — see {@link outputTypedElementSchema}.
+   */
+  isOptional: E().optional(),
+  /** Whether the element can hold `null`: Veritas 1.0's `T | null` (ENG-5538). */
+  isNullable: E().optional()
+}), ou = Yt.extend({}), iu = h({
+  /** Input parameters for the blueprint */
+  input: b(Yt),
+  /** Output values returned by the blueprint */
+  output: b(ou),
+  /** Local variable declarations */
+  declarations: b(Yt).optional()
+}), eu = Yt.extend({
+  type: ru
+}), Gd = ou.extend({
+  type: ru
+}), Kd = iu.extend({
+  input: b(eu),
+  output: b(Gd),
+  declarations: b(eu).optional()
+}), Hr = q([
+  iu,
+  nu
+]), Wd = q([
+  Kd,
+  nu
+]), Yr = h({
+  target: p(),
+  expression: p()
+}), Yd = q([
+  h({
+    wildcard: z(!0),
+    value: Jt().optional()
+  }),
+  h({
+    wildcard: Jt().optional(),
+    value: p()
+  })
+]), qd = h({
+  // The row's own identifier (ENG-4333). The schema MUST know the field: a key
+  // it does not know is stripped by the canonical write, so the identifier the
+  // text carried would be gone on the next save (design Q5). Optional, because
+  // a table nobody has written since this design has none (design D5).
+  id: p().optional(),
+  cells: b(Yd)
+}), Hd = h({
+  target: p()
+}), tu = h({
+  id: p(),
+  type: z("catch"),
+  label: p(),
+  description: p().optional(),
+  disable: E().optional(),
+  children: b(L(() => j)),
+  /** The name the caught exception binds to, for the clause body only. */
+  variable: p(),
+  /** An exact exception type name, or the literal `'any'` for the catch-all. */
+  exceptionType: p()
+}), Xd = h({
+  id: p(),
+  type: z("hidden-start"),
+  disable: E().optional(),
+  children: b(L(() => j)),
+  // Accepts both legacy DataContract and new TypedElementDataContract formats
+  variables: Hr
+}), Qd = h({
+  id: p(),
+  type: z("start"),
+  disable: E().optional(),
+  children: b(L(() => j)),
+  // Accepts both legacy DataContract and new TypedElementDataContract formats
+  variables: Hr
+}), j = ie("type", [
+  Xd,
+  Qd,
+  // -------------------------------------------------------------------------
+  // AssignmentNode: MetadataNode only (no SuccessorNode)
+  // -------------------------------------------------------------------------
+  // Sequential operation that sets variable values. No children.
+  h({
+    id: p(),
+    type: z("assign"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    // --- Legacy field (backward compatibility) ---
+    children: b(L(() => j)).optional(),
+    // --- Core fields ---
+    compartments: b(Yr)
+  }),
+  // -------------------------------------------------------------------------
+  // DecisionNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // Branching node that evaluates conditions and routes execution.
+  h({
+    id: p(),
+    type: z("decision"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    children: b(L(() => j)),
+    expression: p()
+  }),
+  // -------------------------------------------------------------------------
+  // DecisionTableNode: MetadataNode only (no SuccessorNode)
+  // -------------------------------------------------------------------------
+  // First-class grid decision that mirrors the Veritas table AST shape.
+  h({
+    id: p(),
+    type: z("decision-table"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    policy: p(),
+    inputs: b(p()),
+    outputs: b(Hd),
+    rows: b(qd)
+  }),
+  // -------------------------------------------------------------------------
+  // ConditionNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // A branch within a DecisionNode that executes when its condition is true.
+  h({
+    id: p(),
+    type: z("condition"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    children: b(L(() => j)),
+    when: p()
+  }),
+  // -------------------------------------------------------------------------
+  // ElseNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // Default branch in a DecisionNode (executes when no conditions match).
+  h({
+    id: p(),
+    type: z("else"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    children: b(L(() => j))
+  }),
+  // -------------------------------------------------------------------------
+  // ReturnNode: MetadataNode only (Terminal Node)
+  // -------------------------------------------------------------------------
+  // Exits the logic flow and returns control.
+  h({
+    id: p(),
+    type: z("return"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    // --- Legacy field (backward compatibility) ---
+    children: b(L(() => j)).optional()
+  }),
+  // -------------------------------------------------------------------------
+  // ExitLoopNode: MetadataNode only (Terminal Node)
+  // -------------------------------------------------------------------------
+  // Breaks out of the current loop.
+  h({
+    id: p(),
+    type: z("exit-loop"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    // --- Legacy field (backward compatibility) ---
+    children: b(L(() => j)).optional()
+  }),
+  // -------------------------------------------------------------------------
+  // ContinueLoopNode: MetadataNode only (Terminal Node)
+  // -------------------------------------------------------------------------
+  // Continues to the next iteration of the current loop.
+  h({
+    id: p(),
+    type: z("continue-loop"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    // --- Legacy field (backward compatibility) ---
+    children: b(L(() => j)).optional()
+  }),
+  // -------------------------------------------------------------------------
+  // ErrorNode: MetadataNode only (Terminal Node)
+  // -------------------------------------------------------------------------
+  // Terminates the flow with an error.
+  h({
+    id: p(),
+    type: z("error"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    // --- Legacy field (backward compatibility) ---
+    children: b(L(() => j)).optional(),
+    // --- Core fields ---
+    errorCode: p(),
+    // Absent: a raise written with no message, which uses its label
+    // (ENG-6603). `''` is a message that is not filled in yet.
+    errorMessage: p().optional(),
+    // --- Typed throw (ENG-2693) ---
+    // `exceptionType` names the exception; `fields` holds the inline literal's
+    // field expressions. Both optional: a model written before ENG-2693 has
+    // neither, and the runtime then reports the built-in `Error`.
+    exceptionType: p().optional(),
+    fields: A(p(), p()).optional()
+  }),
+  // -------------------------------------------------------------------------
+  // ForEachLoopNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // Iterates over a collection.
+  h({
+    id: p(),
+    type: z("for-each-loop"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    children: b(L(() => j)),
+    expression: p(),
+    itemVariable: p(),
+    counterVariable: p().optional()
+  }),
+  // -------------------------------------------------------------------------
+  // ForLoopNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // C-style for loop with initialization, condition, and increment.
+  h({
+    id: p(),
+    type: z("for-loop"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    children: b(L(() => j)),
+    initialization: Yr,
+    condition: p(),
+    iteration: Yr
+  }),
+  // -------------------------------------------------------------------------
+  // WhileLoopNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // Condition-based loop that continues while a condition is true.
+  h({
+    id: p(),
+    type: z("while-loop"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    children: b(L(() => j)),
+    condition: p()
+  }),
+  // -------------------------------------------------------------------------
+  // CallLogicNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // Calls another logic flow as a subroutine.
+  h({
+    id: p(),
+    type: z("call"),
+    label: p(),
+    description: p().optional(),
+    disable: E().optional(),
+    children: b(L(() => j)),
+    // Target blueprint reference
+    modelRef: h({
+      modelName: p().describe("Name of the target blueprint"),
+      appName: p().optional().describe("App name (optional, defaults to current app)")
+    }).optional(),
+    // Input mappings: { paramName: expression } - maps caller expressions to callee inputs
+    inputs: A(p(), p()).optional().describe("Maps parameter names to caller expressions"),
+    // Variable name to store the result of the call
+    resultVariable: p().optional().describe("Variable name to store the call result")
+  }),
+  // -------------------------------------------------------------------------
+  // CatchClauseNode: MetadataNode + SuccessorNode (LogicBranch)
+  // -------------------------------------------------------------------------
+  // One handler on a section (ENG-2699). Reached only through its section's
+  // `catches`, exactly as `condition` is reached through a decision's `cases`.
+  tu,
+  // -------------------------------------------------------------------------
+  // BoxLogicNode: SuccessorNode only (no MetadataNode)
+  // -------------------------------------------------------------------------
+  // Visual grouping container with label and description.
+  h({
+    id: p(),
+    type: z("box"),
+    label: p().optional(),
+    // A switched-off section (Veritas 1.0 `disabled section`, ENG-5538). Every
+    // other step had the key already; without it a parse dropped the mark.
+    disable: E().optional(),
+    children: b(L(() => j)),
+    description: p().optional(),
+    // OPTIONAL and absent when the section has no handlers, so a document
+    // written before ENG-2699 parses and re-serializes byte-identically.
+    catches: b(L(() => tu)).optional()
+  })
+]), ef = h({
+  children: b(L(() => j)),
+  // Accepts both legacy DataContract and new TypedElementDataContract formats
+  variables: Hr,
+  // The declared name of the function (Veritas 1.0, ENG-5546), when it is
+  // not the slug of the label.
+  functionName: p().optional()
+}), tf = h({
+  id: p().optional(),
+  type: N(["start", "hidden-start"]).optional(),
+  disable: E().optional(),
+  children: b(L(() => j)),
+  variables: Wd,
+  functionName: p().optional()
+}), nf = h({
+  id: p(),
+  label: p(),
+  description: p(),
+  expressionLanguage: p(),
+  logicFlow: ef,
+  modelType: z("logic"),
+  role: N(["main"]).nullable().optional()
+}), Wh = nf.extend({
+  logicFlow: q([
+    tf,
+    L(() => j)
+  ])
+});
+
+// ../core-model/src/models/decision-table-addressing.ts
+function su(e, t) {
+  return {
+    ...e,
+    firedRows: e.firedRows.map(({ rowId: n, ...r }) => {
+      let o = t[r.rowIndex]?.id;
+      return o ? { ...r, rowId: o } : r;
+    })
+  };
+}
+
+// ../core-model/src/models/NodeTraceSchema.ts
+var sf = N(["exit", "iteration", "throw", "catch"]).describe("The type of event that occurred at this trace point."), af = h({
+  type: p().optional().describe("The exception type name, e.g. `MissingData` or `Error`."),
+  fields: A(p(), Z()).optional().describe("The evaluated payload, keyed by field name."),
+  detail: p().optional().describe("The human-readable message of the failure.")
+}).describe("The exception a `throw` raised or a `catch` clause took."), cf = h({
+  modelId: p().describe("The blueprint the `throw` node belongs to."),
+  nodeId: p().describe("The id of the `throw` node."),
+  callDepth: v().describe("The call depth the `throw` was raised at (0 for the root).")
+}).describe("The throw site the exception on a `catch` entry unwound from."), uf = h({
+  // Full snapshot or patch
+  type: N(["full", "patch"]).default("full").optional(),
+  // For full snapshots: complete variables
+  variables: A(p(), Z()).describe("A set of variables for the data context at this moment."),
+  // For patches: JSON Patch operations
+  patch: b(
+    h({
+      op: N(["add", "remove", "replace", "move", "copy", "test"]),
+      path: p(),
+      value: Z().optional(),
+      from: p().optional()
+    })
+  ).optional()
+}).describe(
+  "A snapshot of the data context variables at a specific point in the trace."
+), lf = h({
+  policy: p().describe("The table's match policy (only 'first' is executable today)."),
+  firedRows: b(
+    h({
+      rowIndex: v().describe(
+        "The row's ordinal in the model's rows[] \u2014 the primary address."
+      ),
+      rowId: p().optional().describe(
+        "The fired row's own identifier, when the row that ran had one (ENG-4338, design R-CSM-4). A durable address: the ordinal moves when the table is edited, the identifier does not. Absent on a row without an id and on every run recorded before this field existed, so a reader falls back to rowIndex."
+      ),
+      matchedInputCols: b(v()).describe(
+        "Absolute indices (0..inputs-1) of the non-wildcard input cells that held."
+      ),
+      firedOutputCols: b(v()).describe(
+        "Absolute indices (inputs..inputs+outputs-1) of the output cells that were assigned."
+      ),
+      inputTuple: A(p(), Z()).optional().describe("The evaluated input values, for tooltips.")
+    })
+  ).describe(
+    "The rows that fired. Empty only in runs recorded before ENG-3534 (ran, no match); a table that matches no row now writes no entry."
+  )
+}).describe(
+  "Records which decision-table rows/cells fired during this node evaluation."
+), pf = h({
+  id: p(),
+  modelId: p(),
+  callDepth: v().default(0).describe(
+    "The call depth of this trace entry (0 for root, incremented for nested model calls). Used with modelId to disambiguate recursive calls."
+  ),
+  nodeId: p().describe("The unique identifier for the node in the trace."),
+  event: sf,
+  timestamp: v().describe("Timestamp when the trace entry was logged."),
+  iteration: v().optional().describe("The loop iteration index for loop-based events."),
+  dataContext: uf.optional().describe(
+    "Snapshot of the data context at the moment of this event."
+  ),
+  error: Ut().optional().describe("The error information."),
+  duration: v().optional().describe("Duration of the node execution in milliseconds."),
+  decisionTable: lf.optional().describe(
+    "For decision-table nodes: which rows/cells fired during this evaluation."
+  ),
+  exception: af.optional().describe(
+    "For `throw` and `catch` events: the exception raised or taken."
+  ),
+  unwoundFrom: cf.optional().describe(
+    "For `catch` events: the throw site the exception unwound from."
+  )
+}).describe("A single entry in the flat trace log."), Ab = h({
+  trace: b(pf).default([]).describe("Array of trace entries for this execution."),
+  totalDuration: v().default(0).describe("The total duration of the trace"),
+  valueFormat: z("tagged").optional().describe(
+    'Legacy, and read rather than written: no producer sets this any more. It is what the Veritas adapter wrote while it left \xA714.2 tagged values in the trace \u2014 {"type":"number","value":"12.50"} rather than 12.5 \u2014 so every run stored in that period says so itself, and a reader can still decode one. Declared here so that parsing a stored trace through this schema does not strip the one field that says what it holds.'
+  )
+}).describe(
+  "The complete tracing schema, including trace entries with inline data contexts."
+);
+
+// ../core-common/src/logger/logger.ts
+var it = {
+  debug: 1,
+  info: 2,
+  warn: 3,
+  error: 4,
+  none: 5
+}, au = () => {
+  if (typeof process < "u" && process.env) {
+    let e = process.env.LOG_LEVEL;
+    return e && it[e] ? e : "debug";
+  }
+  return "error";
+}, Xr = class e {
+  logLevel;
+  context;
+  constructor(t, n = {}) {
+    this.logLevel = t || au(), this.context = n;
+  }
+  setLogLevel(t) {
+    this.logLevel = t;
+  }
+  getLogLevel() {
+    return this.logLevel;
+  }
+  isLogLevelActive(t) {
+    return it[this.logLevel] <= it[t];
+  }
+  formatMessage(t, n) {
+    let o = `[${(/* @__PURE__ */ new Date()).toISOString()}] [${t}]`;
+    return Object.keys(this.context).length > 0 ? [o, this.context, ...n] : [o, ...n];
+  }
+  debug(...t) {
+    this.isLogLevelActive("debug") && console.debug(...this.formatMessage("DEBUG", t));
+  }
+  info(...t) {
+    this.isLogLevelActive("info") && console.info(...this.formatMessage("INFO", t));
+  }
+  warn(...t) {
+    this.isLogLevelActive("warn") && console.warn(...this.formatMessage("WARN", t));
+  }
+  error(...t) {
+    this.isLogLevelActive("error") && console.error(...this.formatMessage("ERROR", t));
+  }
+  child(t) {
+    return new e(this.logLevel, { ...this.context, ...t });
+  }
+}, Qr = class e {
+  winstonLogger;
+  logLevel;
+  context;
+  constructor(t, n, r = {}) {
+    this.winstonLogger = t, this.logLevel = n || au(), this.context = r;
+  }
+  setLogLevel(t) {
+    this.logLevel = t, this.winstonLogger.level = t;
+  }
+  getLogLevel() {
+    return this.logLevel;
+  }
+  isLogLevelActive(t) {
+    return it[this.logLevel] <= it[t];
+  }
+  logWithContext(t, n) {
+    let r = n.length === 1 && typeof n[0] == "string" ? n[0] : n.map(
+      (o) => typeof o == "object" ? JSON.stringify(o) : String(o)
+    ).join(" ");
+    this.winstonLogger[t]({
+      message: r,
+      ...this.context,
+      data: n.length > 1 ? n : void 0
+    });
+  }
+  debug(...t) {
+    this.isLogLevelActive("debug") && this.logWithContext("debug", t);
+  }
+  info(...t) {
+    this.isLogLevelActive("info") && this.logWithContext("info", t);
+  }
+  warn(...t) {
+    this.isLogLevelActive("warn") && this.logWithContext("warn", t);
+  }
+  error(...t) {
+    this.isLogLevelActive("error") && this.logWithContext("error", t);
+  }
+  child(t) {
+    return new e(this.winstonLogger, this.logLevel, {
+      ...this.context,
+      ...t
+    });
+  }
+}, eo = class e {
+  /**
+   * Create a console-based logger suitable for browser and Node.js environments
+   */
+  static createConsoleLogger(t, n) {
+    return new Xr(t, n);
+  }
+  /**
+   * Create a Winston-based logger for server-side applications
+   * Requires winston to be installed and passed as parameter
+   */
+  static createWinstonLogger(t, n, r) {
+    return new Qr(t, n, r);
+  }
+  /**
+   * Create logger based on environment detection
+   */
+  static createLogger(t, n, r) {
+    let o = typeof process < "u" && typeof process.versions == "object" && process.versions !== null && "node" in process.versions;
+    return t && o ? e.createWinstonLogger(
+      t,
+      n,
+      r
+    ) : e.createConsoleLogger(n, r);
+  }
+}, df = eo.createConsoleLogger();
+
+// ../core-model/src/models/TypeModel.ts
+function fe(e, t, n) {
+  return {
+    kind: "SimpleType",
+    name: e,
+    description: t,
+    cardinality: n?.cardinality ?? "SINGLE",
+    defaultValue: n?.defaultValue,
+    typeConstraints: n?.typeConstraints,
+    technicalDetails: n?.technicalDetails
+  };
+}
+function cu(e, t, n, r) {
+  return {
+    kind: "TypeAlias",
+    ...r?.id ? { id: r.id } : {},
+    name: e,
+    typeRef: t,
+    description: n ?? "",
+    cardinality: r?.cardinality ?? "SINGLE",
+    defaultValue: r?.defaultValue,
+    typeConstraints: r?.typeConstraints
+  };
+}
+function to(e, t, n, r) {
+  return {
+    ...r?.id ? { id: r.id } : {},
+    name: e,
+    type: t,
+    description: n,
+    isOptional: r?.isOptional,
+    ...r?.isNullable === !0 ? { isNullable: !0 } : {}
+  };
+}
+function uu(e, t, n, r) {
+  return {
+    kind: "Structure",
+    ...r?.id ? { id: r.id } : {},
+    name: e,
+    description: t,
+    cardinality: r?.cardinality ?? "SINGLE",
+    fields: n,
+    typeConstraints: r?.typeConstraints,
+    ...r?.isException ? { isException: !0 } : {}
+  };
+}
+var lu = "message";
+function pu() {
+  return to(
+    lu,
+    "text",
+    "What went wrong, in plain words"
+  );
+}
+
+// ../../node_modules/.pnpm/fast-json-patch@3.1.1_patch_hash=85066d14a0b26c02e8d1a2773a4c3e7659f554286a90a17005cdf74e8f5f0b77/node_modules/fast-json-patch/module/core.mjs
+var no = {};
+hn(no, {
+  JsonPatchError: () => D,
+  _areEquals: () => ct,
+  applyOperation: () => we,
+  applyPatch: () => nn,
+  applyReducer: () => xf,
+  deepClone: () => hf,
+  getValueByPointer: () => en,
+  validate: () => fu,
+  validator: () => tn
+});
+
+// ../../node_modules/.pnpm/fast-json-patch@3.1.1_patch_hash=85066d14a0b26c02e8d1a2773a4c3e7659f554286a90a17005cdf74e8f5f0b77/node_modules/fast-json-patch/module/helpers.mjs
+var gf = /* @__PURE__ */ (function() {
+  var e = function(t, n) {
+    return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(r, o) {
+      r.__proto__ = o;
+    } || function(r, o) {
+      for (var i in o) o.hasOwnProperty(i) && (r[i] = o[i]);
+    }, e(t, n);
+  };
+  return function(t, n) {
+    e(t, n);
+    function r() {
+      this.constructor = t;
+    }
+    t.prototype = n === null ? Object.create(n) : (r.prototype = n.prototype, new r());
+  };
+})(), yf = Object.prototype.hasOwnProperty;
+function Ht(e, t) {
+  return yf.call(e, t);
+}
+function Xt(e) {
+  if (Array.isArray(e)) {
+    for (var t = new Array(e.length), n = 0; n < t.length; n++)
+      t[n] = "" + n;
+    return t;
+  }
+  if (Object.keys)
+    return Object.keys(e);
+  var r = [];
+  for (var o in e)
+    Ht(e, o) && r.push(o);
+  return r;
+}
+function U(e) {
+  switch (typeof e) {
+    case "object":
+      return JSON.parse(JSON.stringify(e));
+    //Faster than ES5 clone - http://jsperf.com/deep-cloning-of-objects/5
+    case "undefined":
+      return null;
+    //this is how JSON.stringify behaves for array items
+    default:
+      return e;
+  }
+}
+function Qt(e) {
+  for (var t = 0, n = e.length, r; t < n; ) {
+    if (r = e.charCodeAt(t), r >= 48 && r <= 57) {
+      t++;
+      continue;
+    }
+    return !1;
+  }
+  return !0;
+}
+function se(e) {
+  return e.indexOf("/") === -1 && e.indexOf("~") === -1 ? e : e.replace(/~/g, "~0").replace(/\//g, "~1");
+}
+function st(e) {
+  return e.replace(/~1/g, "/").replace(/~0/g, "~");
+}
+function qt(e) {
+  if (e === void 0)
+    return !0;
+  if (e) {
+    if (Array.isArray(e)) {
+      for (var t = 0, n = e.length; t < n; t++)
+        if (qt(e[t]))
+          return !0;
+    } else if (typeof e == "object") {
+      for (var r = Xt(e), o = r.length, i = 0; i < o; i++)
+        if (qt(e[r[i]]))
+          return !0;
+    }
+  }
+  return !1;
+}
+function du(e, t) {
+  var n = [e];
+  for (var r in t) {
+    var o = typeof t[r] == "object" ? JSON.stringify(t[r], null, 2) : t[r];
+    typeof o < "u" && n.push(r + ": " + o);
+  }
+  return n.join(`
+`);
+}
+var at = (
+  /** @class */
+  (function(e) {
+    gf(t, e);
+    function t(n, r, o, i, s) {
+      var a = this.constructor, c = e.call(this, du(n, { name: r, index: o, operation: i, tree: s })) || this;
+      return c.name = r, c.index = o, c.operation = i, c.tree = s, Object.setPrototypeOf(c, a.prototype), c.message = du(n, { name: r, index: o, operation: i, tree: s }), c;
+    }
+    return t;
+  })(Error)
+);
+
+// ../../node_modules/.pnpm/fast-json-patch@3.1.1_patch_hash=85066d14a0b26c02e8d1a2773a4c3e7659f554286a90a17005cdf74e8f5f0b77/node_modules/fast-json-patch/module/core.mjs
+var D = at, hf = U, Pe = {
+  add: function(e, t, n) {
+    return e[t] = this.value, { newDocument: n };
+  },
+  remove: function(e, t, n) {
+    var r = e[t];
+    return delete e[t], { newDocument: n, removed: r };
+  },
+  replace: function(e, t, n) {
+    var r = e[t];
+    return e[t] = this.value, { newDocument: n, removed: r };
+  },
+  move: function(e, t, n) {
+    var r = en(n, this.path);
+    r && (r = U(r));
+    var o = we(n, { op: "remove", path: this.from }).removed;
+    return we(n, { op: "add", path: this.path, value: o }), { newDocument: n, removed: r };
+  },
+  copy: function(e, t, n) {
+    var r = en(n, this.from);
+    return we(n, { op: "add", path: this.path, value: U(r) }), { newDocument: n };
+  },
+  test: function(e, t, n) {
+    return { newDocument: n, test: ct(e[t], this.value) };
+  },
+  _get: function(e, t, n) {
+    return this.value = e[t], { newDocument: n };
+  }
+}, bf = {
+  add: function(e, t, n) {
+    return Qt(t) ? e.splice(t, 0, this.value) : e[t] = this.value, { newDocument: n, index: t };
+  },
+  remove: function(e, t, n) {
+    var r = e.splice(t, 1);
+    return { newDocument: n, removed: r[0] };
+  },
+  replace: function(e, t, n) {
+    var r = e[t];
+    return e[t] = this.value, { newDocument: n, removed: r };
+  },
+  move: Pe.move,
+  copy: Pe.copy,
+  test: Pe.test,
+  _get: Pe._get
+};
+function en(e, t) {
+  if (t == "")
+    return e;
+  var n = { op: "_get", path: t };
+  return we(e, n), n.value;
+}
+function we(e, t, n, r, o, i) {
+  if (n === void 0 && (n = !1), r === void 0 && (r = !0), o === void 0 && (o = !0), i === void 0 && (i = 0), n && (typeof n == "function" ? n(t, 0, e, t.path) : tn(t, 0)), t.path === "") {
+    var s = { newDocument: e };
+    if (t.op === "add")
+      return s.newDocument = t.value, s;
+    if (t.op === "replace")
+      return s.newDocument = t.value, s.removed = e, s;
+    if (t.op === "move" || t.op === "copy")
+      return s.newDocument = en(e, t.from), t.op === "move" && (s.removed = e), s;
+    if (t.op === "test") {
+      if (s.test = ct(e, t.value), s.test === !1)
+        throw new D("Test operation failed", "TEST_OPERATION_FAILED", i, t, e);
+      return s.newDocument = e, s;
+    } else {
+      if (t.op === "remove")
+        return s.removed = e, s.newDocument = null, s;
+      if (t.op === "_get")
+        return t.value = e, s;
+      if (n)
+        throw new D("Operation `op` property is not one of operations defined in RFC-6902", "OPERATION_OP_INVALID", i, t, e);
+      return s;
+    }
+  } else {
+    r || (e = U(e));
+    var a = t.path || "", c = a.split("/"), l = e, u = 1, d = c.length, m = void 0, g = void 0, y = void 0;
+    for (typeof n == "function" ? y = n : y = tn; ; ) {
+      if (g = c[u], g && g.indexOf("~") != -1 && (g = st(g)), o && (g == "__proto__" || g == "prototype" && u > 0 && c[u - 1] == "constructor"))
+        throw new TypeError("JSON-Patch: modifying `__proto__` or `constructor/prototype` prop is banned for security reasons, if this was on purpose, please set `banPrototypeModifications` flag false and pass it to this function. More info in fast-json-patch README");
+      if (n && m === void 0 && (l[g] === void 0 ? m = c.slice(0, u).join("/") : u == d - 1 && (m = t.path), m !== void 0 && y(t, 0, e, m)), u++, Array.isArray(l)) {
+        if (g === "-")
+          g = l.length;
+        else {
+          if (n && !Qt(g))
+            throw new D("Expected an unsigned base-10 integer value, making the new referenced value the array element with the zero-based index", "OPERATION_PATH_ILLEGAL_ARRAY_INDEX", i, t, e);
+          Qt(g) && (g = ~~g);
+        }
+        if (u >= d) {
+          if (n && t.op === "add" && g > l.length)
+            throw new D("The specified index MUST NOT be greater than the number of elements in the array", "OPERATION_VALUE_OUT_OF_BOUNDS", i, t, e);
+          var s = bf[t.op].call(t, l, g, e);
+          if (s.test === !1)
+            throw new D("Test operation failed", "TEST_OPERATION_FAILED", i, t, e);
+          return s;
+        }
+      } else if (u >= d) {
+        var s = Pe[t.op].call(t, l, g, e);
+        if (s.test === !1)
+          throw new D("Test operation failed", "TEST_OPERATION_FAILED", i, t, e);
+        return s;
+      }
+      if (l = l[g], n && u < d && (!l || typeof l != "object"))
+        throw new D("Cannot perform operation at the desired path", "OPERATION_PATH_UNRESOLVABLE", i, t, e);
+    }
+  }
+}
+function nn(e, t, n, r, o) {
+  if (r === void 0 && (r = !0), o === void 0 && (o = !0), n && !Array.isArray(t))
+    throw new D("Patch sequence must be an array", "SEQUENCE_NOT_AN_ARRAY");
+  r || (e = U(e));
+  for (var i = new Array(t.length), s = 0, a = t.length; s < a; s++)
+    i[s] = we(e, t[s], n, !0, o, s), e = i[s].newDocument;
+  return i.newDocument = e, i;
+}
+function xf(e, t, n) {
+  var r = we(e, t);
+  if (r.test === !1)
+    throw new D("Test operation failed", "TEST_OPERATION_FAILED", n, t, e);
+  return r.newDocument;
+}
+function tn(e, t, n, r) {
+  if (typeof e != "object" || e === null || Array.isArray(e))
+    throw new D("Operation is not an object", "OPERATION_NOT_AN_OBJECT", t, e, n);
+  if (Pe[e.op]) {
+    if (typeof e.path != "string")
+      throw new D("Operation `path` property is not a string", "OPERATION_PATH_INVALID", t, e, n);
+    if (e.path.indexOf("/") !== 0 && e.path.length > 0)
+      throw new D('Operation `path` property must start with "/"', "OPERATION_PATH_INVALID", t, e, n);
+    if ((e.op === "move" || e.op === "copy") && typeof e.from != "string")
+      throw new D("Operation `from` property is not present (applicable in `move` and `copy` operations)", "OPERATION_FROM_REQUIRED", t, e, n);
+    if ((e.op === "add" || e.op === "replace" || e.op === "test") && e.value === void 0)
+      throw new D("Operation `value` property is not present (applicable in `add`, `replace` and `test` operations)", "OPERATION_VALUE_REQUIRED", t, e, n);
+    if ((e.op === "add" || e.op === "replace" || e.op === "test") && qt(e.value))
+      throw new D("Operation `value` property is not present (applicable in `add`, `replace` and `test` operations)", "OPERATION_VALUE_CANNOT_CONTAIN_UNDEFINED", t, e, n);
+    if (n) {
+      if (e.op == "add") {
+        var o = e.path.split("/").length, i = r.split("/").length;
+        if (o !== i + 1 && o !== i)
+          throw new D("Cannot perform an `add` operation at the desired path", "OPERATION_PATH_CANNOT_ADD", t, e, n);
+      } else if (e.op === "replace" || e.op === "remove" || e.op === "_get") {
+        if (e.path !== r)
+          throw new D("Cannot perform the operation at a path that does not exist", "OPERATION_PATH_UNRESOLVABLE", t, e, n);
+      } else if (e.op === "move" || e.op === "copy") {
+        var s = { op: "_get", path: e.from, value: void 0 }, a = fu([s], n);
+        if (a && a.name === "OPERATION_PATH_UNRESOLVABLE")
+          throw new D("Cannot perform the operation from a path that does not exist", "OPERATION_FROM_UNRESOLVABLE", t, e, n);
+      }
+    }
+  } else throw new D("Operation `op` property is not one of operations defined in RFC-6902", "OPERATION_OP_INVALID", t, e, n);
+}
+function fu(e, t, n) {
+  try {
+    if (!Array.isArray(e))
+      throw new D("Patch sequence must be an array", "SEQUENCE_NOT_AN_ARRAY");
+    if (t)
+      nn(U(t), U(e), n || !0);
+    else {
+      n = n || tn;
+      for (var r = 0; r < e.length; r++)
+        n(e[r], r, t, void 0);
+    }
+  } catch (o) {
+    if (o instanceof D)
+      return o;
+    throw o;
+  }
+}
+function ct(e, t) {
+  if (e === t)
+    return !0;
+  if (e && t && typeof e == "object" && typeof t == "object") {
+    var n = Array.isArray(e), r = Array.isArray(t), o, i, s;
+    if (n && r) {
+      if (i = e.length, i != t.length)
+        return !1;
+      for (o = i; o-- !== 0; )
+        if (!ct(e[o], t[o]))
+          return !1;
+      return !0;
+    }
+    if (n != r)
+      return !1;
+    var a = Object.keys(e);
+    if (i = a.length, i !== Object.keys(t).length)
+      return !1;
+    for (o = i; o-- !== 0; )
+      if (!t.hasOwnProperty(a[o]))
+        return !1;
+    for (o = i; o-- !== 0; )
+      if (s = a[o], !ct(e[s], t[s]))
+        return !1;
+    return !0;
+  }
+  return e !== e && t !== t;
+}
+
+// ../../node_modules/.pnpm/fast-json-patch@3.1.1_patch_hash=85066d14a0b26c02e8d1a2773a4c3e7659f554286a90a17005cdf74e8f5f0b77/node_modules/fast-json-patch/module/duplex.mjs
+var so = {};
+hn(so, {
+  compare: () => If,
+  generate: () => ro,
+  observe: () => Ef,
+  unobserve: () => Sf
+});
+var oo = /* @__PURE__ */ new WeakMap(), Tf = (
+  /** @class */
+  /* @__PURE__ */ (function() {
+    function e(t) {
+      this.observers = /* @__PURE__ */ new Map(), this.obj = t;
+    }
+    return e;
+  })()
+), _f = (
+  /** @class */
+  /* @__PURE__ */ (function() {
+    function e(t, n) {
+      this.callback = t, this.observer = n;
+    }
+    return e;
+  })()
+);
+function wf(e) {
+  return oo.get(e);
+}
+function zf(e, t) {
+  return e.observers.get(t);
+}
+function vf(e, t) {
+  e.observers.delete(t.callback);
+}
+function Sf(e, t) {
+  t.unobserve();
+}
+function Ef(e, t) {
+  var n = [], r, o = wf(e);
+  if (!o)
+    o = new Tf(e), oo.set(e, o);
+  else {
+    var i = zf(o, t);
+    r = i && i.observer;
+  }
+  if (r)
+    return r;
+  if (r = {}, o.value = U(e), t) {
+    r.callback = t, r.next = null;
+    var s = function() {
+      ro(r);
+    }, a = function() {
+      clearTimeout(r.next), r.next = setTimeout(s);
+    };
+    typeof window < "u" && (window.addEventListener("mouseup", a), window.addEventListener("keyup", a), window.addEventListener("mousedown", a), window.addEventListener("keydown", a), window.addEventListener("change", a));
+  }
+  return r.patches = n, r.object = e, r.unobserve = function() {
+    ro(r), clearTimeout(r.next), vf(o, r), typeof window < "u" && (window.removeEventListener("mouseup", a), window.removeEventListener("keyup", a), window.removeEventListener("mousedown", a), window.removeEventListener("keydown", a), window.removeEventListener("change", a));
+  }, o.observers.set(t, new _f(t, r)), r;
+}
+function ro(e, t) {
+  t === void 0 && (t = !1);
+  var n = oo.get(e.object);
+  io(n.value, e.object, e.patches, "", t), e.patches.length && nn(n.value, e.patches);
+  var r = e.patches;
+  return r.length > 0 && (e.patches = [], e.callback && e.callback(r)), r;
+}
+function io(e, t, n, r, o) {
+  if (t !== e) {
+    typeof t.toJSON == "function" && (t = t.toJSON());
+    for (var i = Xt(t), s = Xt(e), a = !1, c = !1, l = s.length - 1; l >= 0; l--) {
+      var u = s[l], d = e[u];
+      if (Ht(t, u) && !(t[u] === void 0 && d !== void 0 && Array.isArray(t) === !1)) {
+        var m = t[u];
+        typeof d == "object" && d != null && typeof m == "object" && m != null && Array.isArray(d) === Array.isArray(m) ? io(d, m, n, r + "/" + se(u), o) : d !== m && (a = !0, o && n.push({ op: "test", path: r + "/" + se(u), value: U(d) }), n.push({ op: "replace", path: r + "/" + se(u), value: U(m) }));
+      } else Array.isArray(e) === Array.isArray(t) ? (o && n.push({ op: "test", path: r + "/" + se(u), value: U(d) }), n.push({ op: "remove", path: r + "/" + se(u) }), c = !0) : (o && n.push({ op: "test", path: r, value: e }), n.push({ op: "replace", path: r, value: t }), a = !0);
+    }
+    if (!(!c && i.length == s.length))
+      for (var l = 0; l < i.length; l++) {
+        var u = i[l];
+        !Ht(e, u) && t[u] !== void 0 && n.push({ op: "add", path: r + "/" + se(u), value: U(t[u]) });
+      }
+  }
+}
+function If(e, t, n) {
+  n === void 0 && (n = !1);
+  var r = [];
+  return io(e, t, r, "", n), r;
+}
+
+// ../../node_modules/.pnpm/fast-json-patch@3.1.1_patch_hash=85066d14a0b26c02e8d1a2773a4c3e7659f554286a90a17005cdf74e8f5f0b77/node_modules/fast-json-patch/index.mjs
+var kf = Object.assign({}, no, so, {
+  JsonPatchError: at,
+  deepClone: U,
+  escapePathComponent: se,
+  unescapePathComponent: st
+});
+
+// ../core-model/src/models/tagged-values.ts
+var Cf = /* @__PURE__ */ new Set([
+  "absent",
+  "boolean",
+  "number",
+  "text",
+  "date",
+  "datetime",
+  "duration",
+  "list",
+  "record",
+  // The Go engine's own spellings.
+  "null",
+  "bool",
+  "string",
+  "timestamp",
+  "type"
+]);
+function Af(e) {
+  if (e === null || typeof e != "object" || Array.isArray(e))
+    return !1;
+  let { type: t } = e;
+  return typeof t == "string" && Cf.has(t);
+}
+function ze(e) {
+  if (Array.isArray(e)) return e.map(ze);
+  if (!Af(e))
+    return mu(e) ? Le(e) : e;
+  switch (e.type) {
+    // A written `absent` is a present name holding nothing, which is what a
+    // `null` is here — and what a name nothing wrote is not, because that name
+    // has no key. The Go engine's `null` is the value of a `T | null`, and
+    // JavaScript holds it as the same `null`.
+    case "absent":
+    case "null":
+      return null;
+    case "number": {
+      if (typeof e.value != "string") return e.value;
+      let t = Number(e.value);
+      return Number.isFinite(t) ? t : e.value;
+    }
+    case "list":
+      return Array.isArray(e.value) ? e.value.map(ze) : e.value;
+    case "record":
+      return mu(e.value) ? Le(e.value) : e.value;
+    // text, date, datetime, duration, boolean — already what they are; and
+    // the Go engine's string, timestamp, bool and type (the name of a type,
+    // as text).
+    default:
+      return e.value;
+  }
+}
+function Le(e) {
+  let t = {};
+  for (let [n, r] of Object.entries(e))
+    Object.defineProperty(t, n, {
+      value: ze(r),
+      enumerable: !0,
+      writable: !0,
+      configurable: !0
+    });
+  return t;
+}
+function mu(e) {
+  return e !== null && typeof e == "object" && !Array.isArray(e);
+}
+
+// ../core-model/src/models/ResourceIdentifier.ts
+var ao = h({
+  /** Type of marker */
+  type: N(["app", "model", "testsuite"]),
+  /** Unique identifier for the appId */
+  appId: p()
+}), Of = ao.extend({
+  type: z("app")
+}), Rf = ao.extend({
+  type: z("model"),
+  modelId: p()
+}), $f = ao.extend({
+  type: z("testsuite"),
+  testId: p(),
+  modelId: p()
+}), gu = ie("type", [
+  Of,
+  Rf,
+  $f
+]);
+
+// ../core-model/src/hidden-features.ts
+var mx = Object.freeze({
+  /** Bounds on types. ENG-5530 (plan 2.3) hides them. */
+  bounds: !0,
+  /** Value formats. ENG-5531 (plan 2.4) hides them. */
+  valueFormats: !0,
+  /**
+   * The JavaScript and Python code export with the n8n workflows: the exports
+   * that use the ES5 path. ENG-5532 (plan 2.5) hides them.
+   */
+  es5Exports: !0,
+  /**
+   * The types `time`, `range` and `date-time`, with date arithmetic. ENG-5533
+   * (plan 2.6) hid them. ENG-5925 brings `date-time` back, written as the
+   * Veritas 1.0 `timestamp`, by the decision of the project owner of
+   * 2026-11-30. `time` and `range` stay hidden: they are deferred
+   * (`DEFERRED_SIMPLE_TYPES`), so no picker offers them in either state.
+   */
+  missingDateTypes: !1,
+  /**
+   * The type `percent` of the standard type library. Veritas 1.0 has no type
+   * `percent`, and no print of a project defines it, so the checker refuses
+   * it. ENG-5552 (plan 3.8) hides it, by the decision of the project owner of
+   * 2026-11-27.
+   */
+  percentType: !0,
+  /**
+   * The annotations of a type, a field and an alias: the members of
+   * `TypeMetadata` apart from `format` (`aliases`, `pii`, `encrypted`,
+   * `dataClassification`, `retention`, `audit`, `deprecated`, `since` and the
+   * custom annotations), `technicalDetails`, and the `@defaultValue` of a named
+   * type. Veritas 1.0 has no annotations, and the compiler of the pin refuses
+   * them. ENG-5814 (plan 4.13) hides them, by the decision of the project
+   * owner of 2026-11-26.
+   */
+  typeMetadata: !0
+});
+
+// ../core-model/src/models/stdTypeLib.ts
+var hu = cu(
+  "percent",
+  "number",
+  "A ratio per hundred, stored as a fraction (0.5 = 50%)"
+);
+hu.metadata = { format: { format: "percent" } };
+var Nf = "Error", Pf = uu(
+  Nf,
+  "A failure with a message",
+  [
+    pu(),
+    to("code", "text", "A stable code that names the failure", {
+      isOptional: !0
+    })
+  ],
+  { isException: !0 }
+), bu = Object.freeze([
+  hu,
+  Pf
+]), Lf = Object.freeze(
+  new Map(
+    bu.map((e) => [
+      e.name,
+      Object.freeze(e)
+    ])
+  )
+), bx = Object.freeze(
+  bu.map((e) => e.name)
+);
+function co(e) {
+  return Lf.get(e);
+}
+
+// ../core-model/src/models/BuiltInTypes.ts
+var Mf = Object.freeze(["time", "duration", "range"]), Sx = Object.freeze([
+  "time",
+  "range",
+  "date-time"
+]);
+var Zf = fe(
+  "number",
+  "A numeric value (whole numbers or decimals)",
+  {
+    defaultValue: 0,
+    technicalDetails: "IEEE 754 double-precision floating-point. Literal formats: 42, 3.14, -100, 1.2e3, 0xFF (hex), 0b1010 (binary), 1_000_000 (separator). Range: \xB11.7976931348623157e+308. Safe integers: -9007199254740991 to 9007199254740991. Special values: Infinity, -Infinity (NaN not supported)."
+  }
+), jf = fe(
+  "text",
+  "Any sequence of characters, words, or sentences",
+  {
+    defaultValue: "",
+    technicalDetails: "UTF-16 encoded string (JavaScript String type). Literal formats: \"Hello\", 'World', `Template ${var}`. Escape sequences: \\n (newline), \\t (tab), \\\" (quote), \\' (apostrophe), \\\\ (backslash), \\uXXXX (unicode)."
+  }
+), Ff = fe(
+  "boolean",
+  "A true or false value",
+  {
+    defaultValue: !1,
+    technicalDetails: "Two values: true or false. No truthiness: a condition, and every operand of and/or/not, must be a boolean (write count > 0). Test absence with x is absent."
+  }
+), Bf = fe(
+  "date",
+  "A calendar date (e.g., January 15, 2025)",
+  {
+    technicalDetails: 'Calendar day, ISO 8601 YYYY-MM-DD, no time and no zone. No literal: write date("2025-01-16"); an input typed date needs no constructor. Parts: year_of, month_of (1-12), day_of, weekday_of (1=Monday). Arithmetic: days_between, add_duration, subtract_duration; compare with is_before, is_after, is_same_date.'
+  }
+), Vf = fe(
+  "time",
+  "A time of day (e.g., 2:30 PM)",
+  {
+    technicalDetails: "Not a Veritas value kind. A time of day is read from a datetime with hour_of, minute_of, second_of."
+  }
+), Uf = fe(
+  "date-time",
+  "A specific date and time together (e.g., January 15, 2025 at 2:30 PM)",
+  {
+    technicalDetails: 'An instant, written timestamp in Veritas (ENG-5925). Format: RFC 3339 with seconds and offset, e.g. 2025-01-16T14:30:00+02:00; the engine gives it back in UTC (2025-01-16T12:30:00Z), so the offset is not kept. Compare two with == and <; a - b is a duration; t + duration("1h30m") adds one. Parts in a zone: t.getHours("Europe/Berlin"), getFullYear, getDate, getMinutes. No text form yet: string(t) is refused.'
+  }
+), Jf = fe(
+  "duration",
+  "A length of time (e.g., 2 hours, 30 minutes)",
+  {
+    technicalDetails: 'A span of hours, minutes and seconds, e.g. 1h30m, 45s. No literal: write duration("1h30m"); the ISO form PT90M fails at the run. The engine gives it back in seconds (5400s). Add it to a timestamp: t + duration("1h30m"); a date takes no duration.'
+  }
+), Gf = fe(
+  "range",
+  "A range between two values (e.g., 1 to 100)",
+  {
+    technicalDetails: "Interval of values with start, end, and inclusivity flags. Syntax: [1..10] (inclusive), (1..10) (exclusive), [1..10) (start inclusive), (1..10] (end inclusive). Comparison operators: < 10, <= 10, > 0, >= 0. Works with: number, text, date, time, date-time, duration."
+  }
+), xu = Object.freeze([
+  jf,
+  Zf,
+  Ff,
+  Bf,
+  Vf,
+  Uf,
+  Jf,
+  Gf
+]), Ex = Object.freeze(
+  new Map(
+    xu.map((e) => [
+      e.name,
+      Object.freeze(e)
+    ])
+  )
+), Kf = "veritas-lang-types", Ix = Object.freeze({
+  id: Kf,
+  label: "Built-in Types",
+  description: "System-provided SimpleType definitions",
+  modelType: "data",
+  types: xu
+});
+
+// ../core-model/src/models/upgradeLegacyChoices.ts
+var Dx = new Set(Wr);
+
+// ../core-model/src/models/resolveValueFormat.ts
+var nT = co("percent")?.metadata?.format;
+
+// ../core-model/src/models/TypeResolver.ts
+var Wf = "Any value \u2014 its type is known only when the blueprint runs", xT = Object.freeze({
+  kind: "AnyType",
+  name: "any",
+  description: Wf,
+  cardinality: "SINGLE"
+});
+
+// ../core-model/src/models/change/ChangeInfo.schema.ts
+var Yf = h({
+  /** User ID */
+  id: p().min(1),
+  /** Display name of the user */
+  displayName: p().min(1),
+  /** Optional email address */
+  email: p().email().optional(),
+  /**
+   * Optional avatar URL for display surfaces that show a real profile picture
+   * (collaborator presence, author chips) — ENG-2306. Canonically
+   * `public.accounts.picture_url`, with the OAuth `user_metadata.avatar_url` as
+   * a fallback. Purely presentational: {@link createChangeInfo} and
+   * `toCommandUser` deliberately don't copy it into persisted change rows,
+   * which must not snapshot a URL that can rotate.
+   */
+  pictureUrl: p().min(1).optional()
+}), qf = h({
+  /**
+   * AI prompt message - a string, or a ref to the message/conversation that
+   * generated the change. Optional: an apply row's transcript pointer
+   * (ENG-1700) carries no user prompt, only {@link PromptInfoSchema.transcriptStreamId}.
+   */
+  message: q([
+    p(),
+    h({
+      messageId: p().optional(),
+      conversationId: p().optional()
+    })
+  ]).optional(),
+  /**
+   * Pointer to a merged user-draft's published transcript (ENG-1700). Stamped
+   * onto the `operation='apply'` Timeline change row at merge: the user-draft
+   * stream id whose durable archive transcript the apply publishes. Point, not
+   * copy — the transcript stays in the author-private archive keyed to the
+   * draft; this is just the anchor the "View conversation" affordance reads.
+   */
+  transcriptStreamId: p().optional(),
+  /**
+   * Lower bound of the transcript window this change names (ENG-1770), exclusive:
+   * the `agent_message_archive.append_seq` high-water mark of the PREVIOUS change.
+   * The windowed read returns only turns with `append_seq > fromArchiveCursor`, so
+   * "the conversation since the previous change" is representable without replaying
+   * the whole stream. Absent ⇒ unbounded below (window opens at the first turn).
+   * This phase only defines + reads it; Phase 2 stamps it at commit sites. Paired
+   * with {@link PromptInfoSchema.toArchiveCursor}.
+   */
+  fromArchiveCursor: v().int().nonnegative().optional(),
+  /**
+   * Upper bound of the transcript window this change names (ENG-1770), inclusive:
+   * this change's OWN `agent_message_archive.append_seq` high-water mark, recorded
+   * at stamp time. The windowed read returns only turns with
+   * `append_seq <= toArchiveCursor`. Absent ⇒ unbounded above (window runs to the
+   * draft head) — so an apply with neither bound is a whole-draft window that
+   * reproduces the ENG-1700 full-draft transcript exactly.
+   */
+  toArchiveCursor: v().int().nonnegative().optional()
+}), wT = h({
+  /** User who performed the operation */
+  user: Yf,
+  /** Type of operation */
+  operation: N(["create", "update", "delete"]),
+  /** Entity that was modified */
+  entity: gu,
+  /** Human-readable description of the operation */
+  description: p().min(1),
+  /** AI prompt that generated this change (if applicable) */
+  prompt: qf.optional(),
+  /** Source system that generated the operation */
+  source: N(["user", "api", "import", "sync", "ai", "copilot"]),
+  /** Additional metadata for specific operation types */
+  metadata: A(p(), Ut()).optional()
+});
+
+// ../core-model/src/models/change/BaseMarkerInfo.schema.ts
+var Tu = h({
+  /** Type of marker */
+  type: N(["draft", "sync"]),
+  /** Unique identifier for the marker */
+  markerId: p().min(1),
+  /** Model ID this marker belongs to */
+  modelId: p().min(1),
+  /** Timestamp when the marker was created */
+  timestamp: v(),
+  /** Additional metadata, stored as JSON (ENG-2997) */
+  meta: A(p(), Q)
+}), Hf = Tu.extend({
+  type: z("draft")
+}), Xf = Tu.extend({
+  type: z("sync")
+}), ST = ie("type", [
+  Hf,
+  Xf
+]);
+
+// ../leap-lang-runtime/src/base/RuntimeLogger.ts
+function rn(e) {
+  let t = /* @__PURE__ */ new Map();
+  return uo(e, null, 0, t), t;
+}
+function uo(e, t, n, r) {
+  r.set(e.id, { node: e, parentId: t, depth: n });
+  let o = e;
+  for (let i of o.children ?? [])
+    uo(i, e.id, n + 1, r);
+  for (let i of o.catches ?? []) {
+    r.set(i.id, { node: i, parentId: e.id, depth: n + 1 });
+    let s = i.children ?? [];
+    for (let a of s) uo(a, i.id, n + 1, r);
+  }
+}
+
+// ../leap-lang-runtime/src/runtime/engine/decision-table-row-ids.ts
+function _u(e, t) {
+  let n = e?.trace ?? [];
+  if (!n.some((i) => i.decisionTable !== void 0))
+    return e;
+  let r = /* @__PURE__ */ new Map(), o = (i) => {
+    let s = r.get(i);
+    if (s !== void 0) return s;
+    let a = t.find((l) => l.id === i), c = a?.logicFlow === void 0 ? /* @__PURE__ */ new Map() : rn(rt(a.logicFlow, a.id));
+    return r.set(i, c), c;
+  };
+  return {
+    ...e,
+    trace: n.map((i) => {
+      if (i.decisionTable === void 0) return i;
+      let s = o(i.modelId).get(i.nodeId)?.node;
+      return s === void 0 || !Kc(s) ? i : {
+        ...i,
+        decisionTable: su(i.decisionTable, s.rows ?? [])
+      };
+    })
+  };
+}
+
+// ../leap-lang-runtime/src/runtime/engine/wire-values.ts
+var De = class extends Error {
+  /** Where in the value, as a path — `lines[0].total`, or `''` at the root. */
+  path;
+  constructor(t, n) {
+    super(t === "" ? n : `${t}: ${n}`), this.name = "UnrepresentableValueError", this.path = t;
+  }
+}, Qf = 864e5, wu = "list of ", lo = "map of ";
+function on(e, t, n, r = "", o = {}) {
+  if (e == null) return { type: "absent" };
+  let i = Su(t, n);
+  switch (typeof e) {
+    case "boolean":
+      return { type: "boolean", value: e };
+    case "number": {
+      if (!Number.isFinite(e))
+        throw new De(
+          r,
+          `${String(e)} is not a Veritas number \u2014 \xA79.2 closes the value set and names infinity and NaN as things no implementation may make observable. A JavaScript caller can make one (1/0 is Infinity in JavaScript); a Veritas division by zero faults DivisionByZero instead`
+        );
+      return po(lm(String(Object.is(e, -0) ? 0 : e)));
+    }
+    case "bigint":
+      return po(e.toString());
+    case "string":
+      return i === "number" ? po(e) : zu(i) ? vu(e) : { type: "text", value: e };
+    case "object":
+      break;
+    default:
+      throw new De(
+        r,
+        `a ${typeof e} is not a Veritas value (\xA79.2)`
+      );
+  }
+  if (Array.isArray(e)) {
+    let u = i?.startsWith(wu) ? i.slice(wu.length) : null;
+    return {
+      type: "list",
+      value: e.map(
+        (d, m) => on(d, u, n, `${r}[${m}]`, o)
+      )
+    };
+  }
+  if (e instanceof Date) {
+    if (Number.isNaN(e.getTime()))
+      throw new De(
+        r,
+        "an invalid Date denotes no day and no instant"
+      );
+    return zu(i) ? vu(e.toISOString()) : {
+      type: "text",
+      value: e.getTime() % Qf === 0 ? e.toISOString().slice(0, 10) : e.toISOString()
+    };
+  }
+  let s = Object.getPrototypeOf(e);
+  if (s !== Object.prototype && s !== null)
+    throw new De(
+      r,
+      `a ${e.constructor?.name ?? "non-plain object"} is not a Veritas record (\xA79.5.2); only a plain object is`
+    );
+  let a = i?.startsWith(lo) ? void 0 : n.dataTypes.find((u) => u.name === i), c = (u) => i?.startsWith(lo) ? i.slice(lo.length) : a?.fields.find((d) => d.name === u)?.type ?? null, l = o.undeclaredFields === "drop" && a ? Object.entries(e).filter(
+    ([u]) => a.fields.some((d) => d.name === u)
+  ) : Object.entries(e);
+  return {
+    type: "record",
+    value: Object.fromEntries(
+      l.map(([u, d]) => [
+        u,
+        on(
+          d,
+          c(u),
+          n,
+          r === "" ? u : `${r}.${u}`,
+          o
+        )
+      ])
+    )
+  };
+}
+function Su(e, t) {
+  let n = t.valueTypes.find(
+    (r) => r.name === e
+  );
+  return n ? Su(n.type, t) : e;
+}
+function zu(e) {
+  return e === "datetime" || e === "date-time";
+}
+function vu(e) {
+  return om(e) ? { type: "datetime", value: e } : { type: "text", value: e };
+}
+var em = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,9})?(?:Z|([+-])(\d{2}):(\d{2}))$/, tm = 1439, nm = fo(1, 1, 1, 0, 0, 0), rm = fo(9999, 12, 31, 23, 59, 59);
+function om(e) {
+  let t = em.exec(e);
+  if (!t) return !1;
+  let [, n, r, o, i, s, a, c, l = "0", u = "0"] = t, [d, m, g, y, x, T] = [n, r, o, i, s, a].map(
+    Number
+  ), I = Number(l) * 60 + Number(u);
+  if (d < 1 || m < 1 || m > 12 || g < 1 || y > 23 || x > 59 || T > 59 || Number(u) > 59 || I > tm) return !1;
+  let J = fo(d, m, g, y, x, T);
+  if (new Date(J).getUTCDate() !== g) return !1;
+  let me = J - (c === "-" ? -1 : 1) * I * 6e4;
+  return me >= nm && me <= rm;
+}
+function fo(e, t, n, r, o, i) {
+  let s = /* @__PURE__ */ new Date(0);
+  return s.setUTCFullYear(e, t - 1, n), s.setUTCHours(r, o, i, 0), s.getTime();
+}
+function po(e) {
+  return Eu(e) ? { type: "number", value: e } : { type: "text", value: e };
+}
+var im = /^-?(\d+)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/, sm = 34, am = 6144n, cm = -6176n;
+function Eu(e) {
+  let t = im.exec(e);
+  if (!t) return !1;
+  let [, n = "", r = "", o = "0"] = t, i = (n + r).replace(/^0+/, "");
+  if (i.length > sm) return !1;
+  let s = BigInt(o) - BigInt(r.length), a = s + BigInt(Math.max(i.length, 1)) - 1n;
+  return s >= cm && a <= am;
+}
+var um = /^(-?)(\d+)(?:\.(\d+))?[eE]([+-]?\d+)$/;
+function lm(e) {
+  let t = um.exec(e);
+  if (!t) return e;
+  let [, n, r = "", o = "", i = "0"] = t, s = r + o, a = r.length + Number(i);
+  return a <= 0 ? `${n}0.${"0".repeat(-a)}${s}` : a >= s.length ? `${n}${s}${"0".repeat(a - s.length)}` : `${n}${s.slice(0, a)}.${s.slice(a)}`;
+}
+
+// ../leap-lang-runtime/src/runtime/engine/go-engine-contracts.ts
+function mo(e) {
+  let t = Iu(e.typeModel?.types ?? []), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), c = (u) => {
+    let d = sn(u.type);
+    return {
+      name: u.name,
+      type: d,
+      nullable: u.type?.nullable === !0 || d === "any"
+    };
+  }, l = (u) => u.type === void 0 ? { name: u.name, type: "any", nullable: !0 } : c(u);
+  for (let u of e.models) {
+    n.set(u.name, u.id), r.set(u.id, u.name);
+    let { input: d, output: m, declarations: g } = u.logicFlow.variables;
+    o.set(u.name, { inputs: d.map(c), types: t }), i.set(u.name, new Set(d.map((y) => y.name))), s.set(u.name, m.map((y) => y.name)), a.set(u.name, {
+      inputs: [...d, ...m, ...g].map(l),
+      types: t
+    });
+  }
+  return { functions: n, names: r, contracts: o, inputNames: i, outputNames: s, seedContracts: a };
+}
+function sn(e) {
+  if (e === void 0) return null;
+  if (typeof e == "string") return e;
+  let t = sn(e.typeRef);
+  return t === null ? null : e.cardinality === "LIST" ? `list of ${t}` : e.cardinality === "MAP" ? `map of ${t}` : t;
+}
+function Iu(e) {
+  let t = [], n = [];
+  for (let r of e)
+    if (r.kind === "Structure")
+      t.push({
+        name: r.name,
+        fields: r.fields.map((o) => ({
+          name: o.name,
+          type: sn(o.type),
+          optional: o.isOptional,
+          // A released project is read as JSON: like `wordsOf`, take a
+          // field with no type as one that says nothing.
+          nullable: o.type?.nullable === !0
+        }))
+      });
+    else {
+      let o = sn(r);
+      o !== null && n.push({ name: r.name, type: o });
+    }
+  return { dataTypes: t, valueTypes: n };
+}
+
+// ../leap-lang-runtime/src/runtime/engine/go-engine-result.ts
+var pm = (e) => e;
+function dm() {
+  let e = globalThis.crypto;
+  if (typeof e.randomUUID == "function") return e.randomUUID();
+  let t = e.getRandomValues(new Uint8Array(16));
+  t[6] = t[6] & 15 | 64, t[8] = t[8] & 63 | 128;
+  let n = Array.from(t, (r) => r.toString(16).padStart(2, "0"));
+  return [
+    n.slice(0, 4),
+    n.slice(4, 6),
+    n.slice(6, 8),
+    n.slice(8, 10),
+    n.slice(10, 16)
+  ].map((r) => r.join("")).join("-");
+}
+function Au(e, t = {}) {
+  let n = t.appId ?? "", r = [...t.models?.values() ?? []], o = e.trace?.trace ?? [], i = mm(o, r, t), s = e.raisedErrors.map(
+    (l) => gm(
+      l,
+      n,
+      i(l.nodeId, l.function)
+    )
+  ), a = e.fault === null ? [] : [bm(e.fault, n, i)], c = e.usage;
+  return {
+    runId: t.runId ?? dm(),
+    outputData: fm(Le(e.outputs), t.outputOrder),
+    traceData: _u(xm(e.trace), r),
+    errorOutput: s,
+    runtimeErrors: a,
+    usage: c
+  };
+}
+function fm(e, t) {
+  if (t === void 0) return e;
+  let n = new Set(t.filter((o) => Object.hasOwn(e, o)));
+  for (let o of Object.keys(e)) n.add(o);
+  let r = {};
+  for (let o of n) Ou(r, o, e[o]);
+  return r;
+}
+function Ou(e, t, n) {
+  Object.defineProperty(e, t, {
+    value: n,
+    enumerable: !0,
+    writable: !0,
+    configurable: !0
+  });
+}
+function mm(e, t, n) {
+  let r, o = (i) => {
+    if (r === void 0) {
+      r = /* @__PURE__ */ new Map();
+      for (let s of t) {
+        if (s.logicFlow === void 0) continue;
+        let a = rn(
+          rt(s.logicFlow, s.id)
+        );
+        for (let c of a.keys())
+          r.has(c) || r.set(c, s.id);
+      }
+    }
+    return r.get(i);
+  };
+  return (i, s) => {
+    let a = s === void 0 ? void 0 : n.functions?.get(s);
+    if (a !== void 0) return a;
+    let c = n.modelId ?? e[0]?.modelId ?? "";
+    return i === void 0 ? c : e.findLast((u) => u.nodeId === i)?.modelId ?? o(i) ?? c;
+  };
+}
+function gm(e, t, n) {
+  let r = Le(e.fields), { message: o } = r, i = hm(e.fields.code);
+  return {
+    nodeRef: { appId: t, modelId: n, nodeId: e.nodeId },
+    detail: o == null ? e.type : String(o),
+    title: e.type === ym && i !== void 0 ? i : e.type,
+    type: e.type,
+    fields: r,
+    additionalData: {
+      function: e.function,
+      ...i === void 0 ? {} : { code: i }
+    }
+  };
+}
+var ym = "Error";
+function hm(e) {
+  return bo(e) && e.type === "string" && typeof e.value == "string" ? e.value : void 0;
+}
+function bm(e, t, n) {
+  let r = n(e.nodeId, e.function);
+  return {
+    nodeRef: { appId: t, modelId: r, nodeId: e.nodeId ?? r },
+    detail: e.message,
+    title: e.kind,
+    additionalData: {
+      ...e.function === void 0 ? {} : { function: e.function },
+      reference: e.reference
+    }
+  };
+}
+function xm(e) {
+  return {
+    trace: (e?.trace ?? []).map(Tm),
+    totalDuration: e?.totalDuration ?? 0
+  };
+}
+function Tm(e) {
+  let t = {
+    id: e.id,
+    modelId: e.modelId,
+    callDepth: e.callDepth,
+    nodeId: e.nodeId,
+    event: pm(e.event),
+    timestamp: e.timestamp
+  };
+  if (e.iteration !== void 0 && (t.iteration = e.iteration), e.dataContext !== void 0 && (t.dataContext = _m(e.dataContext)), e.decisionTable !== void 0 && (t.decisionTable = {
+    policy: e.decisionTable.policy,
+    firedRows: e.decisionTable.firedRows.map((n) => ({
+      rowIndex: n.rowIndex,
+      matchedInputCols: n.matchedInputCols,
+      firedOutputCols: n.firedOutputCols
+    }))
+  }), e.exception !== void 0) {
+    let { fields: n } = e.exception;
+    t.exception = {
+      type: e.exception.type,
+      detail: e.exception.detail,
+      ...bo(n) ? { fields: n } : {}
+    };
+  }
+  return e.unwoundFrom !== void 0 && (t.unwoundFrom = { ...e.unwoundFrom }), e.error !== void 0 && (t.error = e.error), e.conditions !== void 0 && (t.conditions = e.conditions.map((n) => ({ ...n }))), e.call !== void 0 && (t.call = {
+    arguments: ze(e.call.arguments),
+    ...e.call.result === void 0 ? {} : { result: ze(e.call.result) }
+  }), t;
+}
+function _m(e) {
+  return {
+    type: e.type,
+    variables: Le(e.variables),
+    ...e.patch === void 0 ? {} : {
+      patch: e.patch.map((t) => ({
+        // `engine/trace.go` writes `add` and `replace`.
+        op: t.op,
+        path: t.path,
+        value: ze(t.value)
+      }))
+    }
+  };
+}
+function bo(e) {
+  return e !== null && typeof e == "object" && !Array.isArray(e);
+}
+function Ru(e, t, n = {}) {
+  let r = wm(t.types), o = {};
+  for (let [i, s] of Object.entries(e)) {
+    if (s === void 0) continue;
+    let a = t.inputs.find((u) => u.name === i), c = a?.type, l = {
+      type: c == null ? null : go(c),
+      nullable: a?.nullable === !0
+    };
+    Ou(o, i, yo(s, l, r, i, !1, n));
+  }
+  return JSON.stringify(o);
+}
+var go = (e) => e.replace(/(^| )timestamp$/, "$1datetime");
+function wm(e) {
+  return {
+    ...e,
+    dataTypes: e.dataTypes.map((t) => ({
+      ...t,
+      fields: t.fields.map((n) => ({
+        ...n,
+        type: n.type === null ? null : go(n.type)
+      }))
+    })),
+    valueTypes: e.valueTypes.map((t) => ({
+      ...t,
+      type: go(t.type)
+    }))
+  };
+}
+var cn = "any", ku = "list of ", Cu = "map of ";
+function yo(e, t, n, r, o, i) {
+  if (e === null)
+    return t.nullable || o || an(t.type, n) === cn ? { type: "null" } : { type: "absent" };
+  if (Array.isArray(e)) {
+    let s = zm(an(t.type, n));
+    return {
+      type: "list",
+      value: e.map(
+        (a, c) => yo(a, s, n, `${r}[${c}]`, !0, i)
+      )
+    };
+  }
+  if (Sm(e)) {
+    let s = an(t.type, n), a = vm(s, n), c = i.undeclaredFields === "drop" ? Pu(s, n) : void 0, l = c ? Object.entries(e).filter(
+      ([u]) => c.fields.some((d) => d.name === u)
+    ) : Object.entries(e);
+    return {
+      type: "record",
+      value: Object.fromEntries(
+        l.map(([u, d]) => [
+          u,
+          yo(
+            d,
+            a(u),
+            n,
+            r === "" ? u : `${r}.${u}`,
+            !1,
+            i
+          )
+        ])
+      )
+    };
+  }
+  return ho(on(e, t.type, n, r, i), o);
+}
+var $u = { type: cn, nullable: !1 }, Nu = { type: null, nullable: !1 };
+function zm(e) {
+  return e === cn ? $u : e?.startsWith(ku) ? { type: e.slice(ku.length), nullable: !1 } : Nu;
+}
+function vm(e, t) {
+  if (e === cn) return () => $u;
+  if (e?.startsWith(Cu)) {
+    let r = { type: e.slice(Cu.length), nullable: !1 };
+    return () => r;
+  }
+  let n = Pu(e, t)?.fields ?? [];
+  return (r) => {
+    let o = n.find((i) => i.name === r);
+    return o ? { type: o.type, nullable: o.nullable === !0 } : Nu;
+  };
+}
+function Pu(e, t) {
+  return t.dataTypes.find((n) => n.name === e);
+}
+function an(e, t) {
+  let n = t.valueTypes.find((r) => r.name === e);
+  return n ? an(n.type, t) : e;
+}
+function Sm(e) {
+  if (!bo(e)) return !1;
+  let t = Object.getPrototypeOf(e);
+  return t === Object.prototype || t === null;
+}
+function ho(e, t) {
+  switch (e.type) {
+    case "absent":
+      return t ? { type: "null" } : { type: "absent" };
+    case "boolean":
+      return { type: "bool", value: e.value };
+    case "text":
+      return { type: "string", value: e.value };
+    case "datetime":
+      return { type: "timestamp", value: e.value };
+    case "number":
+    case "date":
+    case "duration":
+      return { type: e.type, value: e.value };
+    case "list":
+      return {
+        type: "list",
+        value: e.value.map((n) => ho(n, !0))
+      };
+    case "record":
+      return {
+        type: "record",
+        value: Object.fromEntries(
+          Object.entries(e.value).map(([n, r]) => [
+            n,
+            ho(r, !1)
+          ])
+        )
+      };
+  }
+}
+
+// ../veritas-engine-go/src/module.ts
+var un = Symbol.for("@leapter/veritas-engine-go"), ut = () => globalThis;
+function ln() {
+  return ut()[un];
+}
+function Lu(e) {
+  let t = ut(), n = ln();
+  if (n !== void 0) return n;
+  let r, o = () => {
+    t[un] === r && delete t[un];
+  };
+  return r = e(o), t[un] = r, r.catch(o), r;
+}
+async function Du(e, t, n, r) {
+  let [o, i] = await Promise.all([Em(n, r), e]), s = new o(), a = await Cm(i, s.importObject), c = ut();
+  delete c.__veritasEngine;
+  let l = s.run(a), u = c.__veritasEngine;
+  if (u === void 0) {
+    let m = await l.then(
+      () => {
+      },
+      (g) => g
+    );
+    throw new Error("The engine module ended before it set __veritasEngine.", {
+      cause: m
+    });
+  }
+  let d = () => {
+    c.__veritasEngine === u && delete c.__veritasEngine, t();
+  };
+  return l.then(d, d), u;
+}
+async function Em(e, t) {
+  let n = ut(), r = "the host's own glue";
+  if (n.Go === void 0) {
+    let o = e();
+    if (delete n.fs, typeof o == "function")
+      r = "the bundled wasm_exec.js", await o();
+    else {
+      r = String(o);
+      try {
+        await import(
+          /* webpackIgnore: true */
+          /* @vite-ignore */
+          r
+        );
+      } catch (i) {
+        throw new Error(
+          `Go's glue could not be loaded from ${r}. Give the URL of wasm_exec.js with the option glue, or start the engine with '@leapter/veritas-engine-go/embedded', which bundles the glue.`,
+          { cause: i }
+        );
+      }
+    }
+    t !== void 0 && Im(t);
+  }
+  if (typeof n.Go != "function")
+    throw new Error(`Go's glue (${r}) did not set globalThis.Go.`);
+  return n.Go;
+}
+function Im(e) {
+  let t = ut().fs;
+  t === void 0 || typeof t.writeSync != "function" || (t.writeSync = (n, r) => (e(Uint8Array.from(r)), r.length));
+}
+function km(e) {
+  return typeof e == "object" && e !== null && typeof e.arrayBuffer == "function" && typeof e.headers == "object";
+}
+async function Cm(e, t) {
+  if (!km(e))
+    return (await WebAssembly.instantiate(e, t)).instance;
+  if (!e.ok)
+    throw new Error(
+      `The engine module could not be fetched: ${e.status} ${e.statusText} (${e.url}).`
+    );
+  return e.headers.get("content-type")?.trim().toLowerCase() === "application/wasm" && typeof Response < "u" && e instanceof Response && typeof WebAssembly.instantiateStreaming == "function" ? (await WebAssembly.instantiateStreaming(e, t)).instance : (await WebAssembly.instantiate(await e.arrayBuffer(), t)).instance;
+}
+
+// ../veritas-engine-go/src/reply.ts
+var pn = class extends Error {
+  diagnostics;
+  constructor(t) {
+    let [n] = t, r = t.length > 1 ? ` (and ${t.length - 1} more)` : "";
+    super(
+      n === void 0 ? "The engine refused the request." : `The engine refused the request: ${n.kind}: ${n.message}${r}`
+    ), this.name = "EngineRefusedError", this.diagnostics = t;
+  }
+}, dn = class extends Error {
+  kind;
+  constructor(t, n) {
+    super(n), this.name = "EngineRequestError", this.kind = t;
+  }
+}, Mu = (e) => typeof e == "object" && e !== null && !Array.isArray(e);
+function fn(e) {
+  if (typeof e != "string")
+    throw new Error(
+      "The engine module ended during the call and gave no reply. Load the engine again."
+    );
+  let t;
+  try {
+    t = JSON.parse(e);
+  } catch {
+    throw new Error(
+      `The engine module answered text that is not JSON: ${e.slice(0, 200)}`
+    );
+  }
+  if (Mu(t)) {
+    if (Array.isArray(t.refusal))
+      throw new pn(t.refusal);
+    if (Mu(t.requestError)) {
+      let { kind: n, message: r } = t.requestError;
+      throw new dn(String(n), String(r ?? ""));
+    }
+  }
+  return t;
+}
+
+// ../veritas-engine-go/src/engine.ts
+var Am = [
+  "steps",
+  "loopPasses",
+  "calculationSteps",
+  "dataWritten",
+  "callLevels"
+], Zu = "tagged", mn = 2, ju = (e) => JSON.stringify(
+  e,
+  (t, n) => typeof n == "number" && !Number.isFinite(n) ? String(n) : n
+);
+function Om(e) {
+  let t = e?.budget;
+  if (t === void 0) return "";
+  let n = {};
+  for (let r of Am)
+    t[r] !== void 0 && (n[r] = t[r]);
+  return ju({ budget: n });
+}
+function Rm(e) {
+  let t = {
+    form: e?.form ?? Zu,
+    trace: e?.trace ?? mn
+  };
+  return e?.from !== void 0 && (t.from = e.from), ju(t);
+}
+var $m = () => performance.now();
+function Nm(e, t) {
+  return {
+    execute: (n, r, o) => fn(
+      e.execute(t, n, r, Rm(o))
+    ),
+    release: () => e.release(t)
+  };
+}
+function Pm(e) {
+  return {
+    link(t, n) {
+      let { handle: r } = fn(
+        e.link(t, Om(n), $m)
+      );
+      return Nm(e, r);
+    },
+    version: () => fn(e.version())
+  };
+}
+function Fu(e, t, n) {
+  return Promise.resolve(e).then(void 0, () => {
+  }), Lu(
+    (r) => Du(e, r, t, n).then(Pm)
+  );
+}
+
+// ../veritas-engine-go/src/result.ts
+var Bu = N(["completed", "raised", "fault"]), Vu = h({
+  steps: v(),
+  loopPasses: v(),
+  calculationSteps: v(),
+  dataWritten: v(),
+  callLevels: v()
+}), Uu = h({
+  kind: p(),
+  message: p(),
+  nodeId: p().optional(),
+  function: p().optional(),
+  reference: h({ kind: p() })
+}), Lm = h({
+  nodeId: p(),
+  function: p(),
+  type: p(),
+  fields: A(p(), Z())
+}), Dm = h({
+  op: p(),
+  path: p(),
+  value: Z()
+}), Mm = h({
+  type: N(["full", "patch"]),
+  variables: A(p(), Z()),
+  patch: b(Dm).optional()
+}), Zm = h({
+  callDepth: v(),
+  modelId: p(),
+  nodeId: p()
+}), jm = h({
+  id: p(),
+  modelId: p(),
+  callDepth: v(),
+  nodeId: p(),
+  event: p(),
+  timestamp: v(),
+  dataContext: Mm.optional(),
+  iteration: v().optional(),
+  conditions: b(h({ nodeId: p(), result: E() })).optional(),
+  decisionTable: h({
+    policy: p(),
+    firedRows: b(
+      h({
+        rowIndex: v(),
+        matchedInputCols: b(v()),
+        firedOutputCols: b(v())
+      })
+    )
+  }).optional(),
+  call: h({ arguments: Z(), result: Z().optional() }).optional(),
+  exception: h({ type: p(), detail: p(), fields: Z() }).optional(),
+  unwoundFrom: Zm.optional(),
+  error: Uu.optional()
+}), Fm = h({
+  trace: b(jm),
+  totalDuration: v(),
+  outcome: Bu,
+  usage: Vu,
+  truncated: h({ entries: v() }).optional()
+}), bw = h({
+  outcome: Bu,
+  outputs: A(p(), Z()),
+  raisedErrors: b(Lm),
+  fault: Uu.nullable(),
+  usage: Vu,
+  // `omitempty` in `result.go`; the pinned module sends it at every level.
+  trace: Fm.optional()
+}), Ju = h({
+  kind: p(),
+  id: p().optional(),
+  name: p().optional(),
+  get owner() {
+    return Ju.optional();
+  }
+}), xw = h({
+  kind: p(),
+  message: p(),
+  location: h({
+    modelId: p().optional(),
+    modelPath: p().optional(),
+    element: Ju.optional(),
+    field: p(),
+    offset: v().optional(),
+    length: v().optional()
+  })
+}), Tw = h({
+  engineVersion: p(),
+  languageVersion: p(),
+  exportVersion: p()
+});
+
+// ../veritas-engine-go/src/served.ts
+function Gu(e, t) {
+  return Fu(e, () => {
+    let n = t?.glue;
+    if (n === void 0 || n === "")
+      throw new Error(
+        "Go's glue has no URL: '@leapter/veritas-engine-go/served' loads only the glue that the host gives. Give the URL of wasm_exec.js with the option glue."
+      );
+    return n;
+  }, t?.output);
+}
+
+// src/describe.ts
+var Bm = {
+  string: { type: "string" },
+  number: { type: "number" },
+  bool: { type: "boolean" },
+  date: { type: "string", format: "date" },
+  timestamp: { type: "string", format: "date-time" },
+  duration: { type: "string", format: "duration" }
+};
+function Ku(e, t) {
+  let n = new Map(
+    (e.typeModel?.types ?? []).map((a) => [
+      a.name,
+      a
+    ])
+  ), r = t.logicFlow.variables, o = (a) => ({
+    types: n,
+    inputs: a,
+    expanding: /* @__PURE__ */ new Set()
+  }), { required: i, ...s } = xo(
+    r?.output ?? [],
+    o(!1)
+  );
+  return {
+    input: xo(r?.input ?? [], o(!0)),
+    output: s
+  };
+}
+function xo(e, t) {
+  let n = {}, r = [];
+  for (let o of e) {
+    let i = { ...To(o.type, t) };
+    o.label && (i.title = o.label), o.description && (i.description = o.description);
+    let s = o.defaultValue !== void 0;
+    s && (i.default = o.defaultValue), Object.defineProperty(n, o.name, {
+      value: i,
+      enumerable: !0,
+      writable: !0,
+      configurable: !0
+    }), o.isOptional !== !0 && !(t.inputs && s) && r.push(o.name);
+  }
+  return {
+    type: "object",
+    properties: n,
+    ...r.length > 0 ? { required: r } : {},
+    additionalProperties: !1
+  };
+}
+function To(e, t) {
+  if (e === void 0) return {};
+  let n = Vm(e, t);
+  if (e.options !== void 0 && e.options.length > 0) {
+    let r = n.type === "number";
+    n = {
+      ...n,
+      enum: e.options.map((o) => r ? Number(o) : o)
+    };
+  }
+  return e.cardinality === "LIST" ? n = { type: "array", items: n } : e.cardinality === "MAP" && (n = { type: "object", additionalProperties: n }), e.nullable === !0 ? { ...n, nullable: !0 } : n;
+}
+function Vm(e, t) {
+  let n = e.typeRef;
+  if (n === void 0) return {};
+  if (typeof n != "string") return To(n, t);
+  let r = Bm[n];
+  if (r !== void 0) return { ...r };
+  let o = t.types.get(n);
+  if (o === void 0 || t.expanding.has(n)) return {};
+  let i = { ...t, expanding: new Set(t.expanding).add(n) };
+  return o.kind === "Structure" ? xo(o.fields ?? [], i) : To(o, i);
+}
+
+// src/core.ts
+var Um = { budget: { steps: 1e4 } }, _o = {};
+function Yu(e) {
+  _o = e;
+}
+var Jm = 8, ve = /* @__PURE__ */ new Map();
+async function Gm(e, t, n, r = {}) {
+  let o = r.engine ?? "go";
+  if (o !== "go")
+    throw new Error(
+      `The engine "${o}" is not in @leapter/runtime-browser. A run is on the Go engine of Veritas 1.0: leave the option engine out.`
+    );
+  let i = qu(e, t), { linked: s, contracts: a } = qm(await Wm(r), e), c = a.contracts.get(i.name), l = a.inputNames.get(i.name), u = Ru(
+    Object.fromEntries(
+      Object.entries(n).filter(([m]) => l.has(m))
+    ),
+    c
+  ), d = s.execute(i.name, u, {
+    form: "tagged",
+    trace: mn
+  });
+  return {
+    ...Au(d, {
+      modelId: i.id,
+      functions: a.functions,
+      outputOrder: a.outputNames.get(i.name)
+    }),
+    engine: "go"
+  };
+}
+function Km(e, t) {
+  return Ku(e, qu(e, t));
+}
+function qu(e, t) {
+  if (e?.version !== "3" || !Array.isArray(e.models))
+    throw new Error(
+      "@leapter/runtime-browser takes the compiled project of version 3, the file that `leapter package --payload` writes. This object is not one: Lab models (the output of `leapter convert`) no longer run here."
+    );
+  let n = e.models.filter(
+    (i) => i.visibility === "public"
+  ), r = n.find((i) => i.name === t);
+  if (r) return r;
+  let o = n.map((i) => i.name).sort().join(", ") || "(none)";
+  throw new Error(
+    `The project has no public function "${t}". Its public functions: ${o}.`
+  );
+}
+function Wm(e) {
+  let t = ln();
+  if (t !== void 0) return t;
+  let n = e.wasm ?? _o.wasm, r = Wu(e.glue ?? _o.glue), o = typeof n == "string" || n instanceof URL ? fetch(Wu(n)) : n;
+  return Gu(o, { glue: r });
+}
+function Wu(e) {
+  let t = globalThis.document?.baseURI ?? globalThis.location?.href;
+  return typeof e == "string" && t !== void 0 ? new URL(e, t) : e;
+}
+function Ym(e) {
+  if (!Object.hasOwn(e, "source")) return JSON.stringify(e);
+  let t = { ...e };
+  return delete t.source, JSON.stringify(t);
+}
+function qm(e, t) {
+  let n = ve.get(t);
+  if (ve.delete(t), n !== void 0 && n.engine === e)
+    return ve.set(t, n), n;
+  let r = mo(t), o = {
+    engine: e,
+    linked: e.link(Ym(t), Um),
+    contracts: r
+  };
+  ve.set(t, o);
+  for (let [i, s] of ve) {
+    if (ve.size <= Jm) break;
+    ve.delete(i);
+    try {
+      s.linked.release();
+    } catch {
+    }
+  }
+  return o;
+}
+
+// src/browser.ts
+Yu({
+  wasm: new URL("./veritas_engine.wasm", import.meta.url),
+  glue: new URL("./wasm_exec.js", import.meta.url)
+});
+export {
+  Km as describeBlueprint,
+  Gm as runBlueprint
+};
 /*! Bundled license information:
 
 fast-json-patch/module/helpers.mjs:

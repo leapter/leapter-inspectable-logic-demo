@@ -1,30 +1,177 @@
 {
   "leapter-cli.cjs": {
-    "commit": "6999719f67eb94830afc69e49ebc7c539445b77f",
-    "commit_short": "6999719",
-    "committed_at": "2026-09-14T13:21:37Z",
-    "built_at": "2026-09-14T13:26:25Z",
-    "run": "https://github.com/leapter/genielabs/actions/runs/34848763230"
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
   },
   "leapter-blueprint-viewer.vsix": {
-    "commit": "852d390c24e32c5a00b183e52695894cc760e5cc",
-    "commit_short": "852d390",
-    "committed_at": "2026-09-14T18:49:25Z",
-    "built_at": "2026-09-14T18:54:28Z",
-    "run": "https://github.com/leapter/genielabs/actions/runs/34883155059"
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
   },
   "runtime-browser.mjs": {
-    "commit": "d47b35626dd280d8196b884206b3317ebaa2ddd6",
-    "commit_short": "d47b356",
-    "committed_at": "2026-09-14T13:03:30Z",
-    "built_at": "2026-09-14T13:09:11Z",
-    "run": "https://github.com/leapter/genielabs/actions/runs/34846900255"
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
   },
   "runtime-browser.d.ts": {
-    "commit": "d47b35626dd280d8196b884206b3317ebaa2ddd6",
-    "commit_short": "d47b356",
-    "committed_at": "2026-09-14T13:03:30Z",
-    "built_at": "2026-09-14T13:09:11Z",
-    "run": "https://github.com/leapter/genielabs/actions/runs/34846900255"
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "veritas_engine.wasm": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "wasm_exec.js": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "README-cli.md": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "SHA256SUMS-cli": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "SHA256SUMS-cli.sig": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-cluster-0.1.0-dev-darwin-arm64": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-cluster-0.1.0-dev-linux-arm64": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-cluster-0.1.0-dev-linux-x64": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-cluster-0.1.0-dev-windows-x64.exe": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-lab-0.1.0-dev-darwin-arm64": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-lab-0.1.0-dev-linux-arm64": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-lab-0.1.0-dev-linux-x64": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "leapter-lab-0.1.0-dev-windows-x64.exe": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-cluster-0.1.0-dev-darwin-arm64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-cluster-0.1.0-dev-linux-arm64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-cluster-0.1.0-dev-linux-x64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-cluster-0.1.0-dev-windows-x64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-lab-0.1.0-dev-darwin-arm64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-lab-0.1.0-dev-linux-arm64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-lab-0.1.0-dev-linux-x64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
+  },
+  "sbom-leapter-lab-0.1.0-dev-windows-x64.cdx.json": {
+    "commit": "ce9021d4e77438c515fc99d2078f18af9fce618b",
+    "commit_short": "ce9021d",
+    "committed_at": "2026-12-16T19:54:17Z",
+    "built_at": "2026-12-16T20:04:05Z",
+    "run": "https://github.com/leapter/genielabs/actions/runs/49890174017"
   }
 }

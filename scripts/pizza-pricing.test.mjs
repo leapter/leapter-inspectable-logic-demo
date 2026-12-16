@@ -5,13 +5,14 @@
  * every case in leapter/logic/pizza-pricing/tests, and the trace that Glass
  * Mode replays.
  *
- * After pnpm convert:blueprints, run with
- * node --test scripts/pizza-pricing.test.mjs
+ * After pnpm convert:blueprints, run with Node 22.15 or later:
+ * node --experimental-strip-types --test scripts/pizza-pricing.test.mjs
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { describeBlueprint, runBlueprint } from "../packages/runtime-browser/runtime-browser.mjs";
+import { projectConfig } from "../web/src/lib/project.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url));
 const json = (path) => JSON.parse(read(path));
@@ -43,6 +44,14 @@ test("the compiled project keeps the identifiers of the published demo", () => {
   assert.equal(project.version, "3");
   assert.equal(project.languageVersion, "0.13");
   assert.equal(project.project.label, "Pizza Pricing Calculator");
+  // The identity of the Leapter project is for the viewer, not for the engine.
+  const { leapFormat, project: identity } = json("leapter/leapter.project");
+  assert.equal(leapFormat, 2);
+  assert.equal(identity.id, projectConfig.projectId);
+  for (const value of [identity.id, identity.identifier]) {
+    assert.ok(!JSON.stringify(project).includes(value), `The compiled project holds ${value}`);
+  }
+  assert.deepEqual(Object.keys(project.project).sort(), ["description", "label"]);
   assert.deepEqual(
     project.models.map(({ id, name, label, visibility }) => ({ id, name, label, visibility })),
     [{ id: MODEL, name: FUNCTION, label: "Pizza Pricing", visibility: "public" }],

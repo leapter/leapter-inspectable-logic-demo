@@ -175,8 +175,8 @@ app's own server.
 
 If you already have a working local viewer, keep it. For a new installation,
 obtain a web distribution approved for your demo. Keep it outside the repo.
-It must come from the same tooling release as the browser engine, because an
-older viewer cannot draw the compiled project.
+It must support the language version of the browser engine, because an older
+viewer cannot draw the compiled project.
 Check that the bundle has both parts.
 
 - `viewer/` contains the ESM entry, all chunks and assets for public serving.
@@ -276,7 +276,7 @@ backwards-compatibility commitment.
 leapter-inspectable-logic-demo/
 ├── requirements/          Business rules and specs, used as input for the agent
 ├── leapter/               Veritas project: executable business logic
-│   ├── leapter.project    Project id
+│   ├── leapter.project    Project id and technical name
 │   ├── veritas.json       Language version, name and description
 │   └── logic/
 │       └── pizza-pricing/
