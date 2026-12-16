@@ -48,6 +48,7 @@ export function LogicReplayPanel({
   const [viewerReady, setViewerReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
   const [fading, setFading] = useState(false);
   const loadedForModel = useRef<string | null>(null);
   const prevRunId = useRef<string | undefined>(undefined);
@@ -85,7 +86,7 @@ export function LogicReplayPanel({
   useEffect(() => {
     if (!modelId) return;
     const isDev = process.env.NODE_ENV !== "production";
-    const cacheKey = isDev ? `${modelId}@${runId ?? ""}` : modelId;
+    const cacheKey = `${modelId}:${isDev ? runId : ""}:${retry}`;
     if (loadedForModel.current === cacheKey) return;
     loadedForModel.current = cacheKey;
 
@@ -124,10 +125,13 @@ export function LogicReplayPanel({
         setViewerReady(true);
       })
       .catch((err: unknown) => {
+        if (loadedForModel.current !== cacheKey) return;
         setLoadError(err instanceof Error ? err.message : "Failed to load viewer");
       })
-      .finally(() => setLoading(false));
-  }, [modelId, runId, blueprintSlug, projectSlug, localProjectId, runtimeMode]);
+      .finally(() => {
+        if (loadedForModel.current === cacheKey) setLoading(false);
+      });
+  }, [modelId, runId, blueprintSlug, projectSlug, localProjectId, runtimeMode, retry]);
 
   const traceAttr =
     viewerReady && inputData && outputData && runId && traceData
@@ -188,7 +192,23 @@ export function LogicReplayPanel({
         {loadError && (
           <div className="absolute inset-0 flex items-center justify-center p-6">
             <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive max-w-sm">
-              Could not load the logic viewer: {loadError}
+              <p role="alert">Could not load the logic viewer. {loadError}</p>
+              <button
+                type="button"
+                className="mt-2 font-medium underline"
+                onClick={() => setRetry((value) => value + 1)}
+              >
+                Retry
+              </button>
+              {retry > 0 && (
+                <button
+                  type="button"
+                  className="ml-4 mt-2 font-medium underline"
+                  onClick={() => window.location.reload()}
+                >
+                  Reload page and reset form
+                </button>
+              )}
             </div>
           </div>
         )}

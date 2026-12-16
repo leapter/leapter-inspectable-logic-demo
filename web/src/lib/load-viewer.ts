@@ -1,56 +1,57 @@
-/**
- * Lazy loader for the <leapter-logic-viewer> web component bundle.
- *
- * The viewer is hosted on lab.leapter.com as an ESM bundle with a chunk file.
- * We inject a `<script type="module">` that imports the entry point, which
- * registers both `<leapter-logic-viewer>` and `<leapter-blueprint-viewer>`
- * as custom elements.
- *
- * Falls back to a local bundle at /vendor/leapter-viewer.esm.js if the
- * hosted version fails (e.g. offline demos).
- *
- * Calling loadViewerScript() multiple times is safe — the script is only
- * injected once.
- */
+const ELEMENT = "leapter-logic-viewer";
+const ENTRY = "leapter-blueprint-viewer.esm.js";
+const SOURCES = [
+  `https://lab.leapter.com/viewer/${ENTRY}`,
+  `/vendor/leapter-viewer/${ENTRY}`,
+];
 
-const VIEWER_BASE_URL = "https://lab.leapter.com/viewer";
-const VIEWER_ENTRY = `${VIEWER_BASE_URL}/leapter-blueprint-viewer.esm.js`;
+// Import the original URL so the browser resolves the entire module graph
+// relative to it. A missing static chunk rejects the import too.
+export function createViewerLoader(
+  importModule: (url: string) => Promise<unknown>,
+) {
+  let pending: Promise<void> | undefined;
+  let attempt = 0;
 
-let loaded = false;
-let loadPromise: Promise<void> | null = null;
+  async function load() {
+    // Browsers can cache failed module loads for the lifetime of the page.
+    const suffix = attempt === 0 ? "" : `?retry=${attempt}`;
+    attempt++;
 
-export function loadViewerScript(): Promise<void> {
-  if (loaded) return Promise.resolve();
-  if (loadPromise) return loadPromise;
-
-  loadPromise = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.type = "module";
-    // The ESM entry re-exports from a chunk in the same directory.
-    // Importing it registers both custom elements as a side effect.
-    script.textContent = `import "${VIEWER_ENTRY}";`;
-    script.dataset.viewer = "leapter";
-
-    // ESM scripts execute asynchronously — wait for the custom element
-    // to be defined as confirmation that the bundle loaded.
-    customElements
-      .whenDefined("leapter-logic-viewer")
-      .then(() => {
-        loaded = true;
-        resolve();
-      })
-      .catch(reject);
-
-    document.head.appendChild(script);
-
-    // Timeout: if the element isn't defined within 15s, something went wrong
-    setTimeout(() => {
-      if (!loaded) {
-        loadPromise = null;
-        reject(new Error("Logic viewer timed out — could not load from CDN"));
+    for (const source of SOURCES) {
+      if (customElements.get(ELEMENT)) return;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      try {
+        // Native imports cannot be cancelled. Keep observing a late rejection
+        // (e.g. the other bundle already registered the element) via race.
+        await Promise.race([
+          importModule(source + suffix),
+          new Promise<void>((resolve) => {
+            timer = setTimeout(resolve, 15_000);
+          }),
+        ]);
+      } catch {
+        // Try the next source unless the element is already usable.
+      } finally {
+        clearTimeout(timer);
       }
-    }, 15_000);
-  });
+    }
 
-  return loadPromise;
+    if (!customElements.get(ELEMENT)) {
+      throw new Error(
+        "Neither the hosted nor the local viewer loaded. Check your connection or the local viewer files.",
+      );
+    }
+  }
+
+  return function loadViewerScript(): Promise<void> {
+    return (pending ??= load().catch((error) => {
+      pending = undefined;
+      throw error;
+    }));
+  };
 }
+
+export const loadViewerScript = createViewerLoader(
+  (url) => import(/* webpackIgnore: true */ url),
+);

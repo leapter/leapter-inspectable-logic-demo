@@ -22,3 +22,6 @@ web/public/blueprints/
 
 # TypeScript build output for workspace packages
 packages/*/dist/
+
+# Optional local Glass Mode viewer distribution
+web/public/vendor/leapter-viewer/
