@@ -23,8 +23,9 @@ Application code should collect inputs, call the Leapter runtime, and render res
 | Requirements | `requirements/` | Source material for the app and business rules |
 | Business logic | `leapter/` | Veritas `.logic.vts` files |
 | UI | `web/src/modules/` | Forms, pages, charts, result display |
-| Runtime bridge | `web/src/app/actions/` | Server actions that call Leapter |
-| Runtime client | `packages/leapter-client/` | Thin client for local/remote Leapter runtime |
+| Runtime selection | `web/src/lib/runtime.ts` | Run locally in the browser or call a remote Server Action |
+| Browser runtime | `packages/runtime-browser/` | Execute converted blueprints locally |
+| Remote runtime | `web/src/app/actions/`, `packages/leapter-client/` | Call the configured HTTP endpoint |
 
 ## Veritas Workflow
 

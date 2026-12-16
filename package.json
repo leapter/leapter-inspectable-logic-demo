@@ -10,7 +10,6 @@
     "predev": "pnpm run convert:blueprints",
     "dev": "concurrently --names convert,app --prefix-colors blue,green \"pnpm run convert:blueprints --watch\" \"pnpm run dev:app\"",
     "dev:app": "pnpm --filter web dev --port 4000",
-    "dev:runtime": ".leapter-tools/cli/leapter runtime serve --path ./leapter --port 4004",
     "build": "pnpm run convert:blueprints && pnpm --filter web build",
     "lint": "pnpm --filter web lint",
     "validate": "cd leapter && ../.leapter-tools/cli/leapter validate",

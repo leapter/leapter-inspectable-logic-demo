@@ -18,12 +18,13 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { LeapterClientConfig } from "@leapter/client";
+import { hasCredentials } from "./remote-config";
 
 export interface RuntimeProjectConfig {
   mode: "local" | "remote";
   /** Lab URL (e.g. https://test.lab.leapter.com) — used for discovery */
   labUrl: string;
-  /** Resolved runtime URL (auto-discovered via /cli/connect) */
+  /** Resolved runtime URL (discovered via /cli/connect) */
   remoteUrl: string;
   apiKey: string;
 }
@@ -71,24 +72,10 @@ export function getAllConfigs(): Record<string, RuntimeProjectConfig> {
   return useRuntimeStore.getState().configs;
 }
 
-/**
- * Returns client config for the remote-runtime server action.
- *
- * Returns `undefined` for local mode (the in-browser runtime needs no
- * URL) and for remote mode when URL or API key are missing - the unified
- * runtime client treats `undefined` as "not configured" and short-
- * circuits with a clear error before any HTTP call goes out.
- *
- * `projectId` is unused today but kept on the signature so callers can
- * pass it forward without rewiring; future remote-routing logic may
- * branch on it.
- */
-export function getClientConfig(
-  slug: string,
-  _projectId?: string,
-): LeapterClientConfig | undefined {
+/** Only complete remote settings may be sent to a Server Action. */
+export function getClientConfig(slug: string): LeapterClientConfig | undefined {
   const config = getProjectConfig(slug);
-  if (config.mode === "remote" && config.remoteUrl && config.apiKey) {
+  if (config.mode === "remote" && hasCredentials(config.remoteUrl, config.apiKey)) {
     return { runtimeUrl: config.remoteUrl, apiKey: config.apiKey };
   }
   return undefined;

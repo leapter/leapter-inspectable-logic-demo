@@ -30,4 +30,4 @@ jobs:
 
       - run: pnpm build
 
-      - run: node --experimental-strip-types --test scripts/viewer.test.mjs
+      - run: node --experimental-strip-types --test scripts/viewer.test.mjs scripts/runtime.test.mjs
