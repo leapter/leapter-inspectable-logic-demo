@@ -89,40 +89,27 @@ test("the form options come from the compiled project", () => {
 
 // ── Prices ──────────────────────────────────────────────────────────────────
 
-// 16.50 x 1.15 is exactly 18.975. The recorded 18.97 comes from a runtime that
-// calculated with binary fractions (18.974999...), the Go engine calculates
-// with decimals and rounds to 18.98. Which one the demo should show is an open
-// product decision, so this one comparison value has a test of its own.
-const OPEN = { id: "f4087986-f5ec-4543-9542-b374dc889588", saturday: 5 };
-
 test("all five price cases match their recorded results", async (t) => {
   assert.equal(testCases.length, 5);
-  for (const { id, label, input, expectedOutput } of testCases) {
+  for (const { label, input, expectedOutput } of testCases) {
     await t.test(label, async () => {
-      const { outputData } = await run(input);
-      const expected = structuredClone(expectedOutput);
-      if (id === OPEN.id) {
-        assert.equal(outputData.totalPrice, 14.85); // the price of the order itself
-        delete expected.weeklyPrices[OPEN.saturday];
-        delete outputData.weeklyPrices[OPEN.saturday];
-      }
-      assert.deepEqual(outputData, expected);
+      assert.deepEqual((await run(input)).outputData, expectedOutput);
     });
   }
 });
 
-test(
-  "the Saturday comparison price of a 16.50 pizza matches its recorded result",
-  { todo: "Decide whether exactly 18.975 is shown as 18.97 (recorded) or 18.98 (calculated)" },
-  async () => {
-    const { input, expectedOutput } = testCases.find(({ id }) => id === OPEN.id);
-    const { outputData } = await run(input);
-    assert.equal(
-      outputData.weeklyPrices[OPEN.saturday],
-      expectedOutput.weeklyPrices[OPEN.saturday],
-    );
-  },
-);
+// 16.50 x 1.15 is exactly 18.975. Binary fractions make it 18.974999... and
+// round it down to 18.97. A price is decimal, so half a cent rounds up.
+test("a 16.50 pizza costs 18.98 on Saturday and 14.85 on Wednesday", async () => {
+  const pizza = { pizzaSize: "medium", toppings: ["basil"], crustType: "stuffed" };
+  for (const [dayOfWeek, total] of [["wednesday", 14.85], ["saturday", 18.98]]) {
+    const { outputData } = await run({ ...pizza, dayOfWeek });
+    assert.equal(outputData.subtotal, 16.5);
+    assert.equal(outputData.totalPrice, total);
+    assert.equal(outputData.weeklyPrices[2], 14.85);
+    assert.equal(outputData.weeklyPrices[5], 18.98);
+  }
+});
 
 // ── Trace ───────────────────────────────────────────────────────────────────
 
