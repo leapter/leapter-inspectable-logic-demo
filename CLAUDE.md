@@ -229,7 +229,7 @@ This is a **single-app** kit — one project, one set of business logic, one UI.
 - NEVER put business logic in TypeScript/React code — it goes in Leapter blueprints
 - NEVER put UI code in Leapter blueprints
 - ALL blueprint calls go through `web/src/lib/runtime.ts` - never call `@leapter/runtime-browser` or the Server Actions directly from a page
-- API key is ONLY used server-side via `@leapter/client` (remote mode)
+- Remote Devtools settings store the API key in the browser and pass it to Server Actions. Keep server environment keys out of client code.
 
 ---
 

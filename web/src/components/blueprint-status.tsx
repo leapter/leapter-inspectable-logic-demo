@@ -91,23 +91,14 @@ export function BlueprintStatus({
             <div>
               <p className="font-medium">
                 {status.mode === "local"
-                  ? "Local runtime not running"
+                  ? "Local blueprints unavailable"
                   : "Remote runtime unreachable"}
               </p>
               <p className="text-sm mt-1">
                 {status.mode === "local" ? (
-                  <>
-                    Start the local server with{" "}
-                    <code className="bg-background/50 px-1.5 py-0.5 rounded text-xs font-mono">
-                      pnpm dev
-                    </code>{" "}
-                    or{" "}
-                    <code className="bg-background/50 px-1.5 py-0.5 rounded text-xs font-mono">
-                      pnpm dev:leapter
-                    </code>
-                  </>
+                  "Start the app and blueprint watcher from the repository root."
                 ) : (
-                  <>Check the runtime URL in the settings dialog.</>
+                  status.error
                 )}
               </p>
             </div>

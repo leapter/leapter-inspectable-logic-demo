@@ -7,7 +7,18 @@ import {
   LeapterError,
   type LeapterClientConfig,
   type ConnectionStatus,
+  type DiscoveryResult,
 } from "@leapter/client";
+import {
+  hasCredentials,
+  missingRemoteConfig,
+  unconfiguredConnection,
+} from "@/lib/remote-config";
+
+function remoteClient(config = configFromEnv()) {
+  if (!config || !hasCredentials(config.runtimeUrl, config.apiKey)) return;
+  return createLeapterClient(config);
+}
 
 /**
  * Generic blueprint execution action.
@@ -17,7 +28,8 @@ export async function executeBlueprint(
   input: Record<string, unknown>,
   config?: LeapterClientConfig,
 ) {
-  const client = createLeapterClient(config ?? configFromEnv());
+  const client = remoteClient(config);
+  if (!client) return missingRemoteConfig;
   try {
     const result = await client.run(modelSlug, input);
     return {
@@ -45,7 +57,8 @@ export async function checkBlueprintConnection(
   modelSlug: string,
   config?: LeapterClientConfig,
 ): Promise<ConnectionStatus> {
-  const client = createLeapterClient(config ?? configFromEnv());
+  const client = remoteClient(config);
+  if (!client) return unconfiguredConnection();
   return client.checkConnection(modelSlug);
 }
 
@@ -57,7 +70,8 @@ export async function fetchModelDefinition(
   modelId: string,
   config?: LeapterClientConfig,
 ) {
-  const client = createLeapterClient(config ?? configFromEnv());
+  const client = remoteClient(config);
+  if (!client) return missingRemoteConfig;
   try {
     const model = await client.getModel(modelId);
     return { success: true as const, model };
@@ -78,10 +92,15 @@ export async function describeBlueprint(
   blueprintSlug: string,
   config?: LeapterClientConfig,
 ) {
-  const client = createLeapterClient(config ?? configFromEnv());
+  const client = remoteClient(config);
+  if (!client) return missingRemoteConfig;
   try {
-    const spec = await client.describe() as Record<string, unknown>;
-    const schemas = (spec as any)?.components?.schemas ?? {};
+    const spec = (await client.describe()) as {
+      components?: {
+        schemas?: Record<string, { properties?: Record<string, unknown> }>;
+      };
+    };
+    const schemas = spec?.components?.schemas ?? {};
     const inputKey = `${blueprintSlug.replace(/-/g, "_")}_Input`;
     const inputSchema = schemas[inputKey];
     return {
@@ -100,6 +119,12 @@ export async function describeBlueprint(
 /**
  * Discover remote runtime endpoint from a Lab URL + API key.
  */
-export async function discoverRemote(labUrl: string, apiKey: string) {
+export async function discoverRemote(
+  labUrl: string,
+  apiKey: string,
+): Promise<DiscoveryResult> {
+  if (!hasCredentials(labUrl, apiKey)) {
+    return { success: false, error: "Discovery requires a Lab URL and API key." };
+  }
   return discoverRuntime({ labUrl, apiKey });
 }

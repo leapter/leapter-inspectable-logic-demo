@@ -28,6 +28,7 @@ import {
   type RuntimeProjectConfig,
 } from "@/lib/runtime-config";
 import { checkBlueprint } from "@/lib/runtime";
+import { hasCredentials } from "@/lib/remote-config";
 import { discoverRemote } from "@/app/actions/blueprint";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
@@ -52,15 +53,6 @@ interface ProjectStatus {
 
 async function checkProject(entry: ProjectEntry): Promise<ProjectStatus> {
   const config = getProjectConfig(entry.slug);
-
-  // Warn if remote mode but URL/API key still empty.
-  if (config.mode === "remote" && (!config.remoteUrl || !config.apiKey)) {
-    return {
-      state: "unreachable",
-      message: "Remote mode selected but URL or API key is empty",
-      models: [],
-    };
-  }
 
   try {
     const result = await checkBlueprint(
@@ -166,7 +158,7 @@ function RemoteConfig({
   const [discovering, setDiscovering] = useState(false);
   const [discoverError, setDiscoverError] = useState<string | null>(null);
 
-  const canDiscover = (config.labUrl?.length ?? 0) > 5 && (config.apiKey?.length ?? 0) > 3;
+  const canDiscover = hasCredentials(config.labUrl, config.apiKey);
 
   async function discover() {
     setDiscovering(true);
@@ -179,13 +171,6 @@ function RemoteConfig({
     }
     setDiscovering(false);
   }
-
-  // Auto-discover when both fields are filled and no runtime URL yet
-  useEffect(() => {
-    if (canDiscover && !config.remoteUrl && !discovering) {
-      discover();
-    }
-  }, [config.labUrl, config.apiKey]);
 
   return (
     <div className="space-y-2">
@@ -239,7 +224,6 @@ function RemoteConfig({
         </div>
       )}
 
-      {/* Discover button (when auto-discover hasn't run) */}
       {canDiscover && !config.remoteUrl && (
         <button
           type="button"

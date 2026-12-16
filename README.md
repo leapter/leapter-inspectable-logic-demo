@@ -214,14 +214,19 @@ That starts two processes side-by-side:
   to JSON whenever you change them
 - the Next.js app on `localhost:4000`
 
-The larger Leapter model is runtime-flexible: the same logic can be used through different paths depending on what the application needs.
+Run `pnpm build` from the repository root to regenerate the same JSON before
+building the app. Local runs use `@leapter/runtime-browser` with that JSON.
+Leave the runtime URL and API key unset for local work.
 
-- local runtime during development
-- browser-embedded runtime
-- server runtime
-- API / OpenAPI
-- MCP tools for agents
-- JavaScript or Python export
+For a hosted runtime, select **Remote** in the project settings, enter the Lab
+URL and API key, then click **Discover Runtime**. Devtools saves these settings
+in this browser. Until discovery supplies a runtime URL and a key is present,
+the app reports a configuration error without sending a blueprint request.
+
+Server Actions called directly without a project configuration use
+`LEAPTER_RUNTIME_URL` and `LEAPTER_API_KEY` together. Set both in
+`web/.env.local` for local server-side integration tests. These variables
+do not change the browser's mode or fill gaps in project settings.
 
 For this starter, no Leapter SaaS account is required to validate and execute the included Blueprint. Pushing the Blueprint to Leapter Lab is optional and gives you the web-based diagram editor, AI-assisted editing, shared project workspace, visual review tools, and hosted runtime options. Login is only needed for account-bound capabilities such as API keys, hosted MCP/API execution, and production trace retention.
 
@@ -298,7 +303,7 @@ Install dependencies:
 pnpm install
 ```
 
-Start the runtime and browser app:
+Start the blueprint watcher and web app:
 
 ```bash
 pnpm dev

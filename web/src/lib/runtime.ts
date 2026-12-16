@@ -7,7 +7,7 @@
  *               compiled `Project` (manifest + per-blueprint JSON) is
  *               fetched from `/blueprints/...`, written there at build
  *               time by `pnpm convert:blueprints`.
- *   - "remote" → call the existing Server Actions over HTTP, untouched.
+ *   - "remote" → call Server Actions with complete project settings.
  *
  * Each function mirrors the corresponding Server Action's return shape
  * so component call sites can migrate without restructuring their state.
@@ -27,6 +27,7 @@ import {
 } from "@/app/actions/blueprint";
 import type { ConnectionStatus, ModelDefinition, TraceData } from "@leapter/client";
 
+import { missingRemoteConfig, unconfiguredConnection } from "./remote-config";
 import { getClientConfig, getProjectConfig } from "./runtime-config";
 
 interface RuntimeContext {
@@ -169,10 +170,6 @@ function isLocal(ctx: RuntimeContext): boolean {
   return getProjectConfig(ctx.projectSlug).mode === "local";
 }
 
-function override(ctx: RuntimeContext) {
-  return getClientConfig(ctx.projectSlug, ctx.projectId);
-}
-
 // ── Execution ──────────────────────────────────────────────────────────────
 
 export type RunBlueprintResult =
@@ -196,7 +193,9 @@ export async function runBlueprint(
   input: Record<string, unknown>,
 ): Promise<RunBlueprintResult> {
   if (!isLocal(ctx)) {
-    return executeRemote(blueprintSlug, input, override(ctx));
+    const config = getClientConfig(ctx.projectSlug);
+    if (!config) return missingRemoteConfig;
+    return executeRemote(blueprintSlug, input, config);
   }
 
   try {
@@ -234,6 +233,8 @@ export async function fetchModelDefinition(
   blueprintSlug: string,
 ): Promise<ModelDefinitionResult> {
   if (!isLocal(ctx)) {
+    const config = getClientConfig(ctx.projectSlug);
+    if (!config) return missingRemoteConfig;
     // Remote uses modelId; pull it from the manifest if we have one so
     // callers can keep working in slugs. The manifest is a *local*
     // build artefact (`pnpm convert:blueprints`), so on a fresh
@@ -247,7 +248,7 @@ export async function fetchModelDefinition(
       // Manifest unavailable in this deployment; remote can still
       // resolve by slug below.
     }
-    return fetchRemote(entry?.modelId ?? blueprintSlug, override(ctx));
+    return fetchRemote(entry?.modelId ?? blueprintSlug, config);
   }
 
   try {
@@ -272,7 +273,9 @@ export async function checkBlueprint(
   blueprintSlug: string,
 ): Promise<ConnectionStatus> {
   if (!isLocal(ctx)) {
-    return checkRemote(blueprintSlug, override(ctx));
+    const config = getClientConfig(ctx.projectSlug);
+    if (!config) return unconfiguredConnection();
+    return checkRemote(blueprintSlug, config);
   }
 
   // Local mode: blueprint exists if it's in the loaded manifest.
@@ -298,7 +301,9 @@ export async function describeBlueprintInputs(
   blueprintSlug: string,
 ): Promise<DescribeBlueprintResult> {
   if (!isLocal(ctx)) {
-    return describeRemote(blueprintSlug, override(ctx));
+    const config = getClientConfig(ctx.projectSlug);
+    if (!config) return missingRemoteConfig;
+    return describeRemote(blueprintSlug, config);
   }
 
   try {

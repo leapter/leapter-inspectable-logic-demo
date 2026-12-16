@@ -2,7 +2,7 @@
  * Configuration for creating a Leapter runtime client.
  */
 export interface LeapterClientConfig {
-  /** Base runtime URL (e.g. http://localhost:4004/api/v1/_/_) */
+  /** Base runtime URL (e.g. https://runtime.example.com/api/v1/space/project) */
   runtimeUrl: string;
   /** API key for authenticated runtimes */
   apiKey?: string;
