@@ -173,23 +173,32 @@ from `lab.leapter.com`. If that import fails or takes over 15 seconds, Glass
 Mode tries `/vendor/leapter-viewer/leapter-blueprint-viewer.esm.js` on the
 app's own server.
 
-For offline replay, obtain a complete viewer web distribution approved for
-use with your demo. The repository and `pnpm update-tools` include the VS Code
-extension only for editor use. They do not supply this web distribution.
-Use a directory containing only files intended for public serving. From the
-repository root, after installing dependencies and before starting Next.js,
-copy the entire directory, including relative chunks and assets.
+If you already have a working local viewer, keep it. For a new installation,
+obtain a web distribution approved for your demo. Keep it outside the repo.
+Check that the bundle has both parts.
+
+- `viewer/` contains the ESM entry, all chunks and assets for public serving.
+- `viewer.sha256` lists every file using the format `<sha256>  viewer/<path>`
+  with two spaces, as produced by `shasum -a 256`.
+
+Get the SHA-256 of **viewer.sha256 itself** separately from the trusted
+provider. Computing it from the received files would defeat the check.
+From the repository root, before building or starting Next.js, run
 
 ```sh
-VIEWER_DIR=/path/to/approved/viewer
-test -f "$VIEWER_DIR/leapter-blueprint-viewer.esm.js" &&
-  mkdir -p web/public/vendor &&
-  mkdir web/public/vendor/leapter-viewer &&
-  cp -R "$VIEWER_DIR/." web/public/vendor/leapter-viewer/
+VIEWER_BUNDLE=/path/to/bundle
+VIEWER_SHA256='replace with the approved 64-character digest'
+node scripts/prepare-viewer.mjs "$VIEWER_BUNDLE" "$VIEWER_SHA256"
 ```
 
-The destination is Git-ignored. To update it, move the old directory out of
-`web/public` first so versions cannot mix. Run `pnpm build`, then
+The script checks the list and every file locally, then installs the verified
+copy in the Git-ignored `web/public/vendor/leapter-viewer/`. It refuses missing,
+changed or extra files, links and existing destinations. To update, move the
+old directory outside `web/public` first. Neither this script nor
+`pnpm update-tools` downloads the web viewer. The bundled VS Code extension
+is for editor use only.
+
+Run `pnpm build`, then
 `pnpm --filter web start --hostname 127.0.0.1 --port 4000`. Keep that server
 running. In a fresh browser session with external access blocked and loopback
 allowed, open [the demo](http://127.0.0.1:4000), click **Show Logic** and
