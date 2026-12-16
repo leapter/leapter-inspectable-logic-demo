@@ -13,6 +13,9 @@ out/
 # in dev without needing HMR for JSON modules.
 web/public/blueprints/
 
+# leapter-lab, installed by `pnpm install-cli`
+.leapter-tools/bin/
+
 # Local telemetry written by the Claude Code hooks. See README.md "Telemetry".
 .leapter/telemetry.jsonl
 .leapter/telemetry.sent

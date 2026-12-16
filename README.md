@@ -302,11 +302,28 @@ This installs the bundled VS Code extension from `.leapter-tools/leapter-bluepri
 
 ![Blueprint inside VS Code](assets/project.gif)
 
-Push Blueprints to Leapter Lab:
+### Push Blueprints to Leapter Lab
 
 ```bash
-pnpm push
+pnpm install-cli   # once: downloads and checks leapter-lab
+.leapter-tools/bin/leapter-lab login --lab https://lab.leapter.com
+pnpm push --lab https://lab.leapter.com --space <workspace>
 ```
+
+`leapter-lab` is a separate program for the Lab. `pnpm install-cli` downloads
+the version that `.leapter-tools/cli-release.json` names and checks its
+signature and checksum before it runs. Today this needs:
+
+- the GitHub CLI `gh`, signed in with read access to `leapter/genielabs`.
+  Leapter does not publish the program for everybody yet;
+- Leapter's public key in `~/leapter-cli.pub`. Take it from the page "Install
+  the CLI" of the Leapter CLI guide, not from the download.
+
+`leapter-lab` reads only projects in Veritas 0.11. The project in `leapter/`
+does not state a language version yet, so `pnpm push` stops with exit code 1 and
+sends nothing until the project is converted. When the project is already in the
+workspace, run `../.leapter-tools/bin/leapter-lab pull` in `leapter/` before the
+first push, with the same `--lab` and `--space`.
 
 Use this when you want the same Veritas logic in Leapter Lab's web editor. There you can inspect and edit the diagram, use AI-assisted editing, review visual diffs, collaborate in a shared project, and optionally enable hosted API/MCP execution.
 

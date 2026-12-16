@@ -179,7 +179,10 @@ function main() {
   try {
     // 5. Download assets
     console.log(`Downloading assets from ${REPO}@${TAG}...`);
-    execSync(`gh release download ${TAG} --repo ${REPO} --dir "${tempDir}" --clobber`, { stdio: 'inherit' });
+    // Only the files this script uses: the release also holds the programs of
+    // leapter-lab and leapter-cluster for every platform, more than 1 GB.
+    const patterns = expectedFiles.map((name) => `--pattern "${name}"`).join(' ');
+    execSync(`gh release download ${TAG} --repo ${REPO} --dir "${tempDir}" --clobber ${patterns}`, { stdio: 'inherit' });
 
     // 6. Validate downloaded files existence
     for (const filename of expectedFiles) {

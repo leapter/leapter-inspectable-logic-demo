@@ -14,7 +14,9 @@
     "build": "pnpm run convert:blueprints && pnpm --filter web build",
     "lint": "pnpm --filter web lint",
     "validate": "cd leapter && ../.leapter-tools/cli/leapter validate",
-    "push": "cd leapter && ../.leapter-tools/cli/leapter push"
+    "install-cli": "node scripts/install-cli.mjs leapter-lab",
+    "cli:test": "node --test scripts/cli.test.mjs",
+    "push": "node scripts/push-project.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

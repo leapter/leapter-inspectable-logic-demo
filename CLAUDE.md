@@ -313,7 +313,7 @@ pnpm dev
 pnpm validate
 cd web && vercel deploy --prod
 # optional hosted runtime/API path:
-# pnpm push
+# pnpm push --lab <lab url> --space <workspace>   (README.md, "Push Blueprints to Leapter Lab")
 ```
 
 ---
@@ -324,7 +324,8 @@ cd web && vercel deploy --prod
 - **Next.js DevTools MCP** — search Next.js docs, test in browser, check diagnostics
 - **Vercel MCP** — deploy to Vercel, manage env vars (run `/mcp` to authenticate first)
 - **Context7 MCP** — fetch latest docs for any library (Recharts, react-hook-form, etc.)
-- **Leapter CLI** — validate, run, push blueprints (always use `.leapter-tools/cli/leapter`)
+- **Leapter CLI** — validate, convert, run blueprints (always use `.leapter-tools/cli/leapter`)
+- **leapter-lab** — Lab sign-in, pull, push (`pnpm install-cli`, then `.leapter-tools/bin/leapter-lab`)
 
 ## Skill Routing
 

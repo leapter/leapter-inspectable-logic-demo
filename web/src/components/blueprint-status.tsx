@@ -147,7 +147,7 @@ export function BlueprintStatus({
             {status.mode === "remote" && (
               <div className="flex items-center gap-2 bg-background/50 rounded-lg p-2.5 text-xs font-mono">
                 <Upload className="h-3.5 w-3.5 shrink-0 opacity-60" />
-                cd logic && leapter push
+                {"pnpm push --lab <lab url> --space <workspace>"}
               </div>
             )}
             {status.available.length > 0 && (

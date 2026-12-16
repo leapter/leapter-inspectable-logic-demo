@@ -99,7 +99,13 @@ Local validation and execution do not require a Leapter SaaS login.
 Pushing Blueprints to Leapter Lab does require login:
 
 ```bash
-pnpm push
+pnpm install-cli   # once: downloads and checks leapter-lab
+.leapter-tools/bin/leapter-lab login --lab https://lab.leapter.com
+pnpm push --lab https://lab.leapter.com --space <workspace>
 ```
+
+`leapter-lab` is the CLI for the Lab. Every other Leapter command in this repo
+stays on `.leapter-tools/cli/leapter`. The conditions for a push are in
+README.md, "Push Blueprints to Leapter Lab".
 
 Do not push or deploy unless the user explicitly asks.
