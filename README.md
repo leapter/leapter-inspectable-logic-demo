@@ -166,6 +166,40 @@ This makes the result inspectable from the inside. You are not just seeing that 
 
 ![Logic inspector showing inputs, outputs, and the active execution path](assets/demo-frame-07.png)
 
+### Prepare Glass Mode for an offline demo
+
+The calculator runs in the browser. The inspector first loads its viewer
+from `lab.leapter.com`. If that import fails or takes over 15 seconds, Glass
+Mode tries `/vendor/leapter-viewer/leapter-blueprint-viewer.esm.js` on the
+app's own server.
+
+For offline replay, obtain a complete viewer web distribution approved for
+use with your demo. The repository and `pnpm update-tools` include the VS Code
+extension only for editor use. They do not supply this web distribution.
+Use a directory containing only files intended for public serving. From the
+repository root, after installing dependencies and before starting Next.js,
+copy the entire directory, including relative chunks and assets.
+
+```sh
+VIEWER_DIR=/path/to/approved/viewer
+test -f "$VIEWER_DIR/leapter-blueprint-viewer.esm.js" &&
+  mkdir -p web/public/vendor &&
+  mkdir web/public/vendor/leapter-viewer &&
+  cp -R "$VIEWER_DIR/." web/public/vendor/leapter-viewer/
+```
+
+The destination is Git-ignored. To update it, move the old directory out of
+`web/public` first so versions cannot mix. Run `pnpm build`, then
+`pnpm --filter web start --hostname 127.0.0.1 --port 4000`. Keep that server
+running. In a fresh browser session with external access blocked and loopback
+allowed, open [the demo](http://127.0.0.1:4000), click **Show Logic** and
+advance a few steps. Change the size and inspect the new base price.
+
+If both sources fail, the price still updates. Restore the files or connection
+and click **Retry**. A browser can remember a failed chunk until you reload
+the page, which resets the form. The fallback covers module loading. Assets
+requested later by the viewer still need to be present in the distribution.
+
 ## Runtime Options
 
 This starter executes blueprints in the browser during development:
