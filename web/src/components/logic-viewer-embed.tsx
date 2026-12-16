@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import type { ViewerProject } from "@/lib/runtime";
 
 /**
  * Wrapper around the <leapter-logic-viewer> web component.
@@ -10,13 +11,13 @@ import { useLayoutEffect, useRef } from "react";
  *
  * Supports the viewer's two input modes:
  *   - Single blueprint via `modelJson` (→ `logic` attribute)
- *   - Full project via `projectJson` (→ `project` attribute), optionally
- *     focused on a specific chapter via `initialBlueprint`
- * Exactly one of `modelJson` / `projectJson` must be provided.
+ *   - Compiled project via `project` (→ `project` property, the same object
+ *     the engine ran), optionally focused on a function via `initialBlueprint`
+ * Exactly one of `modelJson` / `project` must be provided.
  */
 export function LogicViewerEmbed({
   modelJson,
-  projectJson,
+  project,
   initialBlueprint,
   traceJson,
   className,
@@ -28,9 +29,9 @@ export function LogicViewerEmbed({
 }: {
   /** Base64-encoded blueprint JSON (single-blueprint mode). */
   modelJson?: string;
-  /** Base64-encoded ProjectExportSchema JSON (project mode). */
-  projectJson?: string;
-  /** In project mode, slug/id of the chapter to focus first. */
+  /** Compiled project with the app it belongs to (project mode). */
+  project?: ViewerProject;
+  /** In project mode, id of the function to focus first. */
   initialBlueprint?: string;
   /** Base64-encoded ModelInvocation JSON */
   traceJson?: string;
@@ -52,7 +53,7 @@ export function LogicViewerEmbed({
   /** Playback speed multiplier for the trace animation. Default: 0.75. */
   playbackSpeed?: number;
 }) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement & { project?: ViewerProject | null }>(null);
 
   // Keep payload and trace updates independent so a new run (trace changes,
   // payload stable) never re-runs the payload branch — which tears down the
@@ -68,14 +69,14 @@ export function LogicViewerEmbed({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (projectJson) {
+    if (project) {
       el.removeAttribute("logic");
-      el.setAttribute("project", projectJson);
+      el.project = project;
     } else if (modelJson) {
-      el.removeAttribute("project");
+      el.project = null;
       el.setAttribute("logic", modelJson);
     }
-  }, [modelJson, projectJson]);
+  }, [modelJson, project]);
 
   useLayoutEffect(() => {
     const el = ref.current;

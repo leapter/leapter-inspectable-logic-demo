@@ -4,7 +4,8 @@ packages:
 
 # Pre-approve the native build scripts in our dependency tree. Without this,
 # pnpm 10+ blocks these builds ("Ignored build scripts") and pnpm 11 exits
-# non-zero on the pre-run dependency check, which blocks `pnpm dev`.
+# non-zero, also on the pre-run dependency check, which blocks `pnpm dev`.
+# pnpm 11 and later read `allowBuilds` only, older ones `onlyBuiltDependencies`.
 #   sharp         – Next.js image optimization
 #   unrs-resolver – ESLint's native module resolver
 #   msw           – Mock Service Worker (writes its worker script)
@@ -12,3 +13,7 @@ onlyBuiltDependencies:
   - sharp
   - unrs-resolver
   - msw
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+  msw: true

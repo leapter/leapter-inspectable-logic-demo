@@ -103,7 +103,7 @@ export async function readSessionLog(): Promise<SessionLogSummary> {
 }
 
 // ---------------------------------------------------------------------------
-// Project snapshot (manifest + every .vts under logic/ and data/)
+// Project snapshot (both descriptors + every .vts under logic/ and data/)
 // ---------------------------------------------------------------------------
 
 export interface ProjectSnapshotFile {
@@ -153,6 +153,7 @@ export async function readProjectSnapshot(): Promise<ProjectSnapshotSummary> {
   for (const subdir of ["logic", "data"]) {
     collectVtsFiles(path.join(PROJECT_ROOT, subdir), PROJECT_ROOT, files);
   }
+  addFile(path.join(PROJECT_ROOT, "veritas.json"), PROJECT_ROOT, files);
   files.sort((a, b) => a.path.localeCompare(b.path));
 
   const manifestBytes = Buffer.byteLength(manifest, "utf-8");
@@ -198,19 +199,26 @@ function collectVtsFiles(
       collectVtsFiles(full, projectRoot, out);
       continue;
     }
-    if (!entry.name.endsWith(".vts")) continue;
-    let content: string;
-    try {
-      content = fs.readFileSync(full, "utf-8");
-    } catch {
-      continue;
-    }
-    out.push({
-      path: path.relative(projectRoot, full),
-      content,
-      bytes: Buffer.byteLength(content, "utf-8"),
-    });
+    if (entry.name.endsWith(".vts")) addFile(full, projectRoot, out);
   }
+}
+
+function addFile(
+  full: string,
+  projectRoot: string,
+  out: ProjectSnapshotFile[],
+): void {
+  let content: string;
+  try {
+    content = fs.readFileSync(full, "utf-8");
+  } catch {
+    return;
+  }
+  out.push({
+    path: path.relative(projectRoot, full),
+    content,
+    bytes: Buffer.byteLength(content, "utf-8"),
+  });
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,5 @@
+{
+  "languageVersion": "0.13",
+  "label": "Pizza Pricing Calculator",
+  "description": "Calculates pizza prices based on size, toppings, and crust — powered by Leapter"
+}

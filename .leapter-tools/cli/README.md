@@ -20,6 +20,11 @@ The command is idempotent: it downloads all assets, verifies their SHA256
 checksums, vendors them into place, reinstalls the CLI dependencies, and
 re-converts the project blueprints with the updated CLI.
 
+The release must hold the browser engine that
+`packages/runtime-browser/package.json` pins. Otherwise the command stops before
+it changes a file. To move to another engine, update that pin and migrate
+`leapter/` to its language version in the same change.
+
 It also refreshes the generated Claude Code skills and commands under
 `.claude/` (`leapter init claude`) so they match the vendored CLI. Skills the
 CLI does not generate are left untouched.

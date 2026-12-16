@@ -94,13 +94,7 @@ export function BlueprintStatus({
                   ? "Local blueprints unavailable"
                   : "Remote runtime unreachable"}
               </p>
-              <p className="text-sm mt-1">
-                {status.mode === "local" ? (
-                  "Start the app and blueprint watcher from the repository root."
-                ) : (
-                  status.error
-                )}
-              </p>
+              <p className="text-sm mt-1">{status.error}</p>
             </div>
             {status.mode === "local" && (
               <div className="flex items-center gap-2 bg-background/50 rounded-lg p-2.5 text-xs font-mono">
