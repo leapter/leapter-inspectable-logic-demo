@@ -10,8 +10,9 @@
  */
 
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -168,4 +169,14 @@ test("push sends nothing without a target or the pinned tool", (t) => {
 
   assert.deepEqual(f.sent(), []);
   assert.deepEqual(old.sent(), []);
+});
+
+test("an absolute path through a symlink still runs the script", (t) => {
+  const link = join(tempDir(t), "scripts");
+  symlinkSync(import.meta.dirname, link, "dir");
+  for (const script of ["install-cli.mjs", "push-project.mjs"]) {
+    const result = spawnSync(process.execPath, [join(link, script), "--unknown"], { encoding: "utf8" });
+    assert.equal(result.status, 2, script);
+    assert.match(result.stderr, /usage:/i);
+  }
 });

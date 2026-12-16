@@ -20,9 +20,8 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { assertPinnedVersion, readPin, REPO_ROOT, toolPath } from "./install-cli.mjs";
+import { assertPinnedVersion, isMain, readPin, REPO_ROOT, toolPath } from "./install-cli.mjs";
 
 const USAGE = "usage: pnpm push --lab <url> --space <slug|id>";
 
@@ -63,4 +62,4 @@ export function pushProject(argv, { root = REPO_ROOT, env = process.env } = {}) 
   return status ?? 1;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(pushProject(process.argv.slice(2)));
+if (isMain(import.meta.url)) process.exit(pushProject(process.argv.slice(2)));

@@ -96,7 +96,9 @@ Prefer clear domain-specific controls:
 
 Local validation and execution do not require a Leapter SaaS login.
 
-Pushing Blueprints to Leapter Lab does require login:
+Keep the demo local until its project has been converted to Veritas 0.11.
+A later Lab push requires private release access and a named destination.
+See the README for handling an existing project without overwriting local edits.
 
 ```bash
 pnpm install-cli   # once: downloads and checks leapter-lab

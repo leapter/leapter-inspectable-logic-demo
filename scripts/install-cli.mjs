@@ -24,7 +24,7 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash, verify } from "node:crypto";
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,6 +37,12 @@ const PLATFORMS = ["linux-x64", "linux-arm64", "darwin-arm64", "windows-x64"];
 const EXE = process.platform === "win32" ? ".exe" : "";
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+// Node resolves the module path through symlinks, but leaves argv[1] as invoked.
+export function isMain(url) {
+  const script = process.argv[1];
+  return script && existsSync(script) && realpathSync(script) === fileURLToPath(url);
+}
 
 export function readPin(root = REPO_ROOT) {
   return JSON.parse(readFileSync(join(root, ".leapter-tools/cli-release.json"), "utf8"));
@@ -98,7 +104,7 @@ function readPublicKey() {
 export function install(tools, root = REPO_ROOT) {
   const pin = readPin(root);
   const publicKey = readPublicKey();
-  const files = tools.map((tool) => ({ tool, file: releaseFile(tool, pin.version) }));
+  const files = [...new Set(tools)].map((tool) => ({ tool, file: releaseFile(tool, pin.version) }));
   mkdirSync(join(root, ".leapter-tools/bin"), { recursive: true });
   // Beside the target, so that the rename below stays on one file system.
   const dir = mkdtempSync(join(root, ".leapter-tools/bin/.download-"));
@@ -113,8 +119,7 @@ export function install(tools, root = REPO_ROOT) {
     // Every file is checked before the first one runs or is installed.
     for (const { file } of files) verifyFile({ dir, file, publicKey, publicKeySha256: pin.publicKeySha256 });
     for (const { tool, file } of files) {
-      const checked = join(dir, `${tool}${EXE}`);
-      copyFileSync(join(dir, file), checked);
+      const checked = join(dir, file);
       chmodSync(checked, 0o755);
       const printed = assertPinnedVersion(checked, pin);
       renameSync(checked, toolPath(tool, root));
@@ -140,4 +145,4 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));
+if (isMain(import.meta.url)) process.exit(main(process.argv.slice(2)));
