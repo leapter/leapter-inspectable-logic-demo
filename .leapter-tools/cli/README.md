@@ -21,8 +21,8 @@ checksums, vendors them into place, reinstalls the CLI dependencies, and
 re-converts the project blueprints with the updated CLI.
 
 It also refreshes the generated Claude Code skills and commands under
-`.claude/` (`leapter init claude`) so they match the vendored CLI. Skills the
-CLI does not generate are left untouched.
+`.claude/` only in older versions of the demo. The current updater leaves
+`.claude/` untouched. Maintain those files separately.
 
 Release page: https://github.com/leapter/genielabs/releases/tag/leapter-tools-latest
 
