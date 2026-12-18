@@ -3,9 +3,8 @@
  */
 
 /**
- * Selftest for install-cli.mjs and push-project.mjs. Needs no network, no Lab
- * and no real leapter-lab: every test works in a temporary folder with its own
- * key pair and a stand-in program. Runs on macOS and Linux:
+ * Offline tests for install-cli.mjs, update-tools.mjs and push-project.mjs.
+ * Tests use temporary folders and stand-in programs. Run on macOS and Linux:
  *   node --test scripts/cli.test.mjs
  */
 
@@ -179,4 +178,82 @@ test("an absolute path through a symlink still runs the script", (t) => {
     assert.equal(result.status, 2, script);
     assert.match(result.stderr, /usage:/i);
   }
+});
+
+/** Only the fake release and the two post-update commands are available on PATH. */
+function updateFixture(t) {
+  const root = tempDir(t);
+  const release = join(root, "release");
+  mkdirSync(release);
+  const assets = {
+    "leapter-cli.cjs": "cli",
+    "leapter-blueprint-viewer.vsix": "extension",
+    "build-info.json": "{}",
+  };
+  // Use the runtime files that ship with this checkout.
+  const runtime = join(import.meta.dirname, "../packages/runtime-browser");
+  for (const name of readdirSync(runtime)) {
+    if (/\.(mjs|ts|js|wasm)$/.test(name)) assets[name] = readFileSync(join(runtime, name));
+  }
+  const sums = Object.entries(assets).map(([name, bytes]) => {
+    writeFileSync(join(release, name), bytes);
+    return `${sha256(bytes)}  ${name}\n`;
+  });
+  writeFileSync(join(release, "SHA256SUMS"), sums.join(""));
+
+  function stub(name, body) {
+    writeFileSync(join(root, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+  }
+  // gh release download <tag> --repo <repo> --dir <dir> ...
+  stub("gh", 'if [ "$2" = download ]; then /bin/cp release/* "$7/"; fi');
+  stub("npm", 'echo "npm $*" >> calls');
+  stub("pnpm", 'echo "pnpm $*" >> calls');
+  mkdirSync(join(root, ".leapter-tools/cli"), { recursive: true });
+  stub(".leapter-tools/cli/leapter", 'echo "unexpected $*" >> calls; exit 1');
+
+  const run = () => spawnSync(process.execPath, [join(import.meta.dirname, "update-tools.mjs")], {
+    cwd: root, encoding: "utf8", env: { PATH: root, HOME: root, TMPDIR: root },
+  });
+  return { root, run };
+}
+
+test("update-tools leaves local guidance alone and never creates it", (t) => {
+  const { root, run } = updateFixture(t);
+  const claude = join(root, ".claude");
+  function update() {
+    const result = run();
+    assert.equal(result.status, 0, result.stderr);
+    assert.doesNotMatch(result.stdout, /claude scaffold|\.claude skills|skill refreshed|command refreshed/i);
+    assert.deepEqual(readFileSync(join(root, "calls"), "utf8").trim().split("\n"), [
+      "npm install --prefix .leapter-tools/cli",
+      "pnpm run convert:blueprints",
+    ]);
+    rmSync(join(root, "calls"));
+    assert.equal(readFileSync(join(root, ".leapter-tools/cli/leapter-cli.cjs"), "utf8"), "cli");
+  }
+  update();
+  assert.equal(existsSync(claude), false);
+
+  const files = [
+    "skills/leapter/SKILL.md", "skills/leapter/extra.md", "skills/local/SKILL.md",
+    "commands/leapter-spec.md", "commands/local.md",
+  ];
+  mkdirSync(join(claude, "skills/leapter"), { recursive: true });
+  mkdirSync(join(claude, "skills/local"));
+  mkdirSync(join(claude, "commands"));
+  for (const file of files) writeFileSync(join(claude, file), `local ${file}`);
+  const before = readdirSync(claude, { recursive: true }).sort();
+  update();
+  assert.deepEqual(readdirSync(claude, { recursive: true }).sort(), before);
+  for (const file of files) assert.equal(readFileSync(join(claude, file), "utf8"), `local ${file}`);
+});
+
+test("update-tools rejects a damaged release before installing anything", (t) => {
+  const { root, run } = updateFixture(t);
+  writeFileSync(join(root, "release/runtime-browser.mjs"), "damaged");
+  const result = run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /SHA256 checksum mismatch for 'runtime-browser.mjs'/);
+  assert.equal(existsSync(join(root, ".leapter-tools/cli/leapter-cli.cjs")), false);
+  assert.equal(existsSync(join(root, "calls")), false);
 });
