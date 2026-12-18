@@ -12,12 +12,14 @@ complete legal review of a production distribution or modified dependency set.
 ## Bundled Leapter Tooling
 
 The bundled Leapter CLI/converter in `.leapter-tools/cli/leapter-cli.cjs` and
-the browser runtime in `packages/runtime-browser/runtime-browser.mjs` include
-or depend on the following third-party components:
+the browser runtime in `packages/runtime-browser/` (`runtime-browser.mjs`,
+`veritas_engine.wasm` and `wasm_exec.js`) include or depend on the following
+third-party components:
 
 | Component | License | Notes |
 |---|---|---|
-| `quickjs-emscripten`, `quickjs-emscripten-core`, and `@jitl/quickjs-*` packages | MIT | Used for QuickJS WASM execution support. |
+| `quickjs-emscripten`, `quickjs-emscripten-core`, and `@jitl/quickjs-*` packages | MIT | npm dependency of the bundled CLI. The browser runtime does not use it. |
+| Go runtime and standard library, with Go's `wasm_exec.js` | BSD-3-Clause | Compiled into the Veritas engine `veritas_engine.wasm`, and the loader beside it. License text below. |
 | `zod` | MIT | Validation/schema code appears in the browser runtime bundle. |
 | `fast-json-patch` | MIT | JSON Patch code appears in the CLI and browser runtime bundles. |
 | `lodash-es` / Lodash-derived code | MIT | Utility code appears in the CLI bundle. |
@@ -29,6 +31,7 @@ Lodash and fast-json-patch license information. The lockfile for
 Identified copyright notices include:
 
 - `quickjs-emscripten`: copyright (c) 2019-2024 Jake Teton-Landis.
+- Go: copyright 2009 The Go Authors.
 - `zod`: copyright (c) 2025 Colin McDonnell.
 - Lodash-derived code: copyright OpenJS Foundation and other contributors;
   based on Underscore.js, copyright Jeremy Ashkenas, DocumentCloud and
@@ -60,6 +63,36 @@ image, or hosted bundle, review the dependency licenses for the exact build
 you ship. Pay particular attention to native packages, optional platform
 packages, fonts, images, generated assets, and any dependencies added after
 forking this starter.
+
+## Go License Text (BSD-3-Clause)
+
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## MIT License Text
 

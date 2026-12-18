@@ -375,7 +375,13 @@ function readManifest(projectRoot) {
       fs.readFileSync(path.join(projectRoot, "leapter.project"), "utf-8"),
     );
     if (!raw || typeof raw !== "object") return null;
-    const app = raw.app && typeof raw.app === "object" ? raw.app : {};
+    // Since Veritas 0.13 the id is in leapter.project, the texts in veritas.json.
+    const app =
+      raw.project && typeof raw.project === "object"
+        ? { ...readVeritasJson(projectRoot), id: raw.project.id }
+        : raw.app && typeof raw.app === "object"
+          ? raw.app
+          : {};
     // app_id should always be a UUID after `leapter init`. Anything else
     // means the manifest was hand-crafted or truncated; skip emitting
     // project.metadata rather than feed schema-violating data downstream.
@@ -393,6 +399,16 @@ function readManifest(projectRoot) {
     return data;
   } catch {
     return null;
+  }
+}
+
+function readVeritasJson(projectRoot) {
+  try {
+    return JSON.parse(
+      fs.readFileSync(path.join(projectRoot, "veritas.json"), "utf-8"),
+    );
+  } catch {
+    return {};
   }
 }
 

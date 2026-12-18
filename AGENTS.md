@@ -57,8 +57,8 @@ pnpm dev
 
 This starts two processes side-by-side:
 
-- a `leapter convert --watch` watcher that compiles `.vts` blueprints to
-  JSON on every change
+- a watcher (`pnpm convert:blueprints --watch`) that compiles `.vts`
+  blueprints to one project file on every change
 - Next.js app on `localhost:4000`
 
 The web app executes blueprints in-browser via `@leapter/runtime-browser` -

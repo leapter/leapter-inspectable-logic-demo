@@ -4,9 +4,9 @@
  * Unified blueprint client that branches on the project's runtime mode:
  *
  *   - "local"  → execute in-browser via @leapter/runtime-browser. The
- *               compiled `Project` (manifest + per-blueprint JSON) is
- *               fetched from `/blueprints/...`, written there at build
- *               time by `pnpm convert:blueprints`.
+ *               compiled project is fetched from `/blueprints/project.json`,
+ *               written there at build time by `pnpm convert:blueprints`.
+ *               The trace viewer draws that same object.
  *   - "remote" → call Server Actions with complete project settings.
  *
  * Each function mirrors the corresponding Server Action's return shape
@@ -27,6 +27,7 @@ import {
 } from "@/app/actions/blueprint";
 import type { ConnectionStatus, ModelDefinition, TraceData } from "@leapter/client";
 
+import { projectConfig } from "./project";
 import { missingRemoteConfig, unconfiguredConnection } from "./remote-config";
 import { getClientConfig, getProjectConfig } from "./runtime-config";
 
@@ -38,131 +39,110 @@ interface RuntimeContext {
 }
 
 /**
- * Cache the assembled `Project` (and the manifest alone, for callers that
- * don't need the full blueprints) in production so we don't refetch on
- * every call. In dev we always fetch fresh — this is what gives the kit
- * hot reload on `.vts` saves without a page refresh, since JSON modules
- * don't HMR cleanly.
+ * In production the compiled project is fetched once. In dev every call
+ * fetches it again, so a saved `.vts` shows up without a page refresh.
+ * Unchanged content keeps its object: the engine links and the viewer draws
+ * once for each object, not once for each run.
  */
-let cachedManifest: Promise<Project["manifest"]> | null = null;
 let cachedProject: Promise<Project> | null = null;
-
-async function loadManifest(): Promise<Project["manifest"]> {
-  if (process.env.NODE_ENV !== "production") {
-    return fetchManifest();
-  }
-  // Drop the memoized promise on failure so a transient error
-  // (e.g. mid-deploy stale CDN cache) doesn't pin the page to a
-  // broken state until a hard refresh.
-  return (cachedManifest ??= fetchManifest().catch((err) => {
-    cachedManifest = null;
-    throw err;
-  }));
-}
+let latest: { text: string; project: Project } | null = null;
 
 async function loadProject(): Promise<Project> {
   if (process.env.NODE_ENV !== "production") {
     return fetchProject();
   }
-  // Also drop the manifest cache: a stale CDN-cached manifest
-  // pointing at jsonPaths that no longer exist would otherwise keep
-  // failing the same way on every retry.
+  // Drop the memoized promise on failure so a transient error
+  // (e.g. mid-deploy stale CDN cache) doesn't pin the page to a
+  // broken state until a hard refresh.
   return (cachedProject ??= fetchProject().catch((err) => {
     cachedProject = null;
-    cachedManifest = null;
     throw err;
   }));
-}
-
-async function fetchManifest(): Promise<Project["manifest"]> {
-  const cacheMode =
-    process.env.NODE_ENV === "production" ? "default" : "no-store";
-  const res = await fetch("/blueprints/manifest.json", { cache: cacheMode });
-  if (!res.ok) {
-    throw new Error(
-      `Failed to load blueprint manifest. ` +
-        `Run \`pnpm convert:blueprints\` to generate it.`,
-    );
-  }
-  return res.json();
 }
 
 async function fetchProject(): Promise<Project> {
   const cacheMode =
     process.env.NODE_ENV === "production" ? "default" : "no-store";
-  // Reuse loadManifest so the prod manifest cache is shared.
-  const manifest = await loadManifest();
-  const modelEntries = await Promise.all(
-    manifest.blueprints.map(async (b) => {
-      const res = await fetch(`/blueprints/${b.jsonPath ?? `${b.slug}.json`}`, {
-        cache: cacheMode,
-      });
-      if (!res.ok) {
-        throw new Error(`Failed to load blueprint "${b.slug}".`);
-      }
-      return [b.slug, await res.json()] as const;
-    }),
+  const res = await fetch("/blueprints/project.json", { cache: cacheMode }).catch(
+    () => {
+      throw new Error(
+        "Could not reach the compiled blueprints. Check that the app is still running.",
+      );
+    },
   );
-  const helpers = await Promise.all(
-    manifest.blueprints.flatMap((b) =>
-      (b.helpers ?? []).map(async (h) => {
-        const res = await fetch(`/blueprints/${h.jsonPath}`, {
-          cache: cacheMode,
-        });
-        if (!res.ok) {
-          throw new Error(`Failed to load helper blueprint "${h.jsonPath}".`);
-        }
-        return res.json();
-      }),
-    ),
+  if (!res.ok) {
+    throw new Error(
+      "The compiled blueprints are missing. " +
+        "Run `pnpm convert:blueprints` to generate them.",
+    );
+  }
+  const text = await res.text();
+  if (latest?.text === text) return latest.project;
+  const project = parseProject(text);
+  latest = { text, project };
+  return project;
+}
+
+function parseProject(text: string): Project {
+  let project: Project | null = null;
+  try {
+    project = JSON.parse(text);
+  } catch {
+    // Reported below, like any other content that is no compiled project.
+  }
+  if (project?.version !== "3" || !Array.isArray(project.models)) {
+    throw new Error(
+      "The compiled blueprints are damaged or outdated. " +
+        "Run `pnpm convert:blueprints` to generate them again.",
+    );
+  }
+  return project;
+}
+
+// The engine runs a public function by its name and knows no slugs. The app's
+// own blueprint is found by the id in `project.ts`, so a renamed function keeps
+// working. Any other blueprint of the project is named by its function name.
+function findFunction(project: Project, blueprintSlug: string) {
+  const isMain = blueprintSlug === projectConfig.blueprintSlug;
+  return project.models.find(
+    (fn) =>
+      fn.visibility === "public" &&
+      (isMain ? fn.id === projectConfig.modelId : fn.name === blueprintSlug),
   );
-  return {
-    manifest,
-    models: Object.fromEntries(modelEntries),
-    ...(helpers.length > 0 ? { helpers } : {}),
-  };
+}
+
+async function loadFunction(blueprintSlug: string) {
+  const project = await loadProject();
+  const fn = findFunction(project, blueprintSlug);
+  if (!fn) throw new Error(`Blueprint "${blueprintSlug}" not found.`);
+  return { project, fn };
 }
 
 // ── Viewer payload (for the trace replay panel) ────────────────────────────
 
-// Shape of @leapter/core-model/projectExport's ProjectExportSchema. The
-// viewer's <leapter-logic-viewer project="..."> attribute parses this with
-// Zod, so we only need a structurally-compatible JSON object.
-export interface ProjectExport {
-  version: string;
-  app: { id?: string; label: string; description?: string };
-  models: Record<string, unknown>[];
+/** What `<leapter-logic-viewer>` takes as its `project` property. */
+export interface ViewerProject {
+  compiledProject: Project;
+  app: { id: string; label: string; description?: string };
 }
 
-// In `logic` mode the viewer wraps the single blueprint into a synthesized
-// project — fine for self-contained models, but trace replay of cross-
-// blueprint calls then can't resolve helpers and the value renderer chokes
-// on structured inputs (React #31). For local-mode runs we therefore feed
-// the viewer a real project payload built from every converted blueprint.
-//
-// `mainBlueprintSlug` stamps `role: "main"` on the matching blueprint so
-// the viewer's `buildChapterTree` picks it as the main chapter — without
-// it `forest.main` is null, the contents tree only renders orphans, and
-// the focused chapter for trace replay isn't established. Our `convert`
-// CLI doesn't propagate `leapter.project.main` into the per-blueprint
-// JSONs, so we tag client-side. The blueprint being actively replayed is
-// the natural "main" for this view session.
-export async function loadProjectExport(
-  mainBlueprintSlug?: string,
-): Promise<ProjectExport> {
-  const project = await loadProject();
-  const models = Object.entries(project.models).map(([slug, model]) =>
-    slug === mainBlueprintSlug
-      ? ({ ...model, role: "main" } as Record<string, unknown>)
-      : (model as Record<string, unknown>),
-  );
+let lastRun: { runId: string; project: Project } | null = null;
+
+/**
+ * The project for the replay of `runId`. It is the object that run executed,
+ * also when a `.vts` was saved in between. A compiled project names no Leapter
+ * app, so the app's identity comes from `project.ts`.
+ */
+export async function loadViewerProject(runId?: string): Promise<ViewerProject> {
+  const compiledProject =
+    lastRun && lastRun.runId === runId ? lastRun.project : await loadProject();
   return {
-    version: "2",
+    compiledProject,
     app: {
-      id: project.manifest.project.id,
-      label: project.manifest.project.label,
+      id: projectConfig.projectId,
+      label: compiledProject.project?.label ?? projectConfig.title,
+      description: compiledProject.project?.description,
     },
-    models,
   };
 }
 
@@ -199,27 +179,40 @@ export async function runBlueprint(
   }
 
   try {
-    const project = await loadProject();
-    const response = await runInBrowser(project, blueprintSlug, input);
-    const entry = project.manifest.blueprints.find(
-      (b) => b.slug === blueprintSlug,
-    );
+    const { project, fn } = await loadFunction(blueprintSlug);
+    const response = await runInBrowser(project, fn.name, input).catch((err) => {
+      throw new Error(
+        `The logic engine could not start. Reload the page to try again. (${errorText(err)})`,
+      );
+    });
+    // A fault or a raised error is a result of the engine, not an exception.
+    const [problem] = [...response.runtimeErrors, ...response.errorOutput];
+    if (problem) {
+      return {
+        success: false,
+        error: problem.detail || problem.title,
+        runId: response.runId,
+        modelId: fn.id,
+      };
+    }
+    lastRun = { runId: response.runId, project };
     return {
       success: true,
       data: response.outputData,
       runId: response.runId,
-      modelId: entry?.modelId,
+      modelId: fn.id,
       // The browser runtime's TraceData shape matches what the HTTP
       // runtime returns; pass it through untyped so consumers don't
       // have to import two near-identical interfaces.
       traceData: response.traceData as unknown as TraceData,
     };
   } catch (err) {
-    return {
-      success: false,
-      error: err instanceof Error ? err.message : "Blueprint execution failed",
-    };
+    return { success: false, error: errorText(err) };
   }
+}
+
+function errorText(err: unknown): string {
+  return err instanceof Error ? err.message : "Blueprint execution failed";
 }
 
 // ── Model definition (for the trace replay viewer) ─────────────────────────
@@ -235,34 +228,17 @@ export async function fetchModelDefinition(
   if (!isLocal(ctx)) {
     const config = getClientConfig(ctx.projectSlug);
     if (!config) return missingRemoteConfig;
-    // Remote uses modelId; pull it from the manifest if we have one so
-    // callers can keep working in slugs. The manifest is a *local*
-    // build artefact (`pnpm convert:blueprints`), so on a fresh
-    // checkout or in a remote-only deployment it may be missing —
-    // fall back to the slug, which the server action also accepts.
-    let entry: { modelId?: string } | undefined;
-    try {
-      const manifest = await loadManifest();
-      entry = manifest.blueprints.find((b) => b.slug === blueprintSlug);
-    } catch {
-      // Manifest unavailable in this deployment; remote can still
-      // resolve by slug below.
-    }
-    return fetchRemote(entry?.modelId ?? blueprintSlug, config);
+    // Remote uses the model id. The server action also accepts a slug, for a
+    // blueprint that `project.ts` does not name.
+    const isMain = blueprintSlug === projectConfig.blueprintSlug;
+    return fetchRemote(isMain ? projectConfig.modelId : blueprintSlug, config);
   }
 
   try {
-    const project = await loadProject();
-    const model = project.models[blueprintSlug];
-    if (!model) {
-      return { success: false, error: `Blueprint "${blueprintSlug}" not found.` };
-    }
-    return { success: true, model: model as unknown as ModelDefinition };
+    const { fn } = await loadFunction(blueprintSlug);
+    return { success: true, model: fn as unknown as ModelDefinition };
   } catch (err) {
-    return {
-      success: false,
-      error: err instanceof Error ? err.message : "Failed to load model",
-    };
+    return { success: false, error: errorText(err) };
   }
 }
 
@@ -278,14 +254,24 @@ export async function checkBlueprint(
     return checkRemote(blueprintSlug, config);
   }
 
-  // Local mode: blueprint exists if it's in the loaded manifest.
-  // Manifest-only — no need to fetch every blueprint just to list slugs.
-  const manifest = await loadManifest();
-  const slugs = manifest.blueprints.map((b) => b.slug);
+  let project: Project;
+  try {
+    project = await loadProject();
+  } catch (err) {
+    return {
+      reachable: false,
+      blueprintFound: false,
+      availableModels: [],
+      resolvedUrl: "in-browser",
+      error: errorText(err),
+    };
+  }
   return {
     reachable: true,
-    blueprintFound: slugs.includes(blueprintSlug),
-    availableModels: slugs,
+    blueprintFound: Boolean(findFunction(project, blueprintSlug)),
+    availableModels: project.models
+      .filter((fn) => fn.visibility === "public")
+      .map((fn) => fn.name),
     resolvedUrl: "in-browser",
   };
 }
@@ -307,17 +293,14 @@ export async function describeBlueprintInputs(
   }
 
   try {
-    const project = await loadProject();
-    const description = describeInBrowser(project, blueprintSlug);
+    const { project, fn } = await loadFunction(blueprintSlug);
+    const description = describeInBrowser(project, fn.name);
     const input = description.input as { properties?: Record<string, unknown> };
     return {
       success: true,
       inputProperties: input.properties ?? {},
     };
   } catch (err) {
-    return {
-      success: false,
-      error: err instanceof Error ? err.message : "Failed to describe blueprint",
-    };
+    return { success: false, error: errorText(err) };
   }
 }

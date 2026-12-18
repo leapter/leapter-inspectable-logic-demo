@@ -126,19 +126,19 @@ section "Look up day-of-week multiplier" {
     //* Look up multiplier for the chosen day
     choose {
         //* Pizza Tuesday - 20% discount
-        if (dayOfWeek is "tuesday") {
+        if (dayOfWeek == "tuesday") {
             //* Apply Tuesday discount
-            dayMultiplier = 0.80;
+            dayMultiplier = 0.8;
         }
         //* Friday - 10% premium
-        if (dayOfWeek is "friday") {
+        if (dayOfWeek == "friday") {
             //* Apply Friday premium
-            dayMultiplier = 1.10;
+            dayMultiplier = 1.1;
         }
         //* Monday, Thursday, or Sunday - regular rate
         else {
             //* Apply regular rate
-            dayMultiplier = 1.0;
+            dayMultiplier = 1;
         }
     }
 }
@@ -175,6 +175,8 @@ app's own server.
 
 If you already have a working local viewer, keep it. For a new installation,
 obtain a web distribution approved for your demo. Keep it outside the repo.
+It must support the language version of the browser engine, because an older
+viewer cannot draw the compiled project.
 Check that the bundle has both parts.
 
 - `viewer/` contains the ESM entry, all chunks and assets for public serving.
@@ -219,12 +221,27 @@ pnpm dev
 
 That starts two processes side-by-side:
 
-- a tiny `leapter convert --watch` watcher that compiles `.vts` blueprints
-  to JSON whenever you change them
+- a small watcher that compiles the `.vts` blueprints whenever you change them
 - the Next.js app on `localhost:4000`
 
-Run `pnpm build` from the repository root to regenerate the same JSON before
-building the app. Local runs use `@leapter/runtime-browser` with that JSON.
+The watcher writes one file, `web/public/blueprints/project.json`. The browser
+runs it with `@leapter/runtime-browser`, and Glass Mode draws that same project. If a
+source has a mistake, the command names it and the last good file stays.
+`pnpm convert:blueprints` compiles once, and `pnpm build` does so before it
+builds the app.
+
+The runtime is the Veritas engine as WebAssembly. Its files lie beside the
+bundle in `packages/runtime-browser/`, so a run needs no other server:
+
+- `runtime-browser.mjs`, the JavaScript API
+- `veritas_engine.wasm`, the engine (about 17 MB, loaded once for each page)
+- `wasm_exec.js`, the loader that belongs to it
+
+An engine runs one language version. `packages/runtime-browser/package.json`
+pins the version and the checksums, `leapter/veritas.json` names the language
+version of the project. The compile step and `pnpm update-tools` stop if the
+files do not match the pin.
+
 Leave the runtime URL and API key unset for local work.
 
 For a hosted runtime, select **Remote** in the project settings, enter the Lab
@@ -259,13 +276,15 @@ backwards-compatibility commitment.
 leapter-inspectable-logic-demo/
 ├── requirements/          Business rules and specs, used as input for the agent
 ├── leapter/               Veritas project: executable business logic
-│   ├── leapter.project
+│   ├── leapter.project    Project id and technical name
+│   ├── veritas.json       Language version, name and description
 │   └── logic/
 │       └── pizza-pricing/
 │           └── pizza-pricing.logic.vts
 ├── web/                   Next.js app shell and UI
 ├── packages/
-│   └── leapter-client/    Runtime API client
+│   ├── leapter-client/    Runtime API client
+│   └── runtime-browser/   Browser runtime with the Veritas engine
 ├── AGENTS.md              Agent instructions for Codex-style tools
 ├── .claude/               Claude skills for Leapter and Veritas authoring
 └── .leapter-tools/        Bundled Leapter CLI
@@ -352,12 +371,13 @@ This installs the bundled VS Code extension from `.leapter-tools/leapter-bluepri
 
 ### Push Blueprints to Leapter Lab
 
-**The current demo runs locally.** Its project has no language version.
-The pinned CLI needs a project converted to Veritas 0.11 and stops with
-exit 1 before sending this one. Changing just the version is insufficient.
-The demo and its local validation work without private download access.
+**The current demo runs locally.** Its project is written in Veritas 0.13.
+The pinned `leapter-lab` is older and works with Veritas 0.11, so it cannot
+push this project until the pin moves to a matching version. The demo and its
+local validation work without private download access.
 
-After conversion, use these commands if you have the access described below.
+With a matching version, use these commands if you have the access described
+below.
 
 ```bash
 pnpm install-cli   # once: downloads and checks leapter-lab
@@ -378,7 +398,7 @@ If the Lab already has the project, a fresh Git checkout lacks its sync
 record. A push can fail with HTTP 428. A pull can also stop with exit 2
 even if only `leapter.project` differs. Keep your working copy intact.
 From the repository root, clone the Lab copy to a new directory instead.
-Use `app.id` from the manifest and the same Lab and workspace.
+Use `project.id` from `leapter.project` and the same Lab and workspace.
 
 ```sh
 .leapter-tools/bin/leapter-lab clone <project-id> --lab <url> --space <workspace> -o ../lab-copy

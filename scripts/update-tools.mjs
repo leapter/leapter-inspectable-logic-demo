@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { assertEngine } from './engine.mjs';
 
 const REPO = 'leapter/genielabs';
 const TAG = 'leapter-tools-latest';
@@ -26,6 +27,12 @@ const vendorMapping = {
   'runtime-browser.d.ts': [
     'packages/runtime-browser/runtime-browser.d.ts'
   ],
+  'veritas_engine.wasm': [
+    'packages/runtime-browser/veritas_engine.wasm'
+  ],
+  'wasm_exec.js': [
+    'packages/runtime-browser/wasm_exec.js'
+  ],
   'build-info.json': [
     '.leapter-tools/cli/build-info.json',
     '.leapter-tools/build-info.json'
@@ -37,6 +44,8 @@ const expectedFiles = [
   'leapter-blueprint-viewer.vsix',
   'runtime-browser.mjs',
   'runtime-browser.d.ts',
+  'veritas_engine.wasm',
+  'wasm_exec.js',
   'build-info.json',
   'SHA256SUMS'
 ];
@@ -148,6 +157,11 @@ function main() {
       }
       console.log(`  ✓ Checksum verified: ${filename}`);
     }
+
+    // The release rolls on, the language version of leapter/ does not. Stop here,
+    // before any vendored file changes, unless this is the engine we pinned.
+    const pin = assertEngine(tempDir);
+    console.log(`  ✓ Browser engine matches the pin: ${pin.version}`);
 
     // 8. Load build info for reporting
     const buildInfoContent = fs.readFileSync(path.join(tempDir, 'build-info.json'), 'utf8');

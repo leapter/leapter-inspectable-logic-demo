@@ -1,13 +1,12 @@
 /**
  * Copyright (c) 2026 Leapter GmbH. All rights reserved.
  *
- * After pnpm build, run with Node 22.15 or later:
+ * The replay path itself is in pizza-pricing.test.mjs.
+ * Run with Node 22.15 or later:
  * node --experimental-strip-types --test scripts/viewer.test.mjs
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { runBlueprint } from "../packages/runtime-browser/runtime-browser.mjs";
 import { createViewerLoader } from "../web/src/lib/load-viewer.ts";
 
 const hosted = "https://lab.leapter.com/viewer/leapter-blueprint-viewer.esm.js";
@@ -73,35 +72,4 @@ test("both timeouts settle even if neither module finishes", async (t) => {
   await new Promise((resolve) => setImmediate(resolve));
   t.mock.timers.tick(15_000);
   await failed;
-});
-
-test("changing pizza size changes the built model's price and replay path", async () => {
-  const dir = new URL("../web/public/blueprints/", import.meta.url);
-  const read = (file) => JSON.parse(readFileSync(new URL(file, dir), "utf8"));
-  const manifest = read("manifest.json");
-  const entry = manifest.blueprints.find((b) => b.slug === "pizza-pricing");
-  assert.ok(entry, "Missing pizza-pricing blueprint");
-  const model = read(entry.jsonPath ?? `${entry.slug}.json`);
-  assert.equal(model.id, entry.modelId);
-  const project = { manifest, models: { [entry.slug]: model } };
-
-  // Same controls as the demo on Monday, changing just the size.
-  for (const [pizzaSize, total, priceStep] of [
-    ["medium", 15, "V-9231c8e3"],
-    ["small", 11, "V-0f578ca6"],
-  ]) {
-    const result = await runBlueprint(project, entry.slug, {
-      pizzaSize,
-      toppings: ["tomato", "mushroom"],
-      crustType: "regular",
-      dayOfWeek: "monday",
-    });
-    assert.equal(result.outputData.totalPrice, total);
-    const { trace } = result.traceData;
-    assert.equal(trace.length, 29);
-    assert.ok(trace.every((step) => step.modelId === model.id));
-    assert.equal(trace[3].nodeId, priceStep);
-    assert.equal(trace[4].nodeId, "V-bb6e4287");
-    assert.equal(trace.at(-1).nodeId, "R-6726d8e5");
-  }
 });

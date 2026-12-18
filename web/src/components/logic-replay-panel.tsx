@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, X } from "lucide-react";
 import Image from "next/image";
-import { fetchModelDefinition, loadProjectExport } from "@/lib/runtime";
+import {
+  fetchModelDefinition,
+  loadViewerProject,
+  type ViewerProject,
+} from "@/lib/runtime";
 import { loadViewerScript } from "@/lib/load-viewer";
 import { buildModelInvocation } from "@/lib/viewer-types";
 import { useRuntimeStore } from "@/lib/runtime-config";
@@ -21,7 +25,7 @@ function utf8ToBase64(str: string): string {
 
 interface LogicReplayPanelProps {
   projectSlug: string;
-  /** Blueprint slug - used to locate the precompiled JSON in local mode. */
+  /** Blueprint slug - used to fetch the model in remote mode. */
   blueprintSlug: string;
   runId: string | undefined;
   modelId: string | undefined;
@@ -44,7 +48,7 @@ export function LogicReplayPanel({
   onClose,
 }: LogicReplayPanelProps) {
   const [modelJson, setModelJson] = useState<string | null>(null);
-  const [projectJson, setProjectJson] = useState<string | null>(null);
+  const [project, setProject] = useState<ViewerProject | null>(null);
   const [viewerReady, setViewerReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -79,7 +83,7 @@ export function LogicReplayPanel({
   // the viewer without a page refresh; the viewer stays mounted across
   // refetches so only the payload attribute swaps.
   //
-  // Local mode feeds a full project (manifest + every blueprint) so the
+  // Local mode feeds the compiled project that the run executed, so the
   // viewer can resolve cross-blueprint trace references. Remote mode
   // only has the single model definition reachable through the runtime
   // API, so it falls back to single-blueprint mode.
@@ -95,7 +99,7 @@ export function LogicReplayPanel({
 
     const payloadPromise =
       runtimeMode === "local"
-        ? loadProjectExport(blueprintSlug).then((p) => ({
+        ? loadViewerProject(runId).then((p) => ({
             kind: "project" as const,
             value: p,
           }))
@@ -116,11 +120,16 @@ export function LogicReplayPanel({
           return;
         }
         if (payload.kind === "project") {
-          setProjectJson(utf8ToBase64(JSON.stringify(payload.value)));
+          // The viewer redraws for each new object, so keep the old one while
+          // the runs execute the same project.
+          const next = payload.value;
+          setProject((shown) =>
+            shown?.compiledProject === next.compiledProject ? shown : next,
+          );
           setModelJson(null);
         } else {
           setModelJson(utf8ToBase64(JSON.stringify(payload.value)));
-          setProjectJson(null);
+          setProject(null);
         }
         setViewerReady(true);
       })
@@ -230,7 +239,7 @@ export function LogicReplayPanel({
           </div>
         )}
 
-        {viewerReady && (modelJson || projectJson) && (
+        {viewerReady && (modelJson || project) && (
           <div
             className="absolute inset-0 transition-[opacity,transform] duration-[220ms] ease-out will-change-[opacity,transform]"
             style={{
@@ -240,10 +249,10 @@ export function LogicReplayPanel({
           >
             <LogicViewerEmbed
               modelJson={modelJson ?? undefined}
-              projectJson={projectJson ?? undefined}
-              initialBlueprint={projectJson ? blueprintSlug : undefined}
+              project={project ?? undefined}
+              initialBlueprint={project ? modelId : undefined}
               traceJson={traceAttr ?? undefined}
-              autoMaximize={projectJson ? true : undefined}
+              autoMaximize={project ? true : undefined}
               autoplay={false}
             />
           </div>

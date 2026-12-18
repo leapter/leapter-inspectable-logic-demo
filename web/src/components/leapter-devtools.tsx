@@ -77,8 +77,8 @@ async function checkProject(entry: ProjectEntry): Promise<ProjectStatus> {
     }
     // Remote uses UUIDs as model IDs, so we can't match by slug —
     // if the runtime is reachable and has models, it's connected.
-    // Local uses slugs against the precompiled manifest, so we can check
-    // for a specific blueprint.
+    // Local looks into the compiled project, so we can check for a specific
+    // blueprint.
     if (config.mode === "local" && !result.blueprintFound) {
       return { state: "wrong-blueprint", models: result.availableModels, resolvedUrl };
     }
@@ -418,8 +418,8 @@ function ProjectRow({
                     </p>
                     {config.mode === "local" && (
                       <p className="text-amber-400/80">
-                        Run <code>pnpm convert:blueprints</code> if the
-                        slug changed.
+                        Check <code>modelId</code> in{" "}
+                        <code>web/src/lib/project.ts</code>.
                       </p>
                     )}
                   </div>

@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
+import { basename } from "node:path";
 import { test } from "node:test";
 
 // Resolve the app's TypeScript aliases and extensionless imports like Next.
@@ -28,6 +29,7 @@ Object.defineProperty(globalThis, "localStorage", {
 
 const actions = await import("../web/src/app/actions/blueprint.ts");
 const runtime = await import("../web/src/lib/runtime.ts");
+const { projectConfig } = await import("../web/src/lib/project.ts");
 const { useRuntimeStore } = await import("../web/src/lib/runtime-config.ts");
 const slug = "pizza-pricing";
 const ctx = { projectSlug: slug };
@@ -83,23 +85,102 @@ async function expectUnconfigured(config) {
   assert.equal(status.resolvedUrl, "");
 }
 
+const monday = {
+  pizzaSize: "medium",
+  toppings: ["tomato", "mushroom"],
+  crustType: "regular",
+  dayOfWeek: "monday",
+};
+
+/** Serves web/public, and the engine from beside the runtime bundle. `replace` maps a path to another answer. */
+function stubLocalFiles(t, replace = {}) {
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    const path = String(url).startsWith("file:") ? basename(String(url)) : String(url);
+    calls.push(path);
+    if (replace[path]) return replace[path]();
+    const file = path.startsWith("/")
+      ? new URL(`../web/public${path}`, import.meta.url)
+      : new URL(`../packages/runtime-browser/${path}`, import.meta.url);
+    const type = path.endsWith(".wasm") ? "application/wasm" : "application/json";
+    return new Response(await readFile(file), { headers: { "content-type": type } });
+  });
+  return { calls, replace };
+}
+
+// The engine starts once for each page, so this test comes before the first run.
+test("a missing or damaged engine is a clear error and the next run can recover", async (t) => {
+  const { replace } = stubLocalFiles(t);
+  for (const response of [
+    () => new Response("Not found", { status: 404 }),
+    () => new Response("damaged", { headers: { "content-type": "application/wasm" } }),
+  ]) {
+    replace["veritas_engine.wasm"] = response;
+    const failed = await runtime.runBlueprint(ctx, slug, monday);
+    assert.equal(failed.success, false);
+    assert.match(failed.error, /^The logic engine could not start\. Reload the page/);
+  }
+  delete replace["veritas_engine.wasm"];
+  assert.equal((await runtime.runBlueprint(ctx, slug, monday)).data.totalPrice, 15);
+});
+
 test("local execution only fetches the built blueprints, even with a server environment", async (t) => {
   setEnvironment(t, remote.runtimeUrl, remote.apiKey);
-  const calls = new Set();
-  t.mock.method(globalThis, "fetch", async (path) => {
-    calls.add(path);
-    const file = new URL(`../web/public${path}`, import.meta.url);
-    return new Response(await readFile(file));
-  });
-  const result = await runtime.runBlueprint(ctx, slug, {
-    pizzaSize: "medium",
-    toppings: ["tomato", "mushroom"],
-    crustType: "regular",
-    dayOfWeek: "monday",
-  });
+  const { calls } = stubLocalFiles(t);
+  const result = await runtime.runBlueprint(ctx, slug, monday);
   assert.equal(result.data.totalPrice, 15);
-  assert.equal((await runtime.checkBlueprint(ctx, slug)).resolvedUrl, "in-browser");
-  assert.deepEqual([...calls], ["/blueprints/manifest.json", "/blueprints/pizza-pricing.json"]);
+  const status = await runtime.checkBlueprint(ctx, slug);
+  assert.equal(status.resolvedUrl, "in-browser");
+  assert.equal(status.blueprintFound, true);
+  const { inputProperties } = await runtime.describeBlueprintInputs(ctx, slug);
+  assert.deepEqual(Object.keys(inputProperties), Object.keys(monday));
+  assert.deepEqual([...new Set(calls)], ["/blueprints/project.json"]);
+});
+
+test("the viewer gets the very project that the run executed", async (t) => {
+  const { replace } = stubLocalFiles(t);
+  const first = await runtime.runBlueprint(ctx, slug, monday);
+  const shown = await runtime.loadViewerProject(first.runId);
+  assert.equal(shown.app.id, projectConfig.projectId);
+  assert.ok(shown.compiledProject.models.some(({ id }) => id === first.modelId));
+
+  // Unchanged content keeps its object, so engine and viewer do no work twice.
+  const second = await runtime.runBlueprint(ctx, slug, monday);
+  const again = await runtime.loadViewerProject(second.runId);
+  assert.equal(again.compiledProject, shown.compiledProject);
+
+  // A source saved after the run does not change the replay of that run.
+  const edited = structuredClone(shown.compiledProject);
+  edited.models[0].label = "Edited";
+  replace["/blueprints/project.json"] = () => Response.json(edited);
+  assert.equal(
+    (await runtime.loadViewerProject(second.runId)).compiledProject,
+    shown.compiledProject,
+  );
+  const third = await runtime.runBlueprint(ctx, slug, monday);
+  const { compiledProject } = await runtime.loadViewerProject(third.runId);
+  assert.equal(compiledProject.models[0].label, "Edited");
+});
+
+test("missing or damaged compiled blueprints name the command that repairs them", async (t) => {
+  const { replace } = stubLocalFiles(t);
+  for (const [response, message] of [
+    [() => new Response("Not found", { status: 404 }), /missing.*pnpm convert:blueprints/],
+    [() => new Response('{"version":"3","mod'), /damaged or outdated.*pnpm convert:blueprints/],
+    [() => Response.json({ version: "2", models: {} }), /damaged or outdated.*pnpm convert:blueprints/],
+    [() => Promise.reject(new TypeError("Failed to fetch")), /Could not reach the compiled blueprints/],
+  ]) {
+    replace["/blueprints/project.json"] = response;
+    const run = await runtime.runBlueprint(ctx, slug, monday);
+    assert.equal(run.success, false);
+    assert.match(run.error, message);
+    const status = await runtime.checkBlueprint(ctx, slug);
+    assert.equal(status.reachable, false);
+    assert.match(status.error, message);
+    await assert.rejects(runtime.loadViewerProject("unknown"), message);
+  }
+  delete replace["/blueprints/project.json"];
+  assert.equal((await runtime.runBlueprint(ctx, slug, monday)).data.totalPrice, 15);
 });
 
 test("missing or incomplete environment makes no requests", async (t) => {
@@ -114,7 +195,7 @@ test("missing or incomplete environment makes no requests", async (t) => {
   assert.deepEqual(calls, []);
 });
 
-test("incomplete overrides never use the environment, manifest or discovery", async (t) => {
+test("incomplete overrides never use the environment, local blueprints or discovery", async (t) => {
   const calls = stubRuntime(t);
   setEnvironment(t, "https://env.example/project", "env-key");
   for (const [remoteUrl, apiKey] of [

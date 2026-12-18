@@ -10,9 +10,15 @@
     ".": {
       "types": "./runtime-browser.d.ts",
       "import": "./runtime-browser.mjs"
-    }
+    },
+    "./veritas_engine.wasm": "./veritas_engine.wasm",
+    "./wasm_exec.js": "./wasm_exec.js"
   },
-  "dependencies": {
-    "quickjs-emscripten": "^0.31.0"
+  "engine": {
+    "package": "@leapter/veritas-engine-go-wasm",
+    "version": "0.13.1",
+    "goVersion": "go1.27.4",
+    "sha256": "62c2f5a30e4f9d9bba897f11a3fa40359bfbf16cbc6522ebdd1edcd8100ed849",
+    "wasmExecSha256": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
   }
 }
